@@ -1,0 +1,177 @@
+{
+  "case_id": "nhanes-fixture-001",
+  "source_dataset": "NHANES 2017-2020 pre-pandemic",
+  "source": "nhanes",
+  "tier": "public",
+  "anonymized_meta": {
+    "age_band": "70-79",
+    "sex": "F"
+  },
+  "measurements": {
+    "right": {
+      "air_conduction_db": {
+        "500": 30,
+        "1000": 35,
+        "2000": 45,
+        "3000": 55,
+        "4000": 60,
+        "6000": 65,
+        "8000": 70
+      },
+      "bone_conduction_db": null,
+      "air_bone_gap_db": null,
+      "pta4_db": 42.5,
+      "high_frequency_average_db": 65.0,
+      "who_grade": "moderate",
+      "configuration": "sloping",
+      "notch": false,
+      "tympanogram": {
+        "type": "A",
+        "peak_pressure_dapa": -15,
+        "canal_volume_cm3": 1.24,
+        "compliance_mmho": 0.61,
+        "width_dapa": 95,
+        "provenance": "P_AUX AUATYMTR, AUXTMEPR, AUXTPVR, AUXTCOMR, AUXTWIDR"
+      },
+      "acoustic_reflex": {
+        "detected": true,
+        "provenance": "P_AUXAR RFXRFXDC, RFXSEAR=1, RFXLEVEL=5 (95 dB, 1 kHz)"
+      },
+      "otoscopy": {
+        "normal": true,
+        "excessive_cerumen": false,
+        "impacted_cerumen": false,
+        "collapsing_canal": false,
+        "other_abnormality": null,
+        "provenance": "P_AUX AUXROTSP, AUXROEXC, AUXROIMC, AUXROCOL, AUXROABN, AUDROABC"
+      }
+    },
+    "left": {
+      "air_conduction_db": {
+        "500": 30,
+        "1000": 40,
+        "2000": 45,
+        "3000": 55,
+        "4000": 60,
+        "6000": 70,
+        "8000": 75
+      },
+      "bone_conduction_db": null,
+      "air_bone_gap_db": null,
+      "pta4_db": 43.75,
+      "high_frequency_average_db": 68.3,
+      "who_grade": "moderate",
+      "configuration": "sloping",
+      "notch": false,
+      "tympanogram": {
+        "type": "A",
+        "peak_pressure_dapa": -20,
+        "canal_volume_cm3": 1.18,
+        "compliance_mmho": 0.55,
+        "width_dapa": 100,
+        "provenance": "P_AUX AUATYMTL, AUXTMEPL, AUXTPVL, AUXTCOML, AUXTWIDL"
+      },
+      "acoustic_reflex": {
+        "detected": true,
+        "provenance": "P_AUXAR RFXRFXDC, RFXSEAR=2, RFXLEVEL=5 (95 dB, 1 kHz)"
+      },
+      "otoscopy": {
+        "normal": true,
+        "excessive_cerumen": false,
+        "impacted_cerumen": false,
+        "collapsing_canal": false,
+        "other_abnormality": null,
+        "provenance": "P_AUX AUXOTSPL, AUXLOEXC, AUXLOIMC, AUXLOCOL, AUXLOABN, AUDLOABC"
+      }
+    }
+  },
+  "derived": [
+    {
+      "rule_id": "R10-arhl",
+      "disorder_id": "presbycusis",
+      "side": "both",
+      "confidence": "low",
+      "fired_on": {
+        "age_band": "70-79",
+        "configuration": "sloping",
+        "tympanogram_type": "A",
+        "notch": false,
+        "symmetric": true
+      },
+      "provenance": "computed: rule R10-arhl over P_AUX, P_AUXAR"
+    },
+    {
+      "rule_id": "R13-loss-type-surrogate",
+      "disorder_id": "loss-type-classification",
+      "side": "both",
+      "confidence": "low",
+      "fired_on": {
+        "tympanogram_type": "A",
+        "acoustic_reflex": "present",
+        "pta4_db": 42.5,
+        "result": "middle ear involvement unlikely"
+      },
+      "provenance": "computed: rule R13-loss-type-surrogate over P_AUX, P_AUXAR"
+    }
+  ],
+  "insufficient_input": [
+    {
+      "rule_id": "R05-aom",
+      "missing": [
+        "otoscopy_bulging"
+      ]
+    },
+    {
+      "rule_id": "R06-otitis-externa",
+      "missing": [
+        "otoscopy_inflammation"
+      ]
+    },
+    {
+      "rule_id": "R07-otomycosis",
+      "missing": [
+        "otoscopy_fungi"
+      ]
+    },
+    {
+      "rule_id": "R08-csom",
+      "missing": [
+        "otoscopy_discharge",
+        "history_chronic_infection"
+      ]
+    },
+    {
+      "rule_id": "R11-otosclerosis",
+      "missing": [
+        "air_bone_gap_db",
+        "bone_conduction_db"
+      ]
+    },
+    {
+      "rule_id": "R12-loss-type",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    }
+  ],
+  "structure_mappings": [
+    {
+      "structure_id": "ear-r-cochlea",
+      "role": "primary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R10-arhl",
+      "provenance": "joined: disorder presbycusis affected_structures",
+      "notes": "source on the anatomical claim is NEEDS_SOURCE, R10 is blocked"
+    },
+    {
+      "structure_id": "ear-l-cochlea",
+      "role": "primary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R10-arhl",
+      "provenance": "joined: disorder presbycusis affected_structures",
+      "notes": "source on the anatomical claim is NEEDS_SOURCE, R10 is blocked"
+    }
+  ],
+  "review_status": "pending"
+}

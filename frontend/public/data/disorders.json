@@ -1,0 +1,971 @@
+[
+  {
+    "disorder_id": "cerumen-impaction",
+    "name": "Cerumen impaction",
+    "category": "outer-ear",
+    "evidence_renderer": [
+      "otoscopy-findings",
+      "audiogram"
+    ],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      {
+        "structure_id": "ear-r-auricle",
+        "role": "primary",
+        "source": "DOI:10.1177/0194599816671491",
+        "note": "cerumen accumulates in the external acoustic meatus The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "substituted_for": "ear-r-external-acoustic-meatus"
+      },
+      {
+        "structure_id": "ear-l-auricle",
+        "role": "primary",
+        "source": "DOI:10.1177/0194599816671491",
+        "note": "cerumen accumulates in the external acoustic meatus The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "substituted_for": "ear-l-external-acoustic-meatus"
+      }
+    ],
+    "derived_by_rules": [
+      "R01-cerumen-impaction"
+    ],
+    "case_ids": [
+      "nhanes-109449",
+      "nhanes-109588",
+      "nhanes-109747",
+      "nhanes-109842",
+      "nhanes-109944",
+      "nhanes-110225",
+      "nhanes-110480",
+      "nhanes-110662",
+      "nhanes-111359",
+      "nhanes-111836",
+      "nhanes-112302",
+      "nhanes-112416"
+    ],
+    "cases": [
+      {
+        "case_id": "nhanes-109449",
+        "label": "both ears, age 10-19"
+      },
+      {
+        "case_id": "nhanes-109588",
+        "label": "left ear, age 70-79, severe"
+      },
+      {
+        "case_id": "nhanes-109747",
+        "label": "right ear, age 70-79, mild/normal"
+      },
+      {
+        "case_id": "nhanes-109842",
+        "label": "right ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109944",
+        "label": "both ears, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-110225",
+        "label": "both ears, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-110480",
+        "label": "both ears, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-110662",
+        "label": "right ear, age 70-79, mild/moderate"
+      },
+      {
+        "case_id": "nhanes-111359",
+        "label": "left ear, age 0-9"
+      },
+      {
+        "case_id": "nhanes-111836",
+        "label": "left ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-112302",
+        "label": "both ears, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-112416",
+        "label": "right ear, age 80+, moderate/moderately-severe"
+      }
+    ],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "otitis-media-effusion",
+    "name": "Otitis media with effusion",
+    "category": "middle-ear",
+    "evidence_renderer": [
+      "tympanogram",
+      "audiogram"
+    ],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      {
+        "structure_id": "ear-r-tympanic-membrane",
+        "role": "primary",
+        "source": "PMID:26832942",
+        "note": "effusion occupies the middle ear cleft The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media.",
+        "substituted_for": "ear-r-tympanic-cavity"
+      },
+      {
+        "structure_id": "ear-l-tympanic-membrane",
+        "role": "primary",
+        "source": "PMID:26832942",
+        "note": "effusion occupies the middle ear cleft The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media.",
+        "substituted_for": "ear-l-tympanic-cavity"
+      },
+      {
+        "structure_id": "ear-r-tympanic-membrane",
+        "role": "secondary",
+        "source": "PMID:26832942",
+        "note": "drum mobility reduced by the effusion behind it"
+      },
+      {
+        "structure_id": "ear-l-tympanic-membrane",
+        "role": "secondary",
+        "source": "PMID:26832942",
+        "note": "drum mobility reduced by the effusion behind it"
+      }
+    ],
+    "derived_by_rules": [
+      "R02-ome"
+    ],
+    "case_ids": [
+      "nhanes-109275",
+      "nhanes-109465",
+      "nhanes-109552",
+      "nhanes-109666",
+      "nhanes-109677",
+      "nhanes-109847",
+      "nhanes-110086",
+      "nhanes-110153",
+      "nhanes-110372",
+      "nhanes-110747",
+      "nhanes-111024",
+      "nhanes-111689",
+      "nhanes-120190"
+    ],
+    "cases": [
+      {
+        "case_id": "nhanes-109275",
+        "label": "both ears, age 0-9, normal"
+      },
+      {
+        "case_id": "nhanes-109465",
+        "label": "both ears, age 10-19, mild/normal"
+      },
+      {
+        "case_id": "nhanes-109552",
+        "label": "left ear, age 70-79, moderately-severe"
+      },
+      {
+        "case_id": "nhanes-109666",
+        "label": "right ear, age 70-79, mild"
+      },
+      {
+        "case_id": "nhanes-109677",
+        "label": "left ear, age 70-79"
+      },
+      {
+        "case_id": "nhanes-109847",
+        "label": "right ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-110086",
+        "label": "right ear, age 0-9"
+      },
+      {
+        "case_id": "nhanes-110153",
+        "label": "left ear, age 70-79, mild/moderate"
+      },
+      {
+        "case_id": "nhanes-110372",
+        "label": "left ear, age 70-79, mild"
+      },
+      {
+        "case_id": "nhanes-110747",
+        "label": "right ear, age 80+, moderately-severe"
+      },
+      {
+        "case_id": "nhanes-111024",
+        "label": "left ear, age 0-9, mild"
+      },
+      {
+        "case_id": "nhanes-111689",
+        "label": "left ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-120190",
+        "label": "right ear, age 80+, moderately-severe/severe"
+      }
+    ],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "tm-perforation",
+    "name": "Tympanic membrane perforation",
+    "category": "middle-ear",
+    "evidence_renderer": [
+      "otoscopy-findings",
+      "tympanogram",
+      "audiogram"
+    ],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      {
+        "structure_id": "ear-r-tympanic-membrane",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "TODO(ent-review) confirm citation for the anatomical claim"
+      },
+      {
+        "structure_id": "ear-l-tympanic-membrane",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "TODO(ent-review) confirm citation for the anatomical claim"
+      }
+    ],
+    "derived_by_rules": [
+      "R03-tm-perforation"
+    ],
+    "case_ids": [
+      "nhanes-109364",
+      "nhanes-109847",
+      "nhanes-111141",
+      "nhanes-111537",
+      "nhanes-111949",
+      "nhanes-114193",
+      "nhanes-114269",
+      "nhanes-116138",
+      "nhanes-116373",
+      "nhanes-120190",
+      "nhanes-120931",
+      "nhanes-121251"
+    ],
+    "cases": [
+      {
+        "case_id": "nhanes-109364",
+        "label": "right ear, age 0-9"
+      },
+      {
+        "case_id": "nhanes-109847",
+        "label": "left ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-111141",
+        "label": "right ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-111537",
+        "label": "both ears, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-111949",
+        "label": "right ear, age 80+, moderate"
+      },
+      {
+        "case_id": "nhanes-114193",
+        "label": "left ear, age 0-9"
+      },
+      {
+        "case_id": "nhanes-114269",
+        "label": "left ear, age 70-79, moderate/moderately-severe"
+      },
+      {
+        "case_id": "nhanes-116138",
+        "label": "right ear, age 70-79, moderate/normal"
+      },
+      {
+        "case_id": "nhanes-116373",
+        "label": "right ear, age 70-79, moderate"
+      },
+      {
+        "case_id": "nhanes-120190",
+        "label": "left ear, age 80+, moderately-severe/severe"
+      },
+      {
+        "case_id": "nhanes-120931",
+        "label": "right ear, age 80+, moderately-severe/severe"
+      },
+      {
+        "case_id": "nhanes-121251",
+        "label": "left ear, age 80+, moderately-severe/severe"
+      }
+    ],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "eustachian-tube-dysfunction",
+    "name": "Eustachian tube dysfunction",
+    "category": "middle-ear",
+    "evidence_renderer": [
+      "tympanogram"
+    ],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      {
+        "structure_id": "ear-r-auditory-tube",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "TODO(ent-review) confirm citation for the anatomical claim"
+      },
+      {
+        "structure_id": "ear-l-auditory-tube",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "TODO(ent-review) confirm citation for the anatomical claim"
+      }
+    ],
+    "derived_by_rules": [
+      "R04-etd"
+    ],
+    "case_ids": [
+      "nhanes-109325",
+      "nhanes-109364",
+      "nhanes-109366",
+      "nhanes-109641",
+      "nhanes-109658",
+      "nhanes-109718",
+      "nhanes-109778",
+      "nhanes-109801",
+      "nhanes-109853",
+      "nhanes-110014",
+      "nhanes-110086",
+      "nhanes-110205"
+    ],
+    "cases": [
+      {
+        "case_id": "nhanes-109325",
+        "label": "right ear, age 0-9"
+      },
+      {
+        "case_id": "nhanes-109364",
+        "label": "left ear, age 0-9"
+      },
+      {
+        "case_id": "nhanes-109366",
+        "label": "right ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109641",
+        "label": "both ears, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109658",
+        "label": "left ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109718",
+        "label": "both ears, age 0-9, normal"
+      },
+      {
+        "case_id": "nhanes-109778",
+        "label": "left ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109801",
+        "label": "left ear, age 0-9, normal"
+      },
+      {
+        "case_id": "nhanes-109853",
+        "label": "both ears, age 0-9"
+      },
+      {
+        "case_id": "nhanes-110014",
+        "label": "both ears, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-110086",
+        "label": "left ear, age 0-9"
+      },
+      {
+        "case_id": "nhanes-110205",
+        "label": "left ear, age 10-19"
+      }
+    ],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "acute-otitis-media",
+    "name": "Acute otitis media",
+    "category": "middle-ear",
+    "evidence_renderer": [
+      "otoscopy-findings",
+      "tympanogram"
+    ],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      {
+        "structure_id": "ear-r-tympanic-membrane",
+        "role": "primary",
+        "source": "PMID:23439909",
+        "note": "middle ear inflammation with effusion The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media.",
+        "substituted_for": "ear-r-tympanic-cavity"
+      },
+      {
+        "structure_id": "ear-l-tympanic-membrane",
+        "role": "primary",
+        "source": "PMID:23439909",
+        "note": "middle ear inflammation with effusion The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media.",
+        "substituted_for": "ear-l-tympanic-cavity"
+      },
+      {
+        "structure_id": "ear-r-tympanic-membrane",
+        "role": "primary",
+        "source": "PMID:23439909",
+        "note": "bulging of the tympanic membrane is the defining diagnostic sign"
+      },
+      {
+        "structure_id": "ear-l-tympanic-membrane",
+        "role": "primary",
+        "source": "PMID:23439909",
+        "note": "bulging of the tympanic membrane is the defining diagnostic sign"
+      }
+    ],
+    "derived_by_rules": [
+      "R05-aom"
+    ],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "otitis-externa",
+    "name": "Otitis externa",
+    "category": "outer-ear",
+    "evidence_renderer": [
+      "otoscopy-findings"
+    ],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      {
+        "structure_id": "ear-r-auricle",
+        "role": "primary",
+        "source": "PMID:24492208",
+        "note": "diffuse inflammation of the external ear canal The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "substituted_for": "ear-r-external-acoustic-meatus"
+      },
+      {
+        "structure_id": "ear-l-auricle",
+        "role": "primary",
+        "source": "PMID:24492208",
+        "note": "diffuse inflammation of the external ear canal The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "substituted_for": "ear-l-external-acoustic-meatus"
+      },
+      {
+        "structure_id": "ear-r-auricle",
+        "role": "secondary",
+        "source": "PMID:24492208",
+        "note": "may also involve the pinna"
+      },
+      {
+        "structure_id": "ear-l-auricle",
+        "role": "secondary",
+        "source": "PMID:24492208",
+        "note": "may also involve the pinna"
+      }
+    ],
+    "derived_by_rules": [
+      "R06-otitis-externa"
+    ],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "otomycosis",
+    "name": "Otomycosis",
+    "category": "outer-ear",
+    "evidence_renderer": [
+      "otoscopy-findings"
+    ],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      {
+        "structure_id": "ear-r-auricle",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "BLOCKED with R07 The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "substituted_for": "ear-r-external-acoustic-meatus"
+      },
+      {
+        "structure_id": "ear-l-auricle",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "BLOCKED with R07 The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "substituted_for": "ear-l-external-acoustic-meatus"
+      }
+    ],
+    "derived_by_rules": [
+      "R07-otomycosis"
+    ],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "csom",
+    "name": "Chronic suppurative otitis media",
+    "category": "middle-ear",
+    "evidence_renderer": [
+      "otoscopy-findings",
+      "audiogram"
+    ],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      {
+        "structure_id": "ear-r-tympanic-membrane",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "BLOCKED with R08"
+      },
+      {
+        "structure_id": "ear-l-tympanic-membrane",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "BLOCKED with R08"
+      },
+      {
+        "structure_id": "ear-r-tympanic-membrane",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "BLOCKED with R08 The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media.",
+        "substituted_for": "ear-r-tympanic-cavity"
+      },
+      {
+        "structure_id": "ear-l-tympanic-membrane",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "BLOCKED with R08 The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media.",
+        "substituted_for": "ear-l-tympanic-cavity"
+      }
+    ],
+    "derived_by_rules": [
+      "R08-csom"
+    ],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "noise-induced-hearing-loss",
+    "name": "Noise-induced hearing loss",
+    "category": "sensorineural",
+    "evidence_renderer": [
+      "audiogram"
+    ],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      {
+        "structure_id": "ear-r-cochlea",
+        "role": "primary",
+        "source": "PMID:10971532",
+        "note": "high-frequency notch localises to the basal turn of the cochlea. TODO(ent-review) confirm this anatomical attribution is supported by the cited guideline rather than assumed"
+      },
+      {
+        "structure_id": "ear-l-cochlea",
+        "role": "primary",
+        "source": "PMID:10971532",
+        "note": "high-frequency notch localises to the basal turn of the cochlea. TODO(ent-review) confirm this anatomical attribution is supported by the cited guideline rather than assumed"
+      }
+    ],
+    "derived_by_rules": [
+      "R09-nihl"
+    ],
+    "case_ids": [
+      "nhanes-109270",
+      "nhanes-109279",
+      "nhanes-109331",
+      "nhanes-109367",
+      "nhanes-109392",
+      "nhanes-109393",
+      "nhanes-109398",
+      "nhanes-109399",
+      "nhanes-109473",
+      "nhanes-109499",
+      "nhanes-109507",
+      "nhanes-109539",
+      "nhanes-109565",
+      "nhanes-109588",
+      "nhanes-110225",
+      "nhanes-110747",
+      "nhanes-111949"
+    ],
+    "cases": [
+      {
+        "case_id": "nhanes-109270",
+        "label": "right ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109279",
+        "label": "left ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109331",
+        "label": "right ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109367",
+        "label": "right ear, age 80+, moderately-severe"
+      },
+      {
+        "case_id": "nhanes-109392",
+        "label": "both ears, age 70-79, moderately-severe"
+      },
+      {
+        "case_id": "nhanes-109393",
+        "label": "right ear, age 70-79, mild"
+      },
+      {
+        "case_id": "nhanes-109398",
+        "label": "right ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109399",
+        "label": "both ears, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109473",
+        "label": "both ears, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109499",
+        "label": "left ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109507",
+        "label": "both ears, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109539",
+        "label": "left ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-109565",
+        "label": "left ear, age 80+, moderate/moderately-severe"
+      },
+      {
+        "case_id": "nhanes-109588",
+        "label": "right ear, age 70-79, severe"
+      },
+      {
+        "case_id": "nhanes-110225",
+        "label": "right ear, age 10-19, normal"
+      },
+      {
+        "case_id": "nhanes-110747",
+        "label": "left ear, age 80+, moderately-severe"
+      },
+      {
+        "case_id": "nhanes-111949",
+        "label": "left ear, age 80+, moderate"
+      }
+    ],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "presbycusis",
+    "name": "Age-related hearing loss",
+    "category": "sensorineural",
+    "evidence_renderer": [
+      "audiogram"
+    ],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      {
+        "structure_id": "ear-r-cochlea",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "BLOCKED with R10"
+      },
+      {
+        "structure_id": "ear-l-cochlea",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "BLOCKED with R10"
+      }
+    ],
+    "derived_by_rules": [
+      "R10-arhl"
+    ],
+    "case_ids": [
+      "nhanes-109282",
+      "nhanes-109330",
+      "nhanes-109393",
+      "nhanes-109436",
+      "nhanes-109457",
+      "nhanes-109474",
+      "nhanes-109483",
+      "nhanes-109500",
+      "nhanes-109503",
+      "nhanes-109565",
+      "nhanes-109570",
+      "nhanes-109577",
+      "nhanes-109747"
+    ],
+    "cases": [
+      {
+        "case_id": "nhanes-109282",
+        "label": "both ears, age 70-79, normal"
+      },
+      {
+        "case_id": "nhanes-109330",
+        "label": "left ear, age 70-79, mild"
+      },
+      {
+        "case_id": "nhanes-109393",
+        "label": "left ear, age 70-79, mild"
+      },
+      {
+        "case_id": "nhanes-109436",
+        "label": "left ear, age 80+, moderate/moderately-severe"
+      },
+      {
+        "case_id": "nhanes-109457",
+        "label": "both ears, age 70-79, moderate"
+      },
+      {
+        "case_id": "nhanes-109474",
+        "label": "right ear, age 80+, mild"
+      },
+      {
+        "case_id": "nhanes-109483",
+        "label": "both ears, age 70-79, normal"
+      },
+      {
+        "case_id": "nhanes-109500",
+        "label": "left ear, age 80+, mild/normal"
+      },
+      {
+        "case_id": "nhanes-109503",
+        "label": "right ear, age 70-79, normal"
+      },
+      {
+        "case_id": "nhanes-109565",
+        "label": "right ear, age 80+, moderate/moderately-severe"
+      },
+      {
+        "case_id": "nhanes-109570",
+        "label": "both ears, age 70-79, normal"
+      },
+      {
+        "case_id": "nhanes-109577",
+        "label": "right ear, age 70-79, mild/moderate"
+      },
+      {
+        "case_id": "nhanes-109747",
+        "label": "right ear, age 70-79, mild/normal"
+      }
+    ],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "otosclerosis",
+    "name": "Otosclerosis",
+    "category": "middle-ear",
+    "evidence_renderer": [
+      "audiogram",
+      "tympanogram",
+      "reflex"
+    ],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      {
+        "structure_id": "ear-r-stapes",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "BLOCKED with R11 The footplate is a label anchor, not geometry. The whole stapes carries the highlight, which over-states the extent of a fixation but does not move it to a different bone.",
+        "substituted_for": "ear-r-stapes-base"
+      },
+      {
+        "structure_id": "ear-l-stapes",
+        "role": "primary",
+        "source": "NEEDS_SOURCE",
+        "note": "BLOCKED with R11 The footplate is a label anchor, not geometry. The whole stapes carries the highlight, which over-states the extent of a fixation but does not move it to a different bone.",
+        "substituted_for": "ear-l-stapes-base"
+      }
+    ],
+    "derived_by_rules": [
+      "R11-otosclerosis"
+    ],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "loss-type-classification",
+    "name": "Type of hearing loss",
+    "category": "functional",
+    "evidence_renderer": [
+      "audiogram",
+      "tympanogram",
+      "reflex"
+    ],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [],
+    "derived_by_rules": [
+      "R12-loss-type",
+      "R13-loss-type-surrogate"
+    ],
+    "case_ids": [
+      "nhanes-109330",
+      "nhanes-109361",
+      "nhanes-109367",
+      "nhanes-109382",
+      "nhanes-109392",
+      "nhanes-109393",
+      "nhanes-109436",
+      "nhanes-109457",
+      "nhanes-109465",
+      "nhanes-109474",
+      "nhanes-109500",
+      "nhanes-109520",
+      "nhanes-109552",
+      "nhanes-109565",
+      "nhanes-109577",
+      "nhanes-109588",
+      "nhanes-109666",
+      "nhanes-109747",
+      "nhanes-110153",
+      "nhanes-110372",
+      "nhanes-110662",
+      "nhanes-110747",
+      "nhanes-111024",
+      "nhanes-111949",
+      "nhanes-112416",
+      "nhanes-114269",
+      "nhanes-116138",
+      "nhanes-116373"
+    ],
+    "cases": [
+      {
+        "case_id": "nhanes-109330",
+        "label": "both ears, age 70-79, mild"
+      },
+      {
+        "case_id": "nhanes-109361",
+        "label": "right ear, age 10-19, mild/normal"
+      },
+      {
+        "case_id": "nhanes-109367",
+        "label": "left ear, age 80+, moderately-severe"
+      },
+      {
+        "case_id": "nhanes-109382",
+        "label": "both ears, age 70-79, mild"
+      },
+      {
+        "case_id": "nhanes-109392",
+        "label": "both ears, age 70-79, moderately-severe"
+      },
+      {
+        "case_id": "nhanes-109393",
+        "label": "both ears, age 70-79, mild"
+      },
+      {
+        "case_id": "nhanes-109436",
+        "label": "both ears, age 80+, moderate/moderately-severe"
+      },
+      {
+        "case_id": "nhanes-109457",
+        "label": "both ears, age 70-79, moderate"
+      },
+      {
+        "case_id": "nhanes-109465",
+        "label": "left ear, age 10-19, mild/normal"
+      },
+      {
+        "case_id": "nhanes-109474",
+        "label": "both ears, age 80+, mild"
+      },
+      {
+        "case_id": "nhanes-109500",
+        "label": "left ear, age 80+, mild/normal"
+      },
+      {
+        "case_id": "nhanes-109520",
+        "label": "left ear, age 80+, mild"
+      },
+      {
+        "case_id": "nhanes-109552",
+        "label": "right ear, age 70-79, moderately-severe"
+      },
+      {
+        "case_id": "nhanes-109565",
+        "label": "both ears, age 80+, moderate/moderately-severe"
+      },
+      {
+        "case_id": "nhanes-109577",
+        "label": "both ears, age 70-79, mild/moderate"
+      },
+      {
+        "case_id": "nhanes-109588",
+        "label": "both ears, age 70-79, severe"
+      },
+      {
+        "case_id": "nhanes-109666",
+        "label": "both ears, age 70-79, mild"
+      },
+      {
+        "case_id": "nhanes-109747",
+        "label": "right ear, age 70-79, mild/normal"
+      },
+      {
+        "case_id": "nhanes-110153",
+        "label": "both ears, age 70-79, mild/moderate"
+      },
+      {
+        "case_id": "nhanes-110372",
+        "label": "both ears, age 70-79, mild"
+      },
+      {
+        "case_id": "nhanes-110662",
+        "label": "both ears, age 70-79, mild/moderate"
+      },
+      {
+        "case_id": "nhanes-110747",
+        "label": "both ears, age 80+, moderately-severe"
+      },
+      {
+        "case_id": "nhanes-111024",
+        "label": "both ears, age 0-9, mild"
+      },
+      {
+        "case_id": "nhanes-111949",
+        "label": "left ear, age 80+, moderate"
+      },
+      {
+        "case_id": "nhanes-112416",
+        "label": "both ears, age 80+, moderate/moderately-severe"
+      },
+      {
+        "case_id": "nhanes-114269",
+        "label": "both ears, age 70-79, moderate/moderately-severe"
+      },
+      {
+        "case_id": "nhanes-116138",
+        "label": "right ear, age 70-79, moderate/normal"
+      },
+      {
+        "case_id": "nhanes-116373",
+        "label": "left ear, age 70-79, moderate"
+      }
+    ],
+    "review_status": "pending"
+  }
+]

@@ -1,0 +1,287 @@
+{
+  "case_id": "nhanes-109666",
+  "source_dataset": "NHANES 2017-2020 pre-pandemic",
+  "source": "nhanes",
+  "tier": "public",
+  "anonymized_meta": {
+    "age_band": "70-79",
+    "sex": "F"
+  },
+  "measurements": {
+    "right": {
+      "air_conduction_db": {
+        "500": 30.0,
+        "1000": 30.0,
+        "2000": 25.0,
+        "3000": 35.0,
+        "4000": 20.0,
+        "6000": 45.0,
+        "8000": 30.0
+      },
+      "bone_conduction_db": null,
+      "air_bone_gap_db": null,
+      "pta4_db": 26.25,
+      "high_frequency_average_db": 31.67,
+      "who_grade": "mild",
+      "configuration": "flat",
+      "notch": true,
+      "tympanogram": {
+        "type": "B",
+        "peak_pressure_dapa": null,
+        "canal_volume_cm3": 0.681,
+        "width_dapa": null,
+        "compliance_mmho": null,
+        "provenance": "P_AUX AUATYMTR, AUXTMEPR, AUXTPVR, AUXTWIDR, AUXTCOMR"
+      },
+      "acoustic_reflex": {
+        "detected": false,
+        "levels_tested": 6,
+        "levels_detected": 0,
+        "provenance": "P_AUXAR RFXRFXDC, 0 of 6 stimulus levels"
+      },
+      "otoscopy": {
+        "performed": false,
+        "excessive_cerumen": true,
+        "impacted_cerumen": false,
+        "collapsing_canal": false,
+        "other_abnormality": false,
+        "abnormality_code": null,
+        "possible_perforation": false,
+        "normal": false,
+        "provenance": "P_AUX AUXROTSP, AUXROEXC, AUXROIMC, AUXROCOL, AUXROABN, AUDROABC. Screening otoscopy only: no bulging, retraction, dullness or inflammation category exists in this exam."
+      }
+    },
+    "left": {
+      "air_conduction_db": {
+        "500": 25.0,
+        "1000": 15.0,
+        "2000": 15.0,
+        "3000": 15.0,
+        "4000": 25.0,
+        "6000": 25.0,
+        "8000": 10.0
+      },
+      "bone_conduction_db": null,
+      "air_bone_gap_db": null,
+      "pta4_db": 20.0,
+      "high_frequency_average_db": 20.0,
+      "who_grade": "mild",
+      "configuration": "flat",
+      "notch": true,
+      "tympanogram": {
+        "type": "A",
+        "peak_pressure_dapa": -6.0,
+        "canal_volume_cm3": 0.978,
+        "width_dapa": 62.0,
+        "compliance_mmho": 0.447,
+        "provenance": "P_AUX AUATYMTL, AUXTMEPL, AUXTPVL, AUXTWIDL, AUXTCOML"
+      },
+      "acoustic_reflex": {
+        "detected": true,
+        "levels_tested": 6,
+        "levels_detected": 1,
+        "provenance": "P_AUXAR RFXRFXDC, 1 of 6 stimulus levels"
+      },
+      "otoscopy": {
+        "performed": false,
+        "excessive_cerumen": true,
+        "impacted_cerumen": false,
+        "collapsing_canal": false,
+        "other_abnormality": false,
+        "abnormality_code": null,
+        "possible_perforation": false,
+        "normal": false,
+        "provenance": "P_AUX AUXOTSPL, AUXLOEXC, AUXLOIMC, AUXLOCOL, AUXLOABN, AUDLOABC. Screening otoscopy only: no bulging, retraction, dullness or inflammation category exists in this exam."
+      }
+    }
+  },
+  "derived": [
+    {
+      "rule_id": "R02-ome",
+      "disorder_id": "otitis-media-effusion",
+      "side": "right",
+      "confidence": "moderate",
+      "fired_on": {
+        "tympanogram_type": "B",
+        "ear_canal_volume": 0.681,
+        "ear_canal_volume_normal_range": [
+          0.643,
+          2.296
+        ],
+        "otoscopy_perforation": false
+      },
+      "thresholds_used": [
+        {
+          "threshold": "canal_volume_normal_range_adult_cm3",
+          "value": null,
+          "units": "cm3",
+          "basis": "data",
+          "source": "NHANES 2017-2020 P_AUX, adult percentiles (2.5, 97.5), n=0",
+          "review": "TODO(ent-review)"
+        }
+      ],
+      "provenance": "computed: rule R02-ome over P_AUX SEQN 109666, right ear"
+    },
+    {
+      "rule_id": "R13-loss-type-surrogate",
+      "disorder_id": "loss-type-classification",
+      "side": "right",
+      "confidence": "low",
+      "fired_on": {
+        "outcome": "middle-ear-involvement-likely",
+        "tympanogram_type": "B",
+        "acoustic_reflex": "absent",
+        "pta4_db": 26.25
+      },
+      "thresholds_used": [
+        {
+          "threshold": "elevated_pta4_db",
+          "value": 20.0,
+          "units": "dB",
+          "basis": "cited",
+          "source": "WHO:2021",
+          "review": "verified"
+        }
+      ],
+      "provenance": "computed: rule R13-loss-type-surrogate over P_AUX SEQN 109666, right ear"
+    },
+    {
+      "rule_id": "R13-loss-type-surrogate",
+      "disorder_id": "loss-type-classification",
+      "side": "left",
+      "confidence": "low",
+      "fired_on": {
+        "outcome": "middle-ear-involvement-unlikely",
+        "tympanogram_type": "A",
+        "acoustic_reflex": "present",
+        "pta4_db": 20.0
+      },
+      "thresholds_used": [
+        {
+          "threshold": "elevated_pta4_db",
+          "value": 20.0,
+          "units": "dB",
+          "basis": "cited",
+          "source": "WHO:2021",
+          "review": "verified"
+        }
+      ],
+      "provenance": "computed: rule R13-loss-type-surrogate over P_AUX SEQN 109666, left ear"
+    }
+  ],
+  "insufficient_input": [
+    {
+      "rule_id": "R04-etd",
+      "side": "right",
+      "missing": [
+        "middle_ear_pressure"
+      ]
+    },
+    {
+      "rule_id": "R05-aom",
+      "side": "right",
+      "missing": [
+        "otoscopy_bulging",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R06-otitis-externa",
+      "side": "right",
+      "missing": [
+        "otoscopy_inflammation",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R07-otomycosis",
+      "side": "right",
+      "missing": [
+        "otoscopy_fungi"
+      ]
+    },
+    {
+      "rule_id": "R08-csom",
+      "side": "right",
+      "missing": [
+        "otoscopy_discharge",
+        "history_chronic_infection"
+      ]
+    },
+    {
+      "rule_id": "R11-otosclerosis",
+      "side": "right",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    },
+    {
+      "rule_id": "R12-loss-type",
+      "side": "right",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    },
+    {
+      "rule_id": "R05-aom",
+      "side": "left",
+      "missing": [
+        "otoscopy_bulging",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R06-otitis-externa",
+      "side": "left",
+      "missing": [
+        "otoscopy_inflammation",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R07-otomycosis",
+      "side": "left",
+      "missing": [
+        "otoscopy_fungi"
+      ]
+    },
+    {
+      "rule_id": "R08-csom",
+      "side": "left",
+      "missing": [
+        "otoscopy_discharge",
+        "history_chronic_infection"
+      ]
+    },
+    {
+      "rule_id": "R11-otosclerosis",
+      "side": "left",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    },
+    {
+      "rule_id": "R12-loss-type",
+      "side": "left",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    }
+  ],
+  "structure_mappings": [
+    {
+      "structure_id": "ear-r-tympanic-membrane",
+      "role": "primary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R02-ome",
+      "provenance": "joined: disorder otitis-media-effusion affected_structures, cited PMID:26832942",
+      "notes": "effusion occupies the middle ear cleft The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media. Highlight substituted: the anatomical claim names ear-r-tympanic-cavity, which the atlas does not carry.",
+      "substituted_for": "ear-r-tympanic-cavity"
+    }
+  ],
+  "review_status": "pending"
+}

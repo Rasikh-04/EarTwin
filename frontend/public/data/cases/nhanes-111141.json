@@ -1,0 +1,274 @@
+{
+  "case_id": "nhanes-111141",
+  "source_dataset": "NHANES 2017-2020 pre-pandemic",
+  "source": "nhanes",
+  "tier": "public",
+  "anonymized_meta": {
+    "age_band": "10-19",
+    "sex": "M"
+  },
+  "measurements": {
+    "right": {
+      "air_conduction_db": {
+        "500": 15.0,
+        "1000": 15.0,
+        "2000": 15.0,
+        "3000": 20.0,
+        "4000": 5.0,
+        "6000": 25.0,
+        "8000": 65.0
+      },
+      "bone_conduction_db": null,
+      "air_bone_gap_db": null,
+      "pta4_db": 12.5,
+      "high_frequency_average_db": 31.67,
+      "who_grade": "normal",
+      "configuration": "sloping",
+      "notch": false,
+      "tympanogram": {
+        "type": "B",
+        "peak_pressure_dapa": null,
+        "canal_volume_cm3": 4.311,
+        "width_dapa": null,
+        "compliance_mmho": null,
+        "provenance": "P_AUX AUATYMTR, AUXTMEPR, AUXTPVR, AUXTWIDR, AUXTCOMR"
+      },
+      "acoustic_reflex": null,
+      "otoscopy": {
+        "performed": true,
+        "excessive_cerumen": false,
+        "impacted_cerumen": false,
+        "collapsing_canal": false,
+        "other_abnormality": false,
+        "abnormality_code": null,
+        "possible_perforation": false,
+        "normal": true,
+        "provenance": "P_AUX AUXROTSP, AUXROEXC, AUXROIMC, AUXROCOL, AUXROABN, AUDROABC. Screening otoscopy only: no bulging, retraction, dullness or inflammation category exists in this exam."
+      }
+    },
+    "left": {
+      "air_conduction_db": {
+        "500": 20.0,
+        "1000": 15.0,
+        "2000": 15.0,
+        "3000": 15.0,
+        "4000": 15.0,
+        "6000": 25.0,
+        "8000": 35.0
+      },
+      "bone_conduction_db": null,
+      "air_bone_gap_db": null,
+      "pta4_db": 16.25,
+      "high_frequency_average_db": 25.0,
+      "who_grade": "normal",
+      "configuration": "flat",
+      "notch": false,
+      "tympanogram": {
+        "type": null,
+        "peak_pressure_dapa": null,
+        "canal_volume_cm3": null,
+        "width_dapa": null,
+        "compliance_mmho": null,
+        "provenance": "P_AUX AUATYMTL, AUXTMEPL, AUXTPVL, AUXTWIDL, AUXTCOML"
+      },
+      "acoustic_reflex": null,
+      "otoscopy": {
+        "performed": true,
+        "excessive_cerumen": false,
+        "impacted_cerumen": false,
+        "collapsing_canal": false,
+        "other_abnormality": false,
+        "abnormality_code": null,
+        "possible_perforation": false,
+        "normal": true,
+        "provenance": "P_AUX AUXOTSPL, AUXLOEXC, AUXLOIMC, AUXLOCOL, AUXLOABN, AUDLOABC. Screening otoscopy only: no bulging, retraction, dullness or inflammation category exists in this exam."
+      }
+    }
+  },
+  "derived": [
+    {
+      "rule_id": "R03-tm-perforation",
+      "disorder_id": "tm-perforation",
+      "side": "right",
+      "confidence": "moderate",
+      "fired_on": {
+        "path": "tympanometric",
+        "tympanogram_type": "B",
+        "ear_canal_volume": 4.311,
+        "ear_canal_volume_upper_bound": 1.731,
+        "otoscopy_perforation": false
+      },
+      "thresholds_used": [
+        {
+          "threshold": "canal_volume_normal_range_child_cm3",
+          "value": null,
+          "units": "cm3",
+          "basis": "data",
+          "source": "NHANES 2017-2020 P_AUX, child percentiles (2.5, 97.5), n=0",
+          "review": "TODO(ent-review)"
+        }
+      ],
+      "provenance": "computed: rule R03-tm-perforation over P_AUX SEQN 111141, right ear"
+    }
+  ],
+  "insufficient_input": [
+    {
+      "rule_id": "R04-etd",
+      "side": "right",
+      "missing": [
+        "middle_ear_pressure"
+      ]
+    },
+    {
+      "rule_id": "R13-loss-type-surrogate",
+      "side": "right",
+      "missing": [
+        "acoustic_reflex"
+      ]
+    },
+    {
+      "rule_id": "R05-aom",
+      "side": "right",
+      "missing": [
+        "otoscopy_bulging",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R06-otitis-externa",
+      "side": "right",
+      "missing": [
+        "otoscopy_inflammation",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R07-otomycosis",
+      "side": "right",
+      "missing": [
+        "otoscopy_fungi"
+      ]
+    },
+    {
+      "rule_id": "R08-csom",
+      "side": "right",
+      "missing": [
+        "otoscopy_discharge",
+        "history_chronic_infection"
+      ]
+    },
+    {
+      "rule_id": "R11-otosclerosis",
+      "side": "right",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    },
+    {
+      "rule_id": "R12-loss-type",
+      "side": "right",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    },
+    {
+      "rule_id": "R02-ome",
+      "side": "left",
+      "missing": [
+        "tympanogram_type",
+        "ear_canal_volume"
+      ]
+    },
+    {
+      "rule_id": "R03-tm-perforation",
+      "side": "left",
+      "missing": [
+        "tympanogram_type",
+        "ear_canal_volume"
+      ]
+    },
+    {
+      "rule_id": "R04-etd",
+      "side": "left",
+      "missing": [
+        "tympanogram_type",
+        "middle_ear_pressure"
+      ]
+    },
+    {
+      "rule_id": "R10-arhl",
+      "side": "left",
+      "missing": [
+        "tympanogram_type"
+      ]
+    },
+    {
+      "rule_id": "R13-loss-type-surrogate",
+      "side": "left",
+      "missing": [
+        "tympanogram_type",
+        "acoustic_reflex"
+      ]
+    },
+    {
+      "rule_id": "R05-aom",
+      "side": "left",
+      "missing": [
+        "otoscopy_bulging",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R06-otitis-externa",
+      "side": "left",
+      "missing": [
+        "otoscopy_inflammation",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R07-otomycosis",
+      "side": "left",
+      "missing": [
+        "otoscopy_fungi"
+      ]
+    },
+    {
+      "rule_id": "R08-csom",
+      "side": "left",
+      "missing": [
+        "otoscopy_discharge",
+        "history_chronic_infection"
+      ]
+    },
+    {
+      "rule_id": "R11-otosclerosis",
+      "side": "left",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    },
+    {
+      "rule_id": "R12-loss-type",
+      "side": "left",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    }
+  ],
+  "structure_mappings": [
+    {
+      "structure_id": "ear-r-tympanic-membrane",
+      "role": "primary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R03-tm-perforation",
+      "provenance": "joined: disorder tm-perforation affected_structures, cited NEEDS_SOURCE",
+      "notes": "TODO(ent-review) confirm citation for the anatomical claim"
+    }
+  ],
+  "review_status": "pending"
+}

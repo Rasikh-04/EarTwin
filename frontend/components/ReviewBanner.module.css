@@ -1,0 +1,18 @@
+.banner {
+  background: var(--pending-soft);
+  border-bottom: 1px solid var(--pending-edge);
+  color: var(--color-pending);
+  padding: 7px 20px;
+  font-size: var(--t-body);
+  line-height: 1.45;
+}
+
+.banner strong {
+  font-weight: 650;
+}
+
+.banner code {
+  background: color-mix(in srgb, var(--color-pending) 14%, transparent);
+  padding: 0 4px;
+  border-radius: 3px;
+}

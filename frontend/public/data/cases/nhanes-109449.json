@@ -1,0 +1,289 @@
+{
+  "case_id": "nhanes-109449",
+  "source_dataset": "NHANES 2017-2020 pre-pandemic",
+  "source": "nhanes",
+  "tier": "public",
+  "anonymized_meta": {
+    "age_band": "10-19",
+    "sex": "M"
+  },
+  "measurements": {
+    "right": {
+      "air_conduction_db": {
+        "500": null,
+        "1000": null,
+        "2000": null,
+        "3000": null,
+        "4000": null,
+        "6000": null,
+        "8000": null
+      },
+      "bone_conduction_db": null,
+      "air_bone_gap_db": null,
+      "pta4_db": null,
+      "high_frequency_average_db": null,
+      "who_grade": null,
+      "configuration": null,
+      "notch": null,
+      "tympanogram": {
+        "type": "A",
+        "peak_pressure_dapa": -3.0,
+        "canal_volume_cm3": 1.255,
+        "width_dapa": 120.0,
+        "compliance_mmho": 0.63,
+        "provenance": "P_AUX AUATYMTR, AUXTMEPR, AUXTPVR, AUXTWIDR, AUXTCOMR"
+      },
+      "acoustic_reflex": {
+        "detected": true,
+        "levels_tested": 6,
+        "levels_detected": 5,
+        "provenance": "P_AUXAR RFXRFXDC, 5 of 6 stimulus levels"
+      },
+      "otoscopy": {
+        "performed": false,
+        "excessive_cerumen": false,
+        "impacted_cerumen": true,
+        "collapsing_canal": false,
+        "other_abnormality": false,
+        "abnormality_code": null,
+        "possible_perforation": false,
+        "normal": false,
+        "provenance": "P_AUX AUXROTSP, AUXROEXC, AUXROIMC, AUXROCOL, AUXROABN, AUDROABC. Screening otoscopy only: no bulging, retraction, dullness or inflammation category exists in this exam."
+      }
+    },
+    "left": {
+      "air_conduction_db": {
+        "500": null,
+        "1000": null,
+        "2000": null,
+        "3000": null,
+        "4000": null,
+        "6000": null,
+        "8000": null
+      },
+      "bone_conduction_db": null,
+      "air_bone_gap_db": null,
+      "pta4_db": null,
+      "high_frequency_average_db": null,
+      "who_grade": null,
+      "configuration": null,
+      "notch": null,
+      "tympanogram": {
+        "type": "A",
+        "peak_pressure_dapa": -6.0,
+        "canal_volume_cm3": 1.225,
+        "width_dapa": 102.0,
+        "compliance_mmho": 0.414,
+        "provenance": "P_AUX AUATYMTL, AUXTMEPL, AUXTPVL, AUXTWIDL, AUXTCOML"
+      },
+      "acoustic_reflex": {
+        "detected": true,
+        "levels_tested": 6,
+        "levels_detected": 5,
+        "provenance": "P_AUXAR RFXRFXDC, 5 of 6 stimulus levels"
+      },
+      "otoscopy": {
+        "performed": false,
+        "excessive_cerumen": false,
+        "impacted_cerumen": true,
+        "collapsing_canal": false,
+        "other_abnormality": false,
+        "abnormality_code": null,
+        "possible_perforation": false,
+        "normal": false,
+        "provenance": "P_AUX AUXOTSPL, AUXLOEXC, AUXLOIMC, AUXLOCOL, AUXLOABN, AUDLOABC. Screening otoscopy only: no bulging, retraction, dullness or inflammation category exists in this exam."
+      }
+    }
+  },
+  "derived": [
+    {
+      "rule_id": "R01-cerumen-impaction",
+      "disorder_id": "cerumen-impaction",
+      "side": "right",
+      "confidence": "high",
+      "fired_on": {
+        "otoscopy_impacted_cerumen": true,
+        "otoscopy_excessive_cerumen": false,
+        "pta4_db": null
+      },
+      "thresholds_used": [],
+      "provenance": "computed: rule R01-cerumen-impaction over P_AUX SEQN 109449, right ear"
+    },
+    {
+      "rule_id": "R01-cerumen-impaction",
+      "disorder_id": "cerumen-impaction",
+      "side": "left",
+      "confidence": "high",
+      "fired_on": {
+        "otoscopy_impacted_cerumen": true,
+        "otoscopy_excessive_cerumen": false,
+        "pta4_db": null
+      },
+      "thresholds_used": [],
+      "provenance": "computed: rule R01-cerumen-impaction over P_AUX SEQN 109449, left ear"
+    }
+  ],
+  "insufficient_input": [
+    {
+      "rule_id": "R09-nihl",
+      "side": "right",
+      "missing": [
+        "notch"
+      ]
+    },
+    {
+      "rule_id": "R10-arhl",
+      "side": "right",
+      "missing": [
+        "configuration",
+        "notch",
+        "pta4_db"
+      ]
+    },
+    {
+      "rule_id": "R13-loss-type-surrogate",
+      "side": "right",
+      "missing": [
+        "pta4_db"
+      ]
+    },
+    {
+      "rule_id": "R05-aom",
+      "side": "right",
+      "missing": [
+        "otoscopy_bulging",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R06-otitis-externa",
+      "side": "right",
+      "missing": [
+        "otoscopy_inflammation",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R07-otomycosis",
+      "side": "right",
+      "missing": [
+        "otoscopy_fungi"
+      ]
+    },
+    {
+      "rule_id": "R08-csom",
+      "side": "right",
+      "missing": [
+        "otoscopy_discharge",
+        "history_chronic_infection"
+      ]
+    },
+    {
+      "rule_id": "R11-otosclerosis",
+      "side": "right",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    },
+    {
+      "rule_id": "R12-loss-type",
+      "side": "right",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    },
+    {
+      "rule_id": "R09-nihl",
+      "side": "left",
+      "missing": [
+        "notch"
+      ]
+    },
+    {
+      "rule_id": "R10-arhl",
+      "side": "left",
+      "missing": [
+        "configuration",
+        "notch",
+        "pta4_db"
+      ]
+    },
+    {
+      "rule_id": "R13-loss-type-surrogate",
+      "side": "left",
+      "missing": [
+        "pta4_db"
+      ]
+    },
+    {
+      "rule_id": "R05-aom",
+      "side": "left",
+      "missing": [
+        "otoscopy_bulging",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R06-otitis-externa",
+      "side": "left",
+      "missing": [
+        "otoscopy_inflammation",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R07-otomycosis",
+      "side": "left",
+      "missing": [
+        "otoscopy_fungi"
+      ]
+    },
+    {
+      "rule_id": "R08-csom",
+      "side": "left",
+      "missing": [
+        "otoscopy_discharge",
+        "history_chronic_infection"
+      ]
+    },
+    {
+      "rule_id": "R11-otosclerosis",
+      "side": "left",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    },
+    {
+      "rule_id": "R12-loss-type",
+      "side": "left",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    }
+  ],
+  "structure_mappings": [
+    {
+      "structure_id": "ear-r-auricle",
+      "role": "primary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R01-cerumen-impaction",
+      "provenance": "joined: disorder cerumen-impaction affected_structures, cited DOI:10.1177/0194599816671491",
+      "notes": "cerumen accumulates in the external acoustic meatus The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that. Highlight substituted: the anatomical claim names ear-r-external-acoustic-meatus, which the atlas does not carry.",
+      "substituted_for": "ear-r-external-acoustic-meatus"
+    },
+    {
+      "structure_id": "ear-l-auricle",
+      "role": "primary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R01-cerumen-impaction",
+      "provenance": "joined: disorder cerumen-impaction affected_structures, cited DOI:10.1177/0194599816671491",
+      "notes": "cerumen accumulates in the external acoustic meatus The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that. Highlight substituted: the anatomical claim names ear-l-external-acoustic-meatus, which the atlas does not carry.",
+      "substituted_for": "ear-l-external-acoustic-meatus"
+    }
+  ],
+  "review_status": "pending"
+}

@@ -1,0 +1,221 @@
+{
+  "case_id": "nhanes-109361",
+  "source_dataset": "NHANES 2017-2020 pre-pandemic",
+  "source": "nhanes",
+  "tier": "public",
+  "anonymized_meta": {
+    "age_band": "10-19",
+    "sex": "M"
+  },
+  "measurements": {
+    "right": {
+      "air_conduction_db": {
+        "500": 30.0,
+        "1000": 30.0,
+        "2000": 35.0,
+        "3000": 25.0,
+        "4000": 20.0,
+        "6000": 15.0,
+        "8000": 5.0
+      },
+      "bone_conduction_db": null,
+      "air_bone_gap_db": null,
+      "pta4_db": 28.75,
+      "high_frequency_average_db": 13.33,
+      "who_grade": "mild",
+      "configuration": "rising",
+      "notch": false,
+      "tympanogram": {
+        "type": "A",
+        "peak_pressure_dapa": -7.0,
+        "canal_volume_cm3": 1.705,
+        "width_dapa": 81.0,
+        "compliance_mmho": 1.108,
+        "provenance": "P_AUX AUATYMTR, AUXTMEPR, AUXTPVR, AUXTWIDR, AUXTCOMR"
+      },
+      "acoustic_reflex": {
+        "detected": true,
+        "levels_tested": 6,
+        "levels_detected": 5,
+        "provenance": "P_AUXAR RFXRFXDC, 5 of 6 stimulus levels"
+      },
+      "otoscopy": {
+        "performed": true,
+        "excessive_cerumen": false,
+        "impacted_cerumen": false,
+        "collapsing_canal": false,
+        "other_abnormality": false,
+        "abnormality_code": null,
+        "possible_perforation": false,
+        "normal": true,
+        "provenance": "P_AUX AUXROTSP, AUXROEXC, AUXROIMC, AUXROCOL, AUXROABN, AUDROABC. Screening otoscopy only: no bulging, retraction, dullness or inflammation category exists in this exam."
+      }
+    },
+    "left": {
+      "air_conduction_db": {
+        "500": 10.0,
+        "1000": 10.0,
+        "2000": 15.0,
+        "3000": 15.0,
+        "4000": 10.0,
+        "6000": 10.0,
+        "8000": 10.0
+      },
+      "bone_conduction_db": null,
+      "air_bone_gap_db": null,
+      "pta4_db": 11.25,
+      "high_frequency_average_db": 10.0,
+      "who_grade": "normal",
+      "configuration": "flat",
+      "notch": false,
+      "tympanogram": {
+        "type": "A",
+        "peak_pressure_dapa": -11.0,
+        "canal_volume_cm3": 1.543,
+        "width_dapa": 91.0,
+        "compliance_mmho": 1.202,
+        "provenance": "P_AUX AUATYMTL, AUXTMEPL, AUXTPVL, AUXTWIDL, AUXTCOML"
+      },
+      "acoustic_reflex": {
+        "detected": true,
+        "levels_tested": 6,
+        "levels_detected": 6,
+        "provenance": "P_AUXAR RFXRFXDC, 6 of 6 stimulus levels"
+      },
+      "otoscopy": {
+        "performed": false,
+        "excessive_cerumen": true,
+        "impacted_cerumen": false,
+        "collapsing_canal": false,
+        "other_abnormality": false,
+        "abnormality_code": null,
+        "possible_perforation": false,
+        "normal": false,
+        "provenance": "P_AUX AUXOTSPL, AUXLOEXC, AUXLOIMC, AUXLOCOL, AUXLOABN, AUDLOABC. Screening otoscopy only: no bulging, retraction, dullness or inflammation category exists in this exam."
+      }
+    }
+  },
+  "derived": [
+    {
+      "rule_id": "R13-loss-type-surrogate",
+      "disorder_id": "loss-type-classification",
+      "side": "right",
+      "confidence": "low",
+      "fired_on": {
+        "outcome": "middle-ear-involvement-unlikely",
+        "tympanogram_type": "A",
+        "acoustic_reflex": "present",
+        "pta4_db": 28.75
+      },
+      "thresholds_used": [
+        {
+          "threshold": "elevated_pta4_db",
+          "value": 20.0,
+          "units": "dB",
+          "basis": "cited",
+          "source": "WHO:2021",
+          "review": "verified"
+        }
+      ],
+      "provenance": "computed: rule R13-loss-type-surrogate over P_AUX SEQN 109361, right ear"
+    }
+  ],
+  "insufficient_input": [
+    {
+      "rule_id": "R05-aom",
+      "side": "right",
+      "missing": [
+        "otoscopy_bulging",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R06-otitis-externa",
+      "side": "right",
+      "missing": [
+        "otoscopy_inflammation",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R07-otomycosis",
+      "side": "right",
+      "missing": [
+        "otoscopy_fungi"
+      ]
+    },
+    {
+      "rule_id": "R08-csom",
+      "side": "right",
+      "missing": [
+        "otoscopy_discharge",
+        "history_chronic_infection"
+      ]
+    },
+    {
+      "rule_id": "R11-otosclerosis",
+      "side": "right",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    },
+    {
+      "rule_id": "R12-loss-type",
+      "side": "right",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    },
+    {
+      "rule_id": "R05-aom",
+      "side": "left",
+      "missing": [
+        "otoscopy_bulging",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R06-otitis-externa",
+      "side": "left",
+      "missing": [
+        "otoscopy_inflammation",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R07-otomycosis",
+      "side": "left",
+      "missing": [
+        "otoscopy_fungi"
+      ]
+    },
+    {
+      "rule_id": "R08-csom",
+      "side": "left",
+      "missing": [
+        "otoscopy_discharge",
+        "history_chronic_infection"
+      ]
+    },
+    {
+      "rule_id": "R11-otosclerosis",
+      "side": "left",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    },
+    {
+      "rule_id": "R12-loss-type",
+      "side": "left",
+      "missing": [
+        "bone_conduction_db",
+        "air_bone_gap_db"
+      ]
+    }
+  ],
+  "structure_mappings": [],
+  "review_status": "pending"
+}

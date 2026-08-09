@@ -1,0 +1,199 @@
+[
+  {
+    "disorder_id": "cerumen-impaction",
+    "name": "Cerumen impaction",
+    "category": "outer-ear",
+    "evidence_renderer": ["otoscopy-findings", "audiogram"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-external-acoustic-meatus", "role": "primary", "source": "DOI:10.1177/0194599816671491", "note": "cerumen accumulates in the external acoustic meatus" },
+      { "structure_id": "ear-l-external-acoustic-meatus", "role": "primary", "source": "DOI:10.1177/0194599816671491", "note": "cerumen accumulates in the external acoustic meatus" }
+    ],
+    "derived_by_rules": ["R01-cerumen-impaction"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "otitis-media-effusion",
+    "name": "Otitis media with effusion",
+    "category": "middle-ear",
+    "evidence_renderer": ["tympanogram", "audiogram"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-tympanic-cavity", "role": "primary", "source": "PMID:26832942", "note": "effusion occupies the middle ear cleft" },
+      { "structure_id": "ear-l-tympanic-cavity", "role": "primary", "source": "PMID:26832942", "note": "effusion occupies the middle ear cleft" },
+      { "structure_id": "ear-r-tympanic-membrane", "role": "secondary", "source": "PMID:26832942", "note": "drum mobility reduced by the effusion behind it" },
+      { "structure_id": "ear-l-tympanic-membrane", "role": "secondary", "source": "PMID:26832942", "note": "drum mobility reduced by the effusion behind it" }
+    ],
+    "derived_by_rules": ["R02-ome"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "tm-perforation",
+    "name": "Tympanic membrane perforation",
+    "category": "middle-ear",
+    "evidence_renderer": ["otoscopy-findings", "tympanogram", "audiogram"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-tympanic-membrane", "role": "primary", "source": "NEEDS_SOURCE", "note": "TODO(ent-review) confirm citation for the anatomical claim" },
+      { "structure_id": "ear-l-tympanic-membrane", "role": "primary", "source": "NEEDS_SOURCE", "note": "TODO(ent-review) confirm citation for the anatomical claim" }
+    ],
+    "derived_by_rules": ["R03-tm-perforation"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "eustachian-tube-dysfunction",
+    "name": "Eustachian tube dysfunction",
+    "category": "middle-ear",
+    "evidence_renderer": ["tympanogram"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-auditory-tube", "role": "primary", "source": "NEEDS_SOURCE", "note": "TODO(ent-review) confirm citation for the anatomical claim" },
+      { "structure_id": "ear-l-auditory-tube", "role": "primary", "source": "NEEDS_SOURCE", "note": "TODO(ent-review) confirm citation for the anatomical claim" }
+    ],
+    "derived_by_rules": ["R04-etd"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "acute-otitis-media",
+    "name": "Acute otitis media",
+    "category": "middle-ear",
+    "evidence_renderer": ["otoscopy-findings", "tympanogram"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-tympanic-cavity", "role": "primary", "source": "PMID:23439909", "note": "middle ear inflammation with effusion" },
+      { "structure_id": "ear-l-tympanic-cavity", "role": "primary", "source": "PMID:23439909", "note": "middle ear inflammation with effusion" },
+      { "structure_id": "ear-r-tympanic-membrane", "role": "primary", "source": "PMID:23439909", "note": "bulging of the tympanic membrane is the defining diagnostic sign" },
+      { "structure_id": "ear-l-tympanic-membrane", "role": "primary", "source": "PMID:23439909", "note": "bulging of the tympanic membrane is the defining diagnostic sign" }
+    ],
+    "derived_by_rules": ["R05-aom"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "otitis-externa",
+    "name": "Otitis externa",
+    "category": "outer-ear",
+    "evidence_renderer": ["otoscopy-findings"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-external-acoustic-meatus", "role": "primary", "source": "PMID:24492208", "note": "diffuse inflammation of the external ear canal" },
+      { "structure_id": "ear-l-external-acoustic-meatus", "role": "primary", "source": "PMID:24492208", "note": "diffuse inflammation of the external ear canal" },
+      { "structure_id": "ear-r-auricle", "role": "secondary", "source": "PMID:24492208", "note": "may also involve the pinna" },
+      { "structure_id": "ear-l-auricle", "role": "secondary", "source": "PMID:24492208", "note": "may also involve the pinna" }
+    ],
+    "derived_by_rules": ["R06-otitis-externa"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "otomycosis",
+    "name": "Otomycosis",
+    "category": "outer-ear",
+    "evidence_renderer": ["otoscopy-findings"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-external-acoustic-meatus", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R07" },
+      { "structure_id": "ear-l-external-acoustic-meatus", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R07" }
+    ],
+    "derived_by_rules": ["R07-otomycosis"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "csom",
+    "name": "Chronic suppurative otitis media",
+    "category": "middle-ear",
+    "evidence_renderer": ["otoscopy-findings", "audiogram"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-tympanic-membrane", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R08" },
+      { "structure_id": "ear-l-tympanic-membrane", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R08" },
+      { "structure_id": "ear-r-tympanic-cavity", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R08" },
+      { "structure_id": "ear-l-tympanic-cavity", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R08" }
+    ],
+    "derived_by_rules": ["R08-csom"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "noise-induced-hearing-loss",
+    "name": "Noise-induced hearing loss",
+    "category": "sensorineural",
+    "evidence_renderer": ["audiogram"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-cochlea", "role": "primary", "source": "PMID:10971532", "note": "high-frequency notch localises to the basal turn of the cochlea. TODO(ent-review) confirm this anatomical attribution is supported by the cited guideline rather than assumed" },
+      { "structure_id": "ear-l-cochlea", "role": "primary", "source": "PMID:10971532", "note": "high-frequency notch localises to the basal turn of the cochlea. TODO(ent-review) confirm this anatomical attribution is supported by the cited guideline rather than assumed" }
+    ],
+    "derived_by_rules": ["R09-nihl"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "presbycusis",
+    "name": "Age-related hearing loss",
+    "category": "sensorineural",
+    "evidence_renderer": ["audiogram"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-cochlea", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R10" },
+      { "structure_id": "ear-l-cochlea", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R10" }
+    ],
+    "derived_by_rules": ["R10-arhl"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "otosclerosis",
+    "name": "Otosclerosis",
+    "category": "middle-ear",
+    "evidence_renderer": ["audiogram", "tympanogram", "reflex"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-stapes-base", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R11" },
+      { "structure_id": "ear-l-stapes-base", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R11" }
+    ],
+    "derived_by_rules": ["R11-otosclerosis"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "loss-type-classification",
+    "name": "Type of hearing loss",
+    "category": "functional",
+    "evidence_renderer": ["audiogram", "tympanogram", "reflex"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [],
+    "derived_by_rules": ["R12-loss-type", "R13-loss-type-surrogate"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  }
+]

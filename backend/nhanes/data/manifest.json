@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-08-08T16:26:13.557919+00:00",
+  "cycle": "NHANES 2017-2020 pre-pandemic",
+  "base_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles",
+  "licence": "US federal government public-use data, no data use agreement",
+  "files": [
+    {
+      "code": "P_AUX",
+      "description": "Audiometry: air conduction, tympanometry summary, tympanogram type, otoscopy",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUX.xpt",
+      "doc_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUX.htm",
+      "bytes": 3719200,
+      "sha256": "0b7263c229d558e651de2a22207634266b8abf6e97827ba21c4568a0e1f6c4ea",
+      "fetched_at": "2026-08-08T16:26:13.441485+00:00"
+    },
+    {
+      "code": "P_AUXAR",
+      "description": "Acoustic reflex, per ear per stimulus level",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUXAR.xpt",
+      "doc_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUXAR.htm",
+      "bytes": 90812416,
+      "sha256": "f6d2b98a401062ba47f50d15925ad5e9a220c15ecc259c73b4c8ff9d6dc832e1",
+      "fetched_at": "2026-08-08T16:26:13.526415+00:00"
+    },
+    {
+      "code": "P_AUXTYM",
+      "description": "Tympanometry raw pressure and admittance arrays (256 points per ear)",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUXTYM.xpt",
+      "doc_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUXTYM.htm",
+      "bytes": 21186158,
+      "sha256": "c393a021972319850945cab00bee91ce4c7f433edd5e27e70b0138529e316f10",
+      "fetched_at": "2026-08-08T16:26:13.546906+00:00"
+    },
+    {
+      "code": "P_AUQ",
+      "description": "Audiometry questionnaire: tinnitus, noise exposure, hearing difficulty",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUQ.xpt",
+      "doc_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUQ.htm",
+      "bytes": 6962400,
+      "sha256": "5d4f5b295651c7bb793a43201c12973dc790b874545b3aecf6e703337866c7f5",
+      "fetched_at": "2026-08-08T16:26:13.554160+00:00"
+    },
+    {
+      "code": "P_DEMO",
+      "description": "Demographics: age, sex, survey design variables",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.xpt",
+      "doc_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.htm",
+      "bytes": 3614720,
+      "sha256": "2e46c6c26bf77cd8989f64011ace12cbf42c0f3e03414eb59acc5328c8f87913",
+      "fetched_at": "2026-08-08T16:26:13.557825+00:00"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+.link,
+.plain,
+.pending {
+  font-family: var(--font-mono);
+  font-size: var(--t-fine);
+  padding: 1px 5px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-right: 4px;
+}
+
+.link {
+  background: var(--select-soft);
+  color: var(--color-select);
+}
+
+.plain {
+  background: var(--color-surface-0);
+  color: var(--color-ink-muted);
+}
+
+.pending {
+  background: var(--pending-soft);
+  border: 1px solid var(--pending-edge);
+  color: var(--color-pending);
+  font-weight: 600;
+  cursor: help;
+}

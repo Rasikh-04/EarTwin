@@ -1,0 +1,124 @@
+.intro {
+  margin: 6px 0 18px;
+  color: var(--color-ink-muted);
+  max-width: 72ch;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 10px;
+}
+
+.card {
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  padding: 12px 13px;
+}
+
+.card[data-blocked] {
+  border-color: var(--pending-edge);
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.name {
+  font-size: var(--t-head);
+}
+
+.category {
+  font-size: var(--t-fine);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-faint);
+}
+
+.count {
+  font-size: var(--t-ctl);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  border: 1px solid var(--color-line);
+  border-radius: 100px;
+  padding: 0 8px;
+}
+
+.count[data-empty] {
+  color: var(--color-ink-faint);
+}
+
+.description {
+  margin: 8px 0 0;
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.pending {
+  margin: 8px 0 0;
+  font-size: var(--t-ctl);
+  color: var(--color-pending);
+}
+
+.pending code {
+  font-weight: 700;
+}
+
+.blocked {
+  margin-top: 9px;
+  background: var(--pending-soft);
+  border: 1px solid var(--pending-edge);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  color: var(--color-pending);
+  font-size: var(--t-ctl);
+  line-height: 1.45;
+}
+
+.blocked ul {
+  margin: 3px 0 0;
+  padding-left: 16px;
+}
+
+.rules {
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.rule {
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  background: var(--color-surface-0);
+  border-radius: var(--radius-sm);
+}
+
+.ruleId {
+  font-size: var(--t-fine);
+  color: var(--color-ink-faint);
+}
+
+.logic {
+  font-family: var(--font-mono);
+  font-size: var(--t-fine);
+  overflow-wrap: anywhere;
+}
+
+.ruleCitations {
+  margin-top: 2px;
+}
+
+.browse {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: var(--t-body);
+}

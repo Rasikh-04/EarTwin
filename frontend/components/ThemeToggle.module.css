@@ -1,0 +1,31 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: inherit;
+  font-size: var(--t-ctl);
+  color: var(--color-ink-muted);
+  background: transparent;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 3px 9px;
+  cursor: pointer;
+  transition: color 160ms, border-color 160ms, background-color 160ms;
+}
+
+.toggle:hover {
+  color: var(--color-ink);
+  border-color: var(--color-line-strong);
+  background: var(--color-surface-2);
+}
+
+.label {
+  /* The glyph carries the meaning on a narrow header; the word is confirmation. */
+  display: none;
+}
+
+@media (min-width: 620px) {
+  .label {
+    display: inline;
+  }
+}

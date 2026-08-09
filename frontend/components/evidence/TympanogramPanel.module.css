@@ -1,0 +1,93 @@
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.ear {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: 10px 11px;
+  border-left-width: 3px;
+}
+
+.ear[data-side="right"] {
+  border-left-color: var(--ear-right);
+}
+
+.ear[data-side="left"] {
+  border-left-color: var(--ear-left);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.side {
+  font-size: var(--t-fine);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-faint);
+}
+
+.ear[data-side="right"] .side {
+  color: var(--ear-right);
+}
+
+.ear[data-side="left"] .side {
+  color: var(--ear-left);
+}
+
+.type {
+  font-weight: 650;
+  font-size: var(--t-head);
+}
+
+.meaning {
+  margin: 2px 0 9px;
+  font-size: var(--t-body);
+  color: var(--color-ink-muted);
+  line-height: 1.4;
+}
+
+.values {
+  margin: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.value {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: var(--t-body);
+}
+
+.value dt {
+  color: var(--color-ink-muted);
+}
+
+.value dd {
+  margin: 0;
+  text-align: right;
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.units {
+  color: var(--color-ink-faint);
+  margin-left: 3px;
+  font-size: var(--t-fine);
+}
+
+.absent {
+  color: var(--color-ink-faint);
+  font-style: italic;
+}

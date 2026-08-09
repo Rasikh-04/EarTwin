@@ -1,0 +1,1181 @@
+[
+  {
+    "case_id": "nhanes-109264",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109270",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109275",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "0-9",
+    "sex": "M",
+    "disorder_ids": [
+      "otitis-media-effusion"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109277",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109278",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "0-9",
+    "sex": "F",
+    "disorder_ids": [],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109279",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109282",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "M",
+    "disorder_ids": [
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109285",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109287",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109296",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109325",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "0-9",
+    "sex": "M",
+    "disorder_ids": [
+      "eustachian-tube-dysfunction"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": null
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109330",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "mild"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109331",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109361",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109364",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "0-9",
+    "sex": "F",
+    "disorder_ids": [
+      "eustachian-tube-dysfunction",
+      "tm-perforation"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": null
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109366",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "eustachian-tube-dysfunction"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109367",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "80+",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "moderately-severe",
+      "left": "moderately-severe"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109382",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "F",
+    "disorder_ids": [
+      "loss-type-classification"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "mild"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109392",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "moderately-severe",
+      "left": "moderately-severe"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109393",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "noise-induced-hearing-loss",
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "mild"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109398",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109399",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109436",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "80+",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "moderately-severe",
+      "left": "moderate"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109449",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "cerumen-impaction"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": null
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109457",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "moderate",
+      "left": "moderate"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109465",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "otitis-media-effusion"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "mild"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109473",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109474",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "80+",
+    "sex": "F",
+    "disorder_ids": [
+      "loss-type-classification",
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "mild"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109483",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "F",
+    "disorder_ids": [
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109499",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109500",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "80+",
+    "sex": "F",
+    "disorder_ids": [
+      "loss-type-classification",
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "mild"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109503",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "M",
+    "disorder_ids": [
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109507",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109520",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "80+",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": "mild"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109539",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109552",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "otitis-media-effusion"
+    ],
+    "who_grade": {
+      "right": "moderately-severe",
+      "left": null
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109565",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "80+",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "noise-induced-hearing-loss",
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "moderate",
+      "left": "moderately-severe"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109570",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "F",
+    "disorder_ids": [
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109577",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "F",
+    "disorder_ids": [
+      "loss-type-classification",
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "moderate"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109588",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "M",
+    "disorder_ids": [
+      "cerumen-impaction",
+      "loss-type-classification",
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "severe",
+      "left": "severe"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109641",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "eustachian-tube-dysfunction"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109658",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "eustachian-tube-dysfunction"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109666",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "F",
+    "disorder_ids": [
+      "loss-type-classification",
+      "otitis-media-effusion"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "mild"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109677",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "F",
+    "disorder_ids": [
+      "otitis-media-effusion"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": null
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109718",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "0-9",
+    "sex": "F",
+    "disorder_ids": [
+      "eustachian-tube-dysfunction"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109747",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "F",
+    "disorder_ids": [
+      "cerumen-impaction",
+      "loss-type-classification",
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109778",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "eustachian-tube-dysfunction"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109801",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "0-9",
+    "sex": "M",
+    "disorder_ids": [
+      "eustachian-tube-dysfunction"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109842",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "cerumen-impaction"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109847",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "otitis-media-effusion",
+      "tm-perforation"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109853",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "0-9",
+    "sex": "F",
+    "disorder_ids": [
+      "eustachian-tube-dysfunction"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": null
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-109944",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "cerumen-impaction"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-110014",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "eustachian-tube-dysfunction"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-110086",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "0-9",
+    "sex": "M",
+    "disorder_ids": [
+      "eustachian-tube-dysfunction",
+      "otitis-media-effusion"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": null
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-110153",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "otitis-media-effusion"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "moderate"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-110205",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "eustachian-tube-dysfunction"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": null
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-110225",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "cerumen-impaction",
+      "noise-induced-hearing-loss"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-110372",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "otitis-media-effusion"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "mild"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-110480",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "cerumen-impaction"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-110662",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "F",
+    "disorder_ids": [
+      "cerumen-impaction",
+      "loss-type-classification"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "moderate"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-110747",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "80+",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "noise-induced-hearing-loss",
+      "otitis-media-effusion"
+    ],
+    "who_grade": {
+      "right": "moderately-severe",
+      "left": "moderately-severe"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-111024",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "0-9",
+    "sex": "F",
+    "disorder_ids": [
+      "loss-type-classification",
+      "otitis-media-effusion"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "mild"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-111141",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "tm-perforation"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-111359",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "0-9",
+    "sex": "M",
+    "disorder_ids": [
+      "cerumen-impaction"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": null
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-111537",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "tm-perforation"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-111689",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "otitis-media-effusion"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-111836",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "M",
+    "disorder_ids": [
+      "cerumen-impaction"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-111949",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "80+",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "noise-induced-hearing-loss",
+      "tm-perforation"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": "moderate"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-112302",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "10-19",
+    "sex": "F",
+    "disorder_ids": [
+      "cerumen-impaction"
+    ],
+    "who_grade": {
+      "right": "normal",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-112416",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "80+",
+    "sex": "M",
+    "disorder_ids": [
+      "cerumen-impaction",
+      "loss-type-classification"
+    ],
+    "who_grade": {
+      "right": "moderate",
+      "left": "moderately-severe"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-114193",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "0-9",
+    "sex": "M",
+    "disorder_ids": [
+      "tm-perforation"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": null
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-114269",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "F",
+    "disorder_ids": [
+      "loss-type-classification",
+      "tm-perforation"
+    ],
+    "who_grade": {
+      "right": "moderately-severe",
+      "left": "moderate"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-116138",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "F",
+    "disorder_ids": [
+      "loss-type-classification",
+      "tm-perforation"
+    ],
+    "who_grade": {
+      "right": "moderate",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-116373",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "70-79",
+    "sex": "M",
+    "disorder_ids": [
+      "loss-type-classification",
+      "tm-perforation"
+    ],
+    "who_grade": {
+      "right": null,
+      "left": "moderate"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-120190",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "80+",
+    "sex": "M",
+    "disorder_ids": [
+      "otitis-media-effusion",
+      "tm-perforation"
+    ],
+    "who_grade": {
+      "right": "moderately-severe",
+      "left": "severe"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-120931",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "80+",
+    "sex": "F",
+    "disorder_ids": [
+      "tm-perforation"
+    ],
+    "who_grade": {
+      "right": "severe",
+      "left": "moderately-severe"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "nhanes-121251",
+    "source": "nhanes",
+    "tier": "public",
+    "age_band": "80+",
+    "sex": "M",
+    "disorder_ids": [
+      "tm-perforation"
+    ],
+    "who_grade": {
+      "right": "moderately-severe",
+      "left": "severe"
+    },
+    "review_status": "pending"
+  }
+]

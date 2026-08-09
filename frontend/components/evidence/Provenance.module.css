@@ -1,0 +1,10 @@
+.provenance {
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-fine);
+  line-height: 1.45;
+  color: var(--color-ink-faint);
+  border-top: 1px dashed var(--color-line);
+  padding-top: 6px;
+  overflow-wrap: anywhere;
+}

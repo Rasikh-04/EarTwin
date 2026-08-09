@@ -1,0 +1,169 @@
+/*
+ * Surface, border and scrolling belong to the slot this panel is placed in
+ * (AtlasViewer's `.detail`), which is what decides whether it is a rail beside
+ * the model or a strip beneath it. This file styles the contents only.
+ */
+.panel {
+  padding: 0 13px 12px;
+}
+
+/* The name and the close button stay reachable however far the reader has
+   scrolled into the provenance. */
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 0 8px;
+  background: var(--color-surface-1);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.name {
+  font-size: var(--t-head);
+}
+
+.id {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-fine);
+  color: var(--color-ink-faint);
+}
+
+.close {
+  background: none;
+  border: none;
+  color: var(--color-ink-faint);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.close:hover {
+  color: var(--color-ink);
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.label {
+  font-size: var(--t-tag);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-faint);
+  margin-bottom: 4px;
+}
+
+.body {
+  margin: 0 0 5px;
+  font-size: var(--t-body);
+  line-height: 1.5;
+}
+
+.pending {
+  margin: 0;
+  font-size: var(--t-ctl);
+  line-height: 1.45;
+  color: var(--color-pending);
+  background: var(--pending-soft);
+  border: 1px solid var(--pending-edge);
+  border-radius: var(--radius-sm);
+  padding: 7px 8px;
+}
+
+.pending code {
+  font-weight: 700;
+}
+
+.mappings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.mapping {
+  border-left: 2px solid var(--color-line);
+  padding-left: 9px;
+}
+
+.mapping[data-role="primary"] {
+  border-left-color: var(--danger);
+}
+
+.mapping[data-role="secondary"] {
+  border-left-color: var(--color-pending);
+}
+
+.role {
+  font-size: var(--t-tag);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.mapping[data-role="primary"] .role {
+  color: var(--danger);
+}
+
+.mapping[data-role="secondary"] .role {
+  color: var(--color-pending);
+}
+
+.via {
+  font-family: var(--font-mono);
+  font-size: var(--t-fine);
+  color: var(--color-ink-faint);
+  margin-left: 6px;
+}
+
+.substituted {
+  margin: 5px 0 0;
+  font-size: var(--t-ctl);
+  line-height: 1.45;
+  color: var(--color-pending);
+}
+
+.substituted code {
+  font-size: var(--t-fine);
+}
+
+.notes {
+  margin: 4px 0 0;
+  font-size: var(--t-body);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.provenance {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-tag);
+  color: var(--color-ink-faint);
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--t-fine);
+  color: var(--color-ink-faint);
+}
+
+.meshStatus[data-status="verified"] {
+  color: var(--color-ink-muted);
+}
+
+.meshStatus[data-status="absent"] {
+  color: var(--color-pending);
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eartwin.local/contract/disorder.schema.json",
+  "title": "EarTwin disorder catalog",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "disorder_id",
+      "name",
+      "category",
+      "evidence_renderer",
+      "description",
+      "description_source",
+      "affected_structures",
+      "derived_by_rules",
+      "case_ids",
+      "review_status"
+    ],
+    "properties": {
+      "disorder_id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "enum": [
+          "outer-ear",
+          "middle-ear",
+          "inner-ear",
+          "sensorineural",
+          "functional"
+        ]
+      },
+      "evidence_renderer": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "audiogram",
+            "tympanogram",
+            "reflex",
+            "otoscopy-findings"
+          ]
+        },
+        "description": "The only switch the frontend uses to pick an evidence view. Rendered as tabs in listed order, first active."
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description_source": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "affected_structures": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "structure_id",
+            "role",
+            "source"
+          ],
+          "properties": {
+            "structure_id": {
+              "type": "string"
+            },
+            "role": {
+              "enum": [
+                "primary",
+                "secondary"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Never null. This is the field most likely to be filled in from general knowledge, and it must not be."
+            },
+            "note": {
+              "type": "string"
+            },
+            "substituted_for": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Set when the atlas has no geometry for the structure the anatomical claim names, so the highlight lands on `structure_id` instead. Carries the original structure id so the claim is not silently weakened. The substitution and its reason live in backend/derive/structure_substitutions.py; the absent structures are listed in docs/ATLAS_COVERAGE.md."
+            }
+          }
+        }
+      },
+      "derived_by_rules": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^R[0-9]{2}-[a-z0-9-]+$"
+        },
+        "description": "Non-empty. A disorder with no rule cannot be produced and does not belong in the catalog."
+      },
+      "case_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "cases": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "case_id",
+            "label"
+          ],
+          "properties": {
+            "case_id": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string",
+              "description": "Derived by the backend from computed values, never authored by hand."
+            }
+          }
+        }
+      },
+      "review_status": {
+        "enum": [
+          "pending",
+          "reviewed"
+        ]
+      }
+    }
+  }
+}

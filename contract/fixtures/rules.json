@@ -1,0 +1,267 @@
+[
+  {
+    "rule_id": "R01-cerumen-impaction",
+    "disorder_id": "cerumen-impaction",
+    "sources": [
+      "nhanes",
+      "clinic"
+    ],
+    "required_inputs": [
+      "otoscopy_impacted_cerumen"
+    ],
+    "logic": "otoscopy_impacted_cerumen == true",
+    "confidence": "high",
+    "citations": [
+      "DOI:10.1177/0194599816671491"
+    ],
+    "caveat": "Presence of cerumen is not impaction. Only the impacted flag fires this rule; excessive cerumen does not.",
+    "ui_label": "Impacted cerumen recorded on otoscopy",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R02-ome",
+    "disorder_id": "otitis-media-effusion",
+    "sources": [
+      "nhanes",
+      "clinic"
+    ],
+    "required_inputs": [
+      "tympanogram_type",
+      "ear_canal_volume",
+      "otoscopy_perforation"
+    ],
+    "logic": "tympanogram_type == 'B' AND ear_canal_volume within age-normal range AND otoscopy_perforation == false",
+    "confidence": "moderate",
+    "citations": [
+      "PMID:5455571",
+      "PMID:26832942",
+      "PMID:3632475"
+    ],
+    "caveat": "Tympanometry infers effusion, it does not visualise it. The guideline reference standard is pneumatic otoscopy, which neither tier performs. Canal volume normal range is TODO(ent-review) and age dependent.",
+    "ui_label": "Tympanometric pattern consistent with middle ear effusion",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R03-tm-perforation",
+    "disorder_id": "tm-perforation",
+    "sources": [
+      "nhanes",
+      "clinic"
+    ],
+    "required_inputs": [
+      "tympanogram_type",
+      "ear_canal_volume",
+      "otoscopy_perforation"
+    ],
+    "logic": "(tympanogram_type == 'B' AND ear_canal_volume > age-normal upper bound) OR otoscopy_perforation == true",
+    "confidence": "moderate",
+    "citations": [
+      "PMID:5455571",
+      "PMID:3632475"
+    ],
+    "caveat": "A patent ventilation tube produces the same tympanometric pattern and cannot be distinguished. NHANES codes this as possible perforated eardrum in a screening exam. Large-volume cutoff is TODO(ent-review).",
+    "ui_label": "Pattern consistent with an open tympanic membrane",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R04-etd",
+    "disorder_id": "eustachian-tube-dysfunction",
+    "sources": [
+      "nhanes",
+      "clinic"
+    ],
+    "required_inputs": [
+      "tympanogram_type",
+      "middle_ear_pressure"
+    ],
+    "logic": "tympanogram_type == 'C' AND middle_ear_pressure <= -100",
+    "confidence": "moderate",
+    "citations": [
+      "PMID:5455571"
+    ],
+    "caveat": "Negative middle ear pressure is common, often transient, and frequently of no clinical significance. Presented as a finding, not a disorder. The -100 daPa cutoff is TODO(ent-review); published values range from -100 to -200.",
+    "ui_label": "Negative middle ear pressure",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R05-aom",
+    "disorder_id": "acute-otitis-media",
+    "sources": [
+      "clinic"
+    ],
+    "required_inputs": [
+      "otoscopy_bulging",
+      "symptom_otalgia"
+    ],
+    "logic": "otoscopy_bulging == true AND symptom_otalgia == true AND recent onset",
+    "confidence": "moderate",
+    "citations": [
+      "PMID:23439909"
+    ],
+    "caveat": "Guideline scope is children 6 months through 12 years. Applying these criteria to an adult record is outside the source's scope and the case must record that it did so. NHANES otoscopy has no bulging category, so the public tier records INSUFFICIENT_INPUT.",
+    "ui_label": "Otoscopic findings consistent with acute otitis media",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R06-otitis-externa",
+    "disorder_id": "otitis-externa",
+    "sources": [
+      "clinic"
+    ],
+    "required_inputs": [
+      "otoscopy_inflammation",
+      "symptom_otalgia"
+    ],
+    "logic": "otoscopy_inflammation == true AND symptom_otalgia == true",
+    "confidence": "moderate",
+    "citations": [
+      "PMID:24492208"
+    ],
+    "caveat": "The guideline describes diffuse canal inflammation with tenderness on tragal pressure. The clinic schema records inflammation as a single boolean with no tenderness field, so this fires on a coarser signal than the source describes.",
+    "ui_label": "Findings consistent with otitis externa",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R07-otomycosis",
+    "disorder_id": "otomycosis",
+    "sources": [
+      "clinic"
+    ],
+    "required_inputs": [
+      "otoscopy_fungi"
+    ],
+    "logic": "otoscopy_fungi == true",
+    "confidence": "low",
+    "citations": [
+      "NEEDS_SOURCE"
+    ],
+    "caveat": "BLOCKED. No major society clinical practice guideline for otomycosis was found to cite. Does not ship until an ENT supplies a reference or confirms the otoscopic finding alone is sufficient for the label.",
+    "ui_label": "Fungal appearance recorded in the ear canal",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R08-csom",
+    "disorder_id": "csom",
+    "sources": [
+      "clinic"
+    ],
+    "required_inputs": [
+      "otoscopy_perforation",
+      "otoscopy_discharge",
+      "history_chronic_infection"
+    ],
+    "logic": "otoscopy_perforation == true AND otoscopy_discharge == true AND history_chronic_infection == true",
+    "confidence": "moderate",
+    "citations": [
+      "NEEDS_SOURCE"
+    ],
+    "caveat": "BLOCKED. The usual reference is a WHO report defining CSOM by persistent perforation with discharge over a stated duration, which is not verified and so not cited. The clinic schema has no otorrhoea duration field, so even with a source the duration criterion may not be evaluable; if it is not, relabel as perforation with active discharge.",
+    "ui_label": "Perforation with active discharge",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R09-nihl",
+    "disorder_id": "noise-induced-hearing-loss",
+    "sources": [
+      "nhanes",
+      "clinic"
+    ],
+    "required_inputs": [
+      "air_conduction_db",
+      "notch",
+      "history_noise_exposure"
+    ],
+    "logic": "notch == true AND history_noise_exposure == true. Notch per Coles: threshold at 3, 4 or 6 kHz worse by 10 dB or more than at the preceding frequencies, with recovery at 8 kHz.",
+    "confidence": "low",
+    "citations": [
+      "PMID:10971532"
+    ],
+    "caveat": "These are medicolegal criteria for adjudicating individual compensation claims, applied here to a cross-sectional screening dataset with no verified occupational history and no serial audiograms. That is not what they were written for. The clinic tier stops at 4 kHz so the recovery-at-8-kHz component cannot be evaluated there, and the case must record that the criterion was partial.",
+    "ui_label": "Audiometric pattern consistent with noise exposure",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R10-arhl",
+    "disorder_id": "presbycusis",
+    "sources": [
+      "nhanes",
+      "clinic"
+    ],
+    "required_inputs": [
+      "age_band",
+      "configuration",
+      "tympanogram_type",
+      "notch"
+    ],
+    "logic": "age_band >= 60 AND configuration == 'sloping' AND symmetric between ears AND tympanogram_type == 'A' AND notch == false",
+    "confidence": "low",
+    "citations": [
+      "NEEDS_SOURCE"
+    ],
+    "caveat": "BLOCKED. Presbycusis is a diagnosis of exclusion defined by the absence of other causes rather than by a threshold rule, so a reviewer must confirm a rule-based derivation is defensible at all. Age plus a sloping loss is a pattern; every other cause of high-frequency loss produces the same audiogram. Deliberately mutually exclusive with R09 via the notch exclusion.",
+    "ui_label": "Audiometric pattern consistent with age-related hearing loss",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R11-otosclerosis",
+    "disorder_id": "otosclerosis",
+    "sources": [
+      "clinic"
+    ],
+    "required_inputs": [
+      "air_bone_gap_db",
+      "bone_conduction_db",
+      "tympanogram_type",
+      "acoustic_reflex"
+    ],
+    "logic": "air_bone_gap_db significant AND bone conduction dip maximal at 2 kHz AND tympanogram_type in ('A','As') AND acoustic_reflex == absent",
+    "confidence": "low",
+    "citations": [
+      "NEEDS_SOURCE"
+    ],
+    "caveat": "BLOCKED. The Carhart notch attribution is unverified. Most likely of the thirteen to be cut: there are 19 clinic records total and otosclerosis is unlikely to appear in them. A rule that never fires is better dropped than kept for completeness.",
+    "ui_label": "Pattern consistent with stapes fixation",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R12-loss-type",
+    "disorder_id": "loss-type-classification",
+    "sources": [
+      "clinic"
+    ],
+    "required_inputs": [
+      "air_conduction_db",
+      "bone_conduction_db",
+      "air_bone_gap_db",
+      "pta4_db"
+    ],
+    "logic": "conductive if air_bone_gap significant and bone normal; sensorineural if no significant gap and both elevated; mixed if significant gap and bone elevated; normal if pta4_db < 20 in both ears",
+    "confidence": "moderate",
+    "citations": [
+      "WHO:2021"
+    ],
+    "caveat": "Air-bone gap significance threshold is TODO(ent-review); published sources use 10 dB and 15 dB about equally. WHO 2021 moved the normal boundary from 25 dB to 20 dB, so this disagrees with pre-2021 literature by design.",
+    "ui_label": "Type of hearing loss",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R13-loss-type-surrogate",
+    "disorder_id": "loss-type-classification",
+    "sources": [
+      "nhanes"
+    ],
+    "required_inputs": [
+      "tympanogram_type",
+      "acoustic_reflex",
+      "pta4_db"
+    ],
+    "logic": "middle ear involvement likely if (tympanogram_type in ('B','C') OR acoustic_reflex == absent) AND pta4_db elevated; unlikely if tympanogram_type == 'A' AND acoustic_reflex == present AND pta4_db elevated; otherwise indeterminate",
+    "confidence": "low",
+    "citations": [
+      "PMID:5455571"
+    ],
+    "caveat": "The public tier's replacement for R12, since NHANES has no bone conduction. Outputs middle ear involvement likely or unlikely, never conductive or sensorineural. Conductive is a term defined by the air-bone gap and this tier does not have one. Keeping the two vocabularies distinct is what stops the weaker inference being read as the stronger one.",
+    "ui_label": "Middle ear involvement",
+    "review_status": "pending"
+  }
+]

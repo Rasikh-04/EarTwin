@@ -1,0 +1,197 @@
+{
+  "case_id": "efp-fixture-001",
+  "source_dataset": "clinic export 2026",
+  "source": "clinic",
+  "tier": "public",
+  "anonymized_meta": {
+    "age_band": "5-14",
+    "sex": "M"
+  },
+  "measurements": {
+    "right": {
+      "air_conduction_db": {
+        "250": 35,
+        "500": 40,
+        "1000": 40,
+        "2000": 35,
+        "4000": 30
+      },
+      "bone_conduction_db": {
+        "250": 5,
+        "500": 10,
+        "1000": 10,
+        "2000": 10,
+        "4000": 5
+      },
+      "air_bone_gap_db": {
+        "250": 30,
+        "500": 30,
+        "1000": 30,
+        "2000": 25,
+        "4000": 25
+      },
+      "pta4_db": 36.25,
+      "high_frequency_average_db": null,
+      "who_grade": "moderate",
+      "configuration": "flat",
+      "notch": false,
+      "tympanogram": {
+        "type": "B",
+        "peak_pressure_dapa": null,
+        "canal_volume_cm3": 0.7,
+        "compliance_mmho": null,
+        "width_dapa": null,
+        "provenance": "clinic intake, hearing assessment result section"
+      },
+      "acoustic_reflex": {
+        "detected": false,
+        "provenance": "clinic intake, hearing assessment section"
+      },
+      "otoscopy": {
+        "normal": false,
+        "excessive_cerumen": false,
+        "impacted_cerumen": false,
+        "perforation": false,
+        "dullness": true,
+        "red_bulging": false,
+        "inflammation": false,
+        "fungi": false,
+        "discharge": false,
+        "provenance": "clinic intake, basic ear examination section"
+      }
+    },
+    "left": {
+      "air_conduction_db": {
+        "250": 30,
+        "500": 35,
+        "1000": 40,
+        "2000": 35,
+        "4000": 30
+      },
+      "bone_conduction_db": {
+        "250": 5,
+        "500": 5,
+        "1000": 10,
+        "2000": 10,
+        "4000": 5
+      },
+      "air_bone_gap_db": {
+        "250": 25,
+        "500": 30,
+        "1000": 30,
+        "2000": 25,
+        "4000": 25
+      },
+      "pta4_db": 35.0,
+      "high_frequency_average_db": null,
+      "who_grade": "moderate",
+      "configuration": "flat",
+      "notch": false,
+      "tympanogram": {
+        "type": "B",
+        "peak_pressure_dapa": null,
+        "canal_volume_cm3": 0.65,
+        "compliance_mmho": null,
+        "width_dapa": null,
+        "provenance": "clinic intake, hearing assessment result section"
+      },
+      "acoustic_reflex": {
+        "detected": false,
+        "provenance": "clinic intake, hearing assessment section"
+      },
+      "otoscopy": {
+        "normal": false,
+        "excessive_cerumen": false,
+        "impacted_cerumen": false,
+        "perforation": false,
+        "dullness": true,
+        "red_bulging": false,
+        "inflammation": false,
+        "fungi": false,
+        "discharge": false,
+        "provenance": "clinic intake, basic ear examination section"
+      }
+    }
+  },
+  "derived": [
+    {
+      "rule_id": "R02-ome",
+      "disorder_id": "otitis-media-effusion",
+      "side": "both",
+      "confidence": "moderate",
+      "fired_on": {
+        "tympanogram_type": "B",
+        "ear_canal_volume": 0.7,
+        "otoscopy_perforation": false
+      },
+      "provenance": "computed: rule R02-ome over clinic export row, canal volume within age-normal range TODO(ent-review)"
+    },
+    {
+      "rule_id": "R12-loss-type",
+      "disorder_id": "loss-type-classification",
+      "side": "both",
+      "confidence": "moderate",
+      "fired_on": {
+        "air_bone_gap_db_significant_at": [
+          "250",
+          "500",
+          "1000",
+          "2000",
+          "4000"
+        ],
+        "bone_conduction_normal": true,
+        "result": "conductive"
+      },
+      "provenance": "computed: rule R12-loss-type over clinic export row, significance threshold TODO(ent-review)"
+    }
+  ],
+  "insufficient_input": [
+    {
+      "rule_id": "R09-nihl",
+      "missing": [
+        "history_noise_exposure"
+      ]
+    },
+    {
+      "rule_id": "R11-otosclerosis",
+      "missing": [
+        "acoustic_reflex at required levels"
+      ]
+    }
+  ],
+  "structure_mappings": [
+    {
+      "structure_id": "ear-r-tympanic-cavity",
+      "role": "primary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R02-ome",
+      "provenance": "joined: disorder otitis-media-effusion affected_structures, cited PMID:26832942",
+      "notes": ""
+    },
+    {
+      "structure_id": "ear-l-tympanic-cavity",
+      "role": "primary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R02-ome",
+      "provenance": "joined: disorder otitis-media-effusion affected_structures, cited PMID:26832942",
+      "notes": ""
+    },
+    {
+      "structure_id": "ear-r-tympanic-membrane",
+      "role": "secondary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R02-ome",
+      "provenance": "joined: disorder otitis-media-effusion affected_structures, cited PMID:26832942",
+      "notes": ""
+    },
+    {
+      "structure_id": "ear-l-tympanic-membrane",
+      "role": "secondary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R02-ome",
+      "provenance": "joined: disorder otitis-media-effusion affected_structures, cited PMID:26832942",
+      "notes": ""
+    }
+  ],
+  "review_status": "pending"
+}

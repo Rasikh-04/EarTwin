@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eartwin.local/contract/rule.schema.json",
+  "title": "EarTwin derivation rule catalog",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rule_id",
+      "disorder_id",
+      "sources",
+      "required_inputs",
+      "logic",
+      "confidence",
+      "citations",
+      "caveat",
+      "ui_label",
+      "review_status"
+    ],
+    "properties": {
+      "rule_id": { "type": "string", "pattern": "^R[0-9]{2}-[a-z0-9-]+$" },
+      "disorder_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+      "sources": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": { "enum": ["nhanes", "clinic"] },
+        "description": "Which data source can supply this rule's required_inputs. This is about measurement availability, not about publication. A de-identified clinic case published on the public tier still carries bone conduction, so clinic-source rules run on it."
+      },
+      "required_inputs": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "air_conduction_db", "bone_conduction_db", "air_bone_gap_db",
+            "pta4_db", "high_frequency_average_db", "configuration",
+            "notch", "who_grade", "age_band",
+            "tympanogram_type", "ear_canal_volume", "middle_ear_pressure",
+            "tympanometric_width", "static_compliance", "acoustic_reflex",
+            "otoscopy_impacted_cerumen", "otoscopy_excessive_cerumen", "otoscopy_perforation",
+            "otoscopy_bulging", "otoscopy_inflammation", "otoscopy_fungi",
+            "otoscopy_discharge", "symptom_otalgia", "symptom_tinnitus",
+            "symptom_vertigo", "history_noise_exposure", "history_chronic_infection"
+          ]
+        },
+        "description": "Fixed vocabulary. A typo here silently disables a rule, so the enum is closed."
+      },
+      "logic": { "type": "string", "minLength": 1 },
+      "confidence": { "enum": ["high", "moderate", "low"] },
+      "citations": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "minLength": 1 },
+        "description": "Never empty. The literal NEEDS_SOURCE marks a blocked rule and fails the shipping build."
+      },
+      "caveat": { "type": "string" },
+      "ui_label": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The exact string the frontend renders. The frontend must not compose its own phrasing for a derived disorder."
+      },
+      "review_status": { "enum": ["pending", "reviewed"] }
+    }
+  }
+}

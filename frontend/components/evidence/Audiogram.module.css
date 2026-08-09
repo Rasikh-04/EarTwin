@@ -1,0 +1,130 @@
+.figure {
+  margin: 0;
+}
+
+/*
+ * Centred rather than left-aligned, and allowed more width than it used to
+ * have. The cap exists so eight octaves against 120 dB do not stretch into a
+ * shape no audiologist would recognise; 560 keeps the plot close to the
+ * proportions of a printed audiogram while filling the reading column.
+ */
+.svg {
+  width: 100%;
+  height: auto;
+  max-width: 560px;
+  margin: 0 auto;
+  display: block;
+  overflow: visible;
+}
+
+.normalBand {
+  fill: color-mix(in srgb, var(--color-select) 7%, transparent);
+}
+
+.gridLine {
+  stroke: var(--color-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.axisLine {
+  stroke: var(--color-line-strong);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.tickLabel {
+  fill: var(--color-ink-faint);
+  font-size: var(--t-micro);
+  font-family: var(--font-mono);
+  text-anchor: end;
+}
+
+.axisTitle {
+  fill: var(--color-ink-faint);
+  font-size: var(--t-micro);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.traceLine {
+  fill: none;
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.trace[data-side="right"] .traceLine {
+  stroke: var(--ear-right);
+}
+
+.trace[data-side="left"] .traceLine {
+  stroke: var(--ear-left);
+}
+
+.markerRight {
+  fill: none;
+  stroke: var(--ear-right);
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.markerLeft {
+  fill: none;
+  stroke: var(--ear-left);
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.hitArea {
+  fill: transparent;
+}
+
+.point {
+  cursor: crosshair;
+}
+
+.point[data-active] .markerRight,
+.point[data-active] .markerLeft {
+  stroke-width: 3;
+}
+
+.pointLabel {
+  font-size: var(--t-tag);
+  font-family: var(--font-mono);
+  fill: var(--color-ink);
+  paint-order: stroke;
+  stroke: var(--color-surface-1);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: var(--t-ctl);
+  color: var(--color-ink-muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legendItem[data-side="right"] {
+  color: var(--ear-right);
+}
+
+.legendItem[data-side="left"] {
+  color: var(--ear-left);
+}
+
+.notMeasured {
+  flex-basis: 100%;
+  color: var(--color-ink-faint);
+  font-style: italic;
+  line-height: 1.4;
+}

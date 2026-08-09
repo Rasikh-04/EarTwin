@@ -1,0 +1,315 @@
+/*
+ * The viewer lays itself out against its own width, not the window's.
+ *
+ * It is embedded twice at very different sizes — nearly full width on the atlas
+ * page, and in one column of a three-column case workspace — so a viewport
+ * media query would give the narrow instance the wide instance's layout. A
+ * container query asks the only question that matters: how much room was this
+ * viewer actually handed.
+ */
+.viewer {
+  /* The container being measured. It has to be an ancestor of the grid rather
+     than the grid itself — an element cannot answer a container query about
+     its own width. */
+  container-type: inline-size;
+  /* One height for the stage and the detail rail beside it, so opening a
+     structure never changes how tall the viewer is. */
+  --stage-height: clamp(320px, 56vh, 620px);
+}
+
+.frame {
+  display: grid;
+  gap: 10px;
+  align-items: stretch;
+}
+
+/*
+ * The stage is the frame: the WebGL canvas renders transparent over this radial
+ * gradient (see the `alpha: true` renderer in AtlasViewer.tsx), so the
+ * background follows the theme without a per-frame uniform update. Same
+ * arrangement as BrainTwin's `.stage`.
+ */
+.stage {
+  position: relative;
+  min-width: 0;
+  height: var(--stage-height);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  background: radial-gradient(
+    120% 120% at 42% 32%,
+    var(--stage-0) 0%,
+    var(--stage-1) 34%,
+    var(--stage-2) 68%,
+    var(--stage-3) 100%
+  );
+  isolation: isolate;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Note: touch-action on the <canvas> is r3f's to set — it writes the element's
+   inline style, which beats anything declared here. It leaves it at `auto`,
+   which is what lets a touch reader scroll the page past the viewer, so this
+   file deliberately does not try to override it. */
+
+/*
+ * Structure detail. Below the stage by default — narrow is the harder case and
+ * the one the case workspace hands us — and beside it once the viewer has the
+ * width to spare. It was previously an overlay pinned to the stage's top right,
+ * where it covered the model it was describing and collided with the layer
+ * panel already parked there.
+ */
+.detail {
+  min-width: 0;
+  /* Stage (56vh) plus this has to stay inside one screen: in the case
+     workspace the whole viewer is a sticky column, and anything taller than the
+     viewport pins its own bottom out of reach. */
+  max-height: clamp(200px, 28vh, 330px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  animation: bt-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@container (min-width: 760px) {
+  .viewer[data-detail] .frame {
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 300px);
+  }
+
+  .detail {
+    max-height: var(--stage-height);
+  }
+}
+
+/*
+ * Floating tools. These carry the global `.panel` class as well, which supplies
+ * the translucent surface, blur, border and shadow; only layout lives here.
+ *
+ * Four corners, one tool each, so nothing overlaps anything else at any width:
+ * hover label top left, layers top right, view controls bottom left, zoom and
+ * the navigation hint bottom right.
+ */
+.controls {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 5px 7px;
+  /* Tighter than the default panel radius so it reads as a bar, not a card. */
+  border-radius: 100px;
+  max-width: calc(100% - 20px);
+}
+
+.prompt {
+  font-size: var(--t-fine);
+  color: var(--color-ink-faint);
+  padding-left: 4px;
+}
+
+.controls button,
+.zoomBar button {
+  font: inherit;
+  font-size: var(--t-ctl);
+  background: var(--color-surface-0);
+  border: 1px solid var(--color-line);
+  color: var(--color-ink-muted);
+  border-radius: 100px;
+  padding: 3px 11px;
+  cursor: pointer;
+  transition: background-color 160ms, color 160ms, border-color 160ms;
+}
+
+.controls button:hover,
+.zoomBar button:hover {
+  background: var(--color-surface-2);
+  border-color: var(--color-line-strong);
+  color: var(--color-ink);
+}
+
+.controls button[data-side="right"] {
+  border-color: color-mix(in oklab, var(--ear-right) 55%, transparent);
+  color: var(--ear-right);
+}
+
+.controls button[data-side="left"] {
+  border-color: color-mix(in oklab, var(--ear-left) 55%, transparent);
+  color: var(--ear-left);
+}
+
+/* The skin toggle is a state, not a navigation step, so it reads as pressed
+   rather than as another destination button. */
+.ghostToggle[data-active] {
+  background: var(--select-soft);
+  border-color: color-mix(in oklab, var(--color-select) 45%, transparent);
+  color: var(--color-select);
+}
+
+.sideToggle {
+  display: flex;
+  gap: 3px;
+}
+
+.sideToggle button {
+  width: 28px;
+  padding: 3px 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.sideToggle button[data-side="right"][data-active] {
+  background: var(--ear-right);
+  border-color: var(--ear-right);
+  color: #fff;
+}
+
+.sideToggle button[data-side="left"][data-active] {
+  background: var(--ear-left);
+  border-color: var(--ear-left);
+  color: #fff;
+}
+
+/*
+ * Zoom, on screen rather than only on the keyboard. Ctrl + wheel and trackpad
+ * pinch both work, but a reader has no way to discover either and a touch
+ * device has neither.
+ */
+.zoomBar {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px;
+  border-radius: 100px;
+}
+
+.zoomBar button {
+  min-width: 26px;
+  padding: 3px 6px;
+  font-family: var(--font-mono);
+  line-height: 1.2;
+}
+
+.resetView {
+  font-family: var(--font-sans) !important;
+  padding: 3px 10px !important;
+}
+
+/*
+ * Layer visibility. The same affordance BrainTwin's LayerControls gives: any
+ * layer can be taken out of the way, which matters most for the temporal bone,
+ * which otherwise encloses everything the cutaway is meant to show.
+ */
+.layerPanel {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px;
+  max-width: calc(100% - 20px);
+}
+
+.layerPanelHeading {
+  font-size: var(--t-tag);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--color-ink-faint);
+  margin-bottom: 2px;
+}
+
+.layerToggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: var(--t-ctl);
+  background: none;
+  border: none;
+  border-radius: 5px;
+  padding: 2px 5px;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  transition: color 160ms, background-color 160ms;
+}
+
+.layerToggle:hover {
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.layerToggle[data-on] {
+  color: var(--color-ink);
+}
+
+/* A filled dot reads as "on" at 8px where a checkbox glyph does not. */
+.layerDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line-strong);
+  flex: none;
+}
+
+.layerToggle[data-on] .layerDot {
+  background: var(--color-select);
+  border-color: var(--color-select);
+}
+
+.navHint {
+  position: absolute;
+  right: 10px;
+  bottom: 46px;
+  margin: 0;
+  pointer-events: none;
+  text-align: right;
+  transition: color 160ms;
+}
+
+/* Confirms the modifier landed, so a reader who tries Ctrl+scroll once knows
+   the viewer heard them. */
+.navHint[data-zooming] {
+  color: var(--color-select);
+}
+
+.hoverLabel {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  max-width: calc(100% - 130px);
+  color: var(--color-ink);
+  font-size: var(--t-body);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+/*
+ * At the width the case workspace column gives the viewer, the hint competes
+ * with the tools for the same corner and loses. The controls carry the same
+ * information by being visible.
+ */
+@container (max-width: 560px) {
+  .navHint {
+    display: none;
+  }
+
+  .prompt {
+    display: none;
+  }
+}

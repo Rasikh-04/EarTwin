@@ -1,0 +1,338 @@
+/*
+ * EarTwin design tokens.
+ *
+ * The palette, type scale and surface conventions are BrainTwin's "clinical
+ * white", ported verbatim from BrainTwin/frontend/src/app/globals.css so the two
+ * apps read as one instrument and the eventual merge is a copy rather than a
+ * reconciliation. BrainTwin declares them inside a Tailwind v4 `@theme` block;
+ * EarTwin has no Tailwind, so the same custom properties live on bare `:root`
+ * and are consumed through `var()` by the CSS modules.
+ *
+ * Two themes. "Clinical light" is the default — a bright imaging-workstation
+ * surface. "Clinical dark" is the alternate for a dim reading room. The choice
+ * is an attribute on <html>, not a media query, so a reader can override their
+ * OS preference (see lib/theme.ts).
+ *
+ * Colour carries clinical meaning here and is never chosen decoratively:
+ *   cyan   = user selection (interaction, no clinical claim)
+ *   rose   = primary involvement    (role: "primary")
+ *   violet = secondary involvement  (role: "secondary")
+ *   amber  = pending expert review / unsourced content
+ *   red/blue = ear laterality, and nothing else (see --ear-right / --ear-left)
+ */
+
+:root {
+  /* --- Clinical light (default) --- */
+  /* Surfaces: cool clinical greys, stepped so panels read as layers over the
+     stage. Panels are near-white; the page sits a touch darker so they lift. */
+  --color-void: #e6ebf1;
+  --color-surface-0: #eef2f7;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #eef2f8;
+  --color-line: #d5dde7;
+  --color-line-strong: #bac5d3;
+
+  /* Text — dark slate on the light surfaces */
+  --color-ink: #16202e;
+  --color-ink-muted: #47546a;
+  --color-ink-faint: #72808f;
+
+  /* Semantic accents, tuned for contrast on a light surface */
+  --color-select: #0891b2;
+  --color-select-dim: #67e8f9;
+  --color-primary-role: #e11d48;
+  --color-secondary-role: #7c3aed;
+  --color-pending: #b45309;
+
+  /* Evidence strength: computed involvement vs cited typical pattern */
+  --color-computed: #047857;
+  --color-cited: #0369a1;
+
+  /*
+   * Derived washes. BrainTwin gets these from Tailwind's opacity modifiers
+   * (bg-select/15, bg-pending/[0.06], border-pending/35). Without Tailwind they
+   * are named once here rather than spelled out as color-mix() at every call
+   * site, and they follow the base hue through a theme flip for free.
+   */
+  --select-soft: color-mix(in oklab, var(--color-select) 15%, transparent);
+  --pending-soft: color-mix(in oklab, var(--color-pending) 8%, transparent);
+  --pending-edge: color-mix(in oklab, var(--color-pending) 35%, transparent);
+
+  /* Stage: an illuminated light-box the anatomy sits inside. */
+  --stage-0: #ffffff;
+  --stage-1: #f2f6fb;
+  --stage-2: #e2e9f2;
+  --stage-3: #d2dbe7;
+  --panel-shadow: 0 6px 22px -14px rgb(20 40 70 / 0.35);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --radius-panel: 10px;
+  /* EarTwin-only. BrainTwin has a single panel radius; the evidence layer here
+     nests small chips inside panels and needs a tighter step. */
+  --radius-sm: 5px;
+
+  /*
+   * Fluid type scale. Every step is a rem value that tracks the fluid root
+   * font-size below and, through it, the viewport. The rem numbers are read at
+   * the 16px baseline (a ~1440px window), which is the size the design was
+   * tuned at.
+   */
+  --t-micro: 0.5625rem;   /* 9px  — micro tags                               */
+  --t-tag: 0.625rem;      /* 10px — uppercase section labels                 */
+  --t-fine: 0.6875rem;    /* 11px — fine print, meta labels, idents          */
+  --t-ctl: 0.71875rem;    /* 11.5px — controls, buttons                      */
+  --t-body: 0.78125rem;   /* 12.5px — body copy, list rows                   */
+  --t-read: 0.8125rem;    /* 13px — reading passages (sourced fields)        */
+  --t-brand: 0.84375rem;  /* 13.5px — wordmark                               */
+  --t-head: 0.9375rem;    /* 15px — panel / case headings                    */
+  --t-head-lg: 1rem;      /* 16px — section title, dialog title              */
+  /*
+   * One step above BrainTwin's scale. BrainTwin tops out at 16px because it is
+   * chrome around a full-viewport atlas; EarTwin has document pages (the case
+   * workspace, the disorder catalogue) with a real page title, and collapsing
+   * that into --t-head-lg would flatten the hierarchy.
+   */
+  --t-title: 1.1875rem;   /* 19px — page title                               */
+
+  /*
+   * EarTwin-only, and load-bearing. Laterality is a hard convention in
+   * audiometry: right is red, left is blue. These must not collapse into
+   * --color-primary-role / --color-cited, and nothing else in the UI may use
+   * them.
+   */
+  --ear-right: #c8342b;
+  --ear-left: #2456c8;
+  --ear-right-soft: #fae5e3;
+  --ear-left-soft: #e2e9fb;
+
+  --danger: #b3261e;
+}
+
+/* --- Clinical dark (alternate) --- */
+:root[data-theme="dark"] {
+  --color-void: #0d1117;
+  --color-surface-0: #10151d;
+  --color-surface-1: #161d28;
+  --color-surface-2: #202a38;
+  --color-line: #2c3849;
+  --color-line-strong: #3d4c63;
+
+  --color-ink: #f0f4f9;
+  --color-ink-muted: #b4c1d3;
+  --color-ink-faint: #8494a8;
+
+  --color-select: #38d6ef;
+  --color-select-dim: #0e7490;
+  --color-primary-role: #fb7185;
+  --color-secondary-role: #a78bfa;
+  --color-pending: #f5b638;
+
+  --color-computed: #34d399;
+  --color-cited: #7dd3fc;
+
+  --stage-0: #1c2634;
+  --stage-1: #141b25;
+  --stage-2: #0d1117;
+  --stage-3: #090c11;
+  --panel-shadow: 0 8px 28px -14px rgb(0 0 0 / 0.6);
+
+  /* Laterality lightened for a dark surface; the hues are unchanged. */
+  --ear-right: #ff6b5e;
+  --ear-left: #6f9bff;
+  --ear-right-soft: #2a1614;
+  --ear-left-soft: #141c2e;
+
+  --danger: #ff7b72;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Fluid root font-size. Authored in rem (against the browser / user base) plus
+ * a vw term, so it respects a reader who has bumped their default size AND
+ * adapts to the window: ~15px in a tight ~1150px window, 16px at ~1440px, up to
+ * 17px past ~1700px. Every rem-based size rides on this one value.
+ *
+ * EarTwin departs from BrainTwin in one way: BrainTwin's atlas owns the whole
+ * viewport so its body is `overflow: hidden`. EarTwin is a document — case
+ * pages, the disorder catalogue — with the viewer embedded in it, so the body
+ * scrolls normally.
+ */
+html {
+  font-size: clamp(0.9375rem, 0.7rem + 0.34vw, 1.0625rem);
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--color-select);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: var(--t-head-lg);
+}
+
+h2 {
+  font-size: var(--t-head);
+}
+
+h3 {
+  font-size: var(--t-read);
+}
+
+code,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+/*
+ * Type scale utilities. One class per step. globals.css is not a CSS module, so
+ * components use these by bare class name alongside their module classes.
+ */
+.t-micro { font-size: var(--t-micro); }
+.t-tag { font-size: var(--t-tag); }
+.t-fine { font-size: var(--t-fine); }
+.t-ctl { font-size: var(--t-ctl); }
+.t-body { font-size: var(--t-body); }
+.t-read { font-size: var(--t-read); }
+.t-brand { font-size: var(--t-brand); }
+.t-head { font-size: var(--t-head); line-height: 1.3; }
+.t-head-lg { font-size: var(--t-head-lg); line-height: 1.25; }
+.t-title { font-size: var(--t-title); line-height: 1.2; }
+
+/*
+ * Identifiers (structure_id, case_id, PMIDs) are always monospace. In a
+ * traceability tool the machine-readable key is what a reviewer cross-
+ * references against the dataset, so it gets its own voice.
+ */
+.ident {
+  font-family: var(--font-mono);
+  font-size: var(--t-fine);
+  letter-spacing: 0.02em;
+  color: var(--color-ink-faint);
+}
+
+.panel {
+  background: color-mix(in oklab, var(--color-surface-1) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--panel-shadow);
+  /* Layout + style containment walls the panel's internal work off from the
+     page, so a hover inside a floating tool cannot invalidate layout out on the
+     stage. Deliberately not `paint`, which would clip the soft shadow. */
+  contain: layout style;
+}
+
+/*
+ * The 3D stage. A soft off-centre radial pool lifts the anatomy off the
+ * background so its shaded surface has depth to sit against. The WebGL canvas
+ * renders transparent over this, in both themes.
+ */
+.stage {
+  background:
+    radial-gradient(
+      120% 120% at 42% 32%,
+      var(--stage-0) 0%,
+      var(--stage-1) 34%,
+      var(--stage-2) 68%,
+      var(--stage-3) 100%
+    );
+  /* Own stacking context: the floating tools composite above the canvas as
+     independent layers, so their motion never forces a WebGL repaint. */
+  isolation: isolate;
+}
+
+/*
+ * Segmented control (ear side, skin ghosting). One quiet container, the active
+ * segment lifts. No card-in-card nesting.
+ */
+.segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--color-surface-0) 70%, transparent);
+  border: 1px solid var(--color-line);
+}
+
+/* Thin scrollbars so a long structure list does not add visual weight. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+/*
+ * Motion. Entrances only, one-shot, on transform/opacity alone so they run on
+ * the compositor and never touch the main-thread layout the canvas shares.
+ * ease-out on enter; durations 180–260ms.
+ */
+@keyframes bt-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes bt-rise {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes bt-pop {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.anim-fade { animation: bt-fade 180ms ease-out both; }
+.anim-rise { animation: bt-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-pop { animation: bt-pop 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/*
+ * Visible keyboard focus. Authored with :where() so it carries zero specificity
+ * and any component's own focus styling still wins — it is a floor, not an
+ * override — but a focus ring is never absent.
+ */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-select);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

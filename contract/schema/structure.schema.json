@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eartwin.local/contract/structure.schema.json",
+  "title": "EarTwin structure catalog",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "structure_id",
+      "name",
+      "atlas_source",
+      "side",
+      "region",
+      "mesh_ref",
+      "mesh_status",
+      "parent_structure_id",
+      "normal_function_description",
+      "description_source",
+      "review_status"
+    ],
+    "properties": {
+      "structure_id": {
+        "type": "string",
+        "pattern": "^(ear-[lr]-[a-z0-9-]+|bone-[lr]-[a-z0-9-]+|head-[a-z0-9-]+)$",
+        "description": "Must equal the node name inside the referenced glb."
+      },
+      "name": { "type": "string", "minLength": 1 },
+      "atlas_source": { "enum": ["z-anatomy"] },
+      "side": { "enum": ["left", "right", "none"] },
+      "region": { "enum": ["outer", "middle", "inner", "skeletal", "surface"] },
+      "mesh_ref": { "type": "string", "pattern": "^/assets/atlas/[a-z0-9-]+\\.glb$" },
+      "mesh_status": {
+        "enum": ["verified", "TODO(mesh-check)"],
+        "description": "verified means the named structure is confirmed present in the Z-Anatomy source. TODO(mesh-check) means the catalog needs it but the source has not been confirmed to contain it."
+      },
+      "parent_structure_id": { "type": ["string", "null"] },
+      "normal_function_description": { "type": "string", "minLength": 1 },
+      "description_source": { "type": ["string", "null"] },
+      "review_status": { "enum": ["pending", "reviewed"] }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "threshold": "sloping_configuration_delta_db",
+    "value": 15.0,
+    "units": "dB",
+    "basis": "provisional",
+    "source": "TODO(ent-review)",
+    "review": "TODO(ent-review)",
+    "note": "High frequency average minus low frequency average at or above this is called sloping. Conventional rather than sourced, per docs/DISORDER_RULES.md."
+  },
+  {
+    "threshold": "notch_depth_db",
+    "value": 10.0,
+    "units": "dB",
+    "basis": "cited",
+    "source": "PMID:10971532",
+    "review": "verified",
+    "note": "Coles, Lutman and Buffin R3: a threshold at 3, 4 or 6 kHz worse by 10 dB or more than at the preceding frequencies, with recovery at 8 kHz."
+  },
+  {
+    "threshold": "type_c_peak_pressure_dapa",
+    "value": -100.0,
+    "units": "daPa",
+    "basis": "provisional",
+    "source": "TODO(ent-review)",
+    "review": "TODO(ent-review)",
+    "note": "Published cutoffs range from -100 to -200 daPa with no single accepted value. -100 is the more inclusive choice and will over-call."
+  },
+  {
+    "threshold": "age_related_min_age_years",
+    "value": 60.0,
+    "units": "years",
+    "basis": "provisional",
+    "source": "TODO(ent-review)",
+    "review": "TODO(ent-review)",
+    "note": "From the R10 rule statement in docs/DISORDER_RULES.md, not from a verified source."
+  },
+  {
+    "threshold": "interaural_symmetry_db",
+    "value": 15.0,
+    "units": "dB",
+    "basis": "provisional",
+    "source": "TODO(ent-review)",
+    "review": "TODO(ent-review)",
+    "note": "Maximum PTA4 difference between ears for R10's 'symmetric' requirement."
+  },
+  {
+    "threshold": "elevated_pta4_db",
+    "value": 20.0,
+    "units": "dB",
+    "basis": "cited",
+    "source": "WHO:2021",
+    "review": "verified",
+    "note": "R13 calls thresholds elevated at the WHO normal boundary, not at a separate number."
+  },
+  {
+    "threshold": "static_admittance_adult_mmho",
+    "value": null,
+    "units": "mmho",
+    "basis": "cited",
+    "source": "PMID:3632475",
+    "review": "verified",
+    "note": "Margolis and Heller 90 percent range 0.27 to 1.38 mmho. Verified but not currently used by any rule."
+  }
+]

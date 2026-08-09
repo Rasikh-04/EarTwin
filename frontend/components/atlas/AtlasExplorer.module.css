@@ -1,0 +1,109 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.loading {
+  /* Matches the mounted viewer's stage height, so the skeleton does not resize
+     the page the moment three.js arrives. */
+  height: clamp(320px, 56vh, 620px);
+  display: grid;
+  place-items: center;
+  /* Same stage gradient the loaded viewer sits on, so the skeleton does not
+     flash a different surface before the canvas mounts. */
+  background: radial-gradient(
+    120% 120% at 42% 32%,
+    var(--stage-0) 0%,
+    var(--stage-1) 34%,
+    var(--stage-2) 68%,
+    var(--stage-3) 100%
+  );
+  color: var(--color-ink-faint);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  font-size: var(--t-body);
+}
+
+.sidebar {
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  padding: 12px 13px;
+}
+
+.heading {
+  font-size: var(--t-fine);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-faint);
+  margin-bottom: 7px;
+}
+
+.heading:not(:first-child) {
+  margin-top: 16px;
+}
+
+.layers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.layer {
+  background: var(--color-surface-0);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+}
+
+.layerHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.layerHead code {
+  font-size: var(--t-ctl);
+  font-weight: 600;
+}
+
+.bytes {
+  font-size: var(--t-fine);
+  color: var(--color-ink-faint);
+  font-family: var(--font-mono);
+}
+
+.layerStats {
+  font-size: var(--t-fine);
+  color: var(--color-ink-muted);
+  margin-top: 1px;
+}
+
+.frame {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.frame dt {
+  font-size: var(--t-tag);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-faint);
+}
+
+.frame dd {
+  margin: 0;
+  font-size: var(--t-body);
+  line-height: 1.4;
+}

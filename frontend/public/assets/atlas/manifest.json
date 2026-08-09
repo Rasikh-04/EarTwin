@@ -1,0 +1,543 @@
+{
+  "atlas_source": "Z-Anatomy, CC BY-SA 4.0, github.com/LluisV/Z-Anatomy",
+  "source_files": {
+    "skeletal": "SkeletalSystem100.fbx",
+    "nervous": "NervousSystem100.fbx",
+    "regions": "Regions of human body100.fbx"
+  },
+  "frame": {
+    "units": "millimetres",
+    "axes": "+X right, +Y anterior, +Z superior, Z-up as stored",
+    "scale_from_source": 1000.0,
+    "rotation": "180 degrees about Z (negate X and Y)",
+    "origin": "interaural centre, from the combined temporal bone bounding box",
+    "origin_in_source_metres": [
+      0.0,
+      0.00339,
+      1.58594
+    ]
+  },
+  "total_triangles": 109988,
+  "triangle_budget": 150000,
+  "layers": {
+    "head-shell": {
+      "file": "head-shell.glb",
+      "bytes": 355156,
+      "nodes": [
+        {
+          "structure_id": "head-skin",
+          "triangles": 11896,
+          "vertices": 6040,
+          "source": "regions",
+          "object": "46 region patches joined",
+          "patches": [
+            "Angle of mouth.l",
+            "Angle of mouth.r",
+            "Buccal region.l",
+            "Buccal region.r",
+            "Carotid triangle.l",
+            "Carotid triangle.r",
+            "Eyebrow.l",
+            "Eyebrow.r",
+            "Frontal region.l",
+            "Frontal region.r",
+            "Infra-orbital region.l",
+            "Infra-orbital region.r",
+            "Labial commissure.l",
+            "Labial commissure.r",
+            "Mastoid region.l",
+            "Mastoid region.r",
+            "Mental region.l",
+            "Mental region.r",
+            "Mentolabial sulcus.l",
+            "Mentolabial sulcus.r",
+            "Nasal region.l",
+            "Nasal region.r",
+            "Nasolabial sulcus.l",
+            "Nasolabial sulcus.r",
+            "Occipital region.l",
+            "Occipital region.r",
+            "Oral region.l",
+            "Oral region.r",
+            "Orbital region.l",
+            "Orbital region.r",
+            "Parietal region.l",
+            "Parietal region.r",
+            "Parotideomasseteric region.l",
+            "Parotideomasseteric region.r",
+            "Philtrum.l",
+            "Philtrum.r",
+            "Submandibular triangle.l",
+            "Submandibular triangle.r",
+            "Submental triangle.l",
+            "Submental triangle.r",
+            "Temporal region.l",
+            "Temporal region.r",
+            "Tubercle of upper lip.l",
+            "Tubercle of upper lip.r",
+            "Zygomatic region.l",
+            "Zygomatic region.r"
+          ]
+        }
+      ]
+    },
+    "temporal-bone": {
+      "file": "temporal-bone.glb",
+      "bytes": 622228,
+      "nodes": [
+        {
+          "structure_id": "bone-l-temporal",
+          "triangles": 14094,
+          "vertices": 7051,
+          "source": "skeletal",
+          "object": "Temporal bone.l"
+        },
+        {
+          "structure_id": "bone-r-temporal",
+          "triangles": 14094,
+          "vertices": 7051,
+          "source": "skeletal",
+          "object": "Temporal bone.r"
+        }
+      ]
+    },
+    "ear-outer": {
+      "file": "ear-outer.glb",
+      "bytes": 143768,
+      "nodes": [
+        {
+          "structure_id": "ear-l-anterior-notch",
+          "triangles": 49,
+          "vertices": 38,
+          "source": "regions",
+          "object": "Anterior notch of auricle.l"
+        },
+        {
+          "structure_id": "ear-l-antihelix",
+          "triangles": 88,
+          "vertices": 64,
+          "source": "regions",
+          "object": "Antihelix.l"
+        },
+        {
+          "structure_id": "ear-l-antihelix-crura",
+          "triangles": 92,
+          "vertices": 69,
+          "source": "regions",
+          "object": "Crura of antihelix.l"
+        },
+        {
+          "structure_id": "ear-l-antitragus",
+          "triangles": 39,
+          "vertices": 29,
+          "source": "regions",
+          "object": "Antitragus.l"
+        },
+        {
+          "structure_id": "ear-l-apex",
+          "triangles": 36,
+          "vertices": 27,
+          "source": "regions",
+          "object": "Apex of auricle.l"
+        },
+        {
+          "structure_id": "ear-l-auricle",
+          "triangles": 296,
+          "vertices": 148,
+          "source": "regions",
+          "object": "Auricular region.l"
+        },
+        {
+          "structure_id": "ear-l-auricular-tubercle",
+          "triangles": 26,
+          "vertices": 20,
+          "source": "regions",
+          "object": "Auricular tubercle.l"
+        },
+        {
+          "structure_id": "ear-l-concha",
+          "triangles": 64,
+          "vertices": 51,
+          "source": "regions",
+          "object": "Concha of auricle.l"
+        },
+        {
+          "structure_id": "ear-l-concha-cavity",
+          "triangles": 215,
+          "vertices": 122,
+          "source": "regions",
+          "object": "Cavity of concha.l"
+        },
+        {
+          "structure_id": "ear-l-cymba-conchae",
+          "triangles": 89,
+          "vertices": 59,
+          "source": "regions",
+          "object": "Cymba conchae.l"
+        },
+        {
+          "structure_id": "ear-l-eminentia-conchae",
+          "triangles": 61,
+          "vertices": 45,
+          "source": "regions",
+          "object": "Eminentia conchae.l"
+        },
+        {
+          "structure_id": "ear-l-eminentia-fossae-triangularis",
+          "triangles": 51,
+          "vertices": 39,
+          "source": "regions",
+          "object": "Eminentia fossae triangularis.l"
+        },
+        {
+          "structure_id": "ear-l-eminentia-scaphae",
+          "triangles": 103,
+          "vertices": 72,
+          "source": "regions",
+          "object": "Eminentia scaphae.l"
+        },
+        {
+          "structure_id": "ear-l-fossa-antihelica",
+          "triangles": 61,
+          "vertices": 42,
+          "source": "regions",
+          "object": "Fossa antihelica.l"
+        },
+        {
+          "structure_id": "ear-l-helix",
+          "triangles": 473,
+          "vertices": 289,
+          "source": "regions",
+          "object": "Helix.l"
+        },
+        {
+          "structure_id": "ear-l-intertragic-incisure",
+          "triangles": 71,
+          "vertices": 46,
+          "source": "regions",
+          "object": "Intertragic incisure.l"
+        },
+        {
+          "structure_id": "ear-l-lobule",
+          "triangles": 219,
+          "vertices": 128,
+          "source": "regions",
+          "object": "Lobule of auricle.l"
+        },
+        {
+          "structure_id": "ear-l-posterior-auricular-groove",
+          "triangles": 184,
+          "vertices": 94,
+          "source": "regions",
+          "object": "Posterior auricular groove.l"
+        },
+        {
+          "structure_id": "ear-l-scapha",
+          "triangles": 69,
+          "vertices": 47,
+          "source": "regions",
+          "object": "Scapha.l"
+        },
+        {
+          "structure_id": "ear-l-tragus",
+          "triangles": 76,
+          "vertices": 50,
+          "source": "regions",
+          "object": "Tragus.l"
+        },
+        {
+          "structure_id": "ear-l-triangular-fossa",
+          "triangles": 58,
+          "vertices": 41,
+          "source": "regions",
+          "object": "Triangular fossa.l"
+        },
+        {
+          "structure_id": "ear-r-anterior-notch",
+          "triangles": 49,
+          "vertices": 38,
+          "source": "regions",
+          "object": "Anterior notch of auricle.r"
+        },
+        {
+          "structure_id": "ear-r-antihelix",
+          "triangles": 88,
+          "vertices": 64,
+          "source": "regions",
+          "object": "Antihelix.r"
+        },
+        {
+          "structure_id": "ear-r-antihelix-crura",
+          "triangles": 92,
+          "vertices": 69,
+          "source": "regions",
+          "object": "Crura of antihelix.r"
+        },
+        {
+          "structure_id": "ear-r-antitragus",
+          "triangles": 39,
+          "vertices": 29,
+          "source": "regions",
+          "object": "Antitragus.r"
+        },
+        {
+          "structure_id": "ear-r-apex",
+          "triangles": 36,
+          "vertices": 27,
+          "source": "regions",
+          "object": "Apex of auricle.r"
+        },
+        {
+          "structure_id": "ear-r-auricle",
+          "triangles": 296,
+          "vertices": 148,
+          "source": "regions",
+          "object": "Auricular region.r"
+        },
+        {
+          "structure_id": "ear-r-auricular-tubercle",
+          "triangles": 26,
+          "vertices": 20,
+          "source": "regions",
+          "object": "Auricular tubercle.r"
+        },
+        {
+          "structure_id": "ear-r-concha",
+          "triangles": 64,
+          "vertices": 51,
+          "source": "regions",
+          "object": "Concha of auricle.r"
+        },
+        {
+          "structure_id": "ear-r-concha-cavity",
+          "triangles": 215,
+          "vertices": 122,
+          "source": "regions",
+          "object": "Cavity of concha.r"
+        },
+        {
+          "structure_id": "ear-r-cymba-conchae",
+          "triangles": 89,
+          "vertices": 59,
+          "source": "regions",
+          "object": "Cymba conchae.r"
+        },
+        {
+          "structure_id": "ear-r-eminentia-conchae",
+          "triangles": 61,
+          "vertices": 45,
+          "source": "regions",
+          "object": "Eminentia conchae.r"
+        },
+        {
+          "structure_id": "ear-r-eminentia-fossae-triangularis",
+          "triangles": 51,
+          "vertices": 39,
+          "source": "regions",
+          "object": "Eminentia fossae triangularis.r"
+        },
+        {
+          "structure_id": "ear-r-eminentia-scaphae",
+          "triangles": 103,
+          "vertices": 72,
+          "source": "regions",
+          "object": "Eminentia scaphae.r"
+        },
+        {
+          "structure_id": "ear-r-fossa-antihelica",
+          "triangles": 61,
+          "vertices": 42,
+          "source": "regions",
+          "object": "Fossa antihelica.r"
+        },
+        {
+          "structure_id": "ear-r-helix",
+          "triangles": 473,
+          "vertices": 289,
+          "source": "regions",
+          "object": "Helix.r"
+        },
+        {
+          "structure_id": "ear-r-intertragic-incisure",
+          "triangles": 71,
+          "vertices": 46,
+          "source": "regions",
+          "object": "Intertragic incisure.r"
+        },
+        {
+          "structure_id": "ear-r-lobule",
+          "triangles": 219,
+          "vertices": 128,
+          "source": "regions",
+          "object": "Lobule of auricle.r"
+        },
+        {
+          "structure_id": "ear-r-posterior-auricular-groove",
+          "triangles": 184,
+          "vertices": 94,
+          "source": "regions",
+          "object": "Posterior auricular groove.r"
+        },
+        {
+          "structure_id": "ear-r-scapha",
+          "triangles": 69,
+          "vertices": 47,
+          "source": "regions",
+          "object": "Scapha.r"
+        },
+        {
+          "structure_id": "ear-r-tragus",
+          "triangles": 76,
+          "vertices": 50,
+          "source": "regions",
+          "object": "Tragus.r"
+        },
+        {
+          "structure_id": "ear-r-triangular-fossa",
+          "triangles": 58,
+          "vertices": 41,
+          "source": "regions",
+          "object": "Triangular fossa.r"
+        }
+      ]
+    },
+    "ear-middle": {
+      "file": "ear-middle.glb",
+      "bytes": 760520,
+      "nodes": [
+        {
+          "structure_id": "ear-l-auditory-tube",
+          "triangles": 1840,
+          "vertices": 922,
+          "source": "nervous",
+          "object": "Auditory tube.l"
+        },
+        {
+          "structure_id": "ear-l-chorda-tympani",
+          "triangles": 1748,
+          "vertices": 900,
+          "source": "nervous",
+          "object": "Chorda tympani.l"
+        },
+        {
+          "structure_id": "ear-l-incus",
+          "triangles": 2532,
+          "vertices": 1268,
+          "source": "skeletal",
+          "object": "Incus.l"
+        },
+        {
+          "structure_id": "ear-l-malleus",
+          "triangles": 3982,
+          "vertices": 1993,
+          "source": "skeletal",
+          "object": "Malleus.l"
+        },
+        {
+          "structure_id": "ear-l-stapes",
+          "triangles": 4342,
+          "vertices": 2171,
+          "source": "skeletal",
+          "object": "Stapes.l"
+        },
+        {
+          "structure_id": "ear-l-tympanic-membrane",
+          "triangles": 1572,
+          "vertices": 788,
+          "source": "nervous",
+          "object": "Tympanic membrane.l"
+        },
+        {
+          "structure_id": "ear-r-auditory-tube",
+          "triangles": 1840,
+          "vertices": 922,
+          "source": "nervous",
+          "object": "Auditory tube.r"
+        },
+        {
+          "structure_id": "ear-r-chorda-tympani",
+          "triangles": 1748,
+          "vertices": 900,
+          "source": "nervous",
+          "object": "Chorda tympani.r"
+        },
+        {
+          "structure_id": "ear-r-incus",
+          "triangles": 2532,
+          "vertices": 1268,
+          "source": "skeletal",
+          "object": "Incus.r"
+        },
+        {
+          "structure_id": "ear-r-malleus",
+          "triangles": 3982,
+          "vertices": 1993,
+          "source": "skeletal",
+          "object": "Malleus.r"
+        },
+        {
+          "structure_id": "ear-r-stapes",
+          "triangles": 4342,
+          "vertices": 2171,
+          "source": "skeletal",
+          "object": "Stapes.r"
+        },
+        {
+          "structure_id": "ear-r-tympanic-membrane",
+          "triangles": 1572,
+          "vertices": 788,
+          "source": "nervous",
+          "object": "Tympanic membrane.r"
+        }
+      ]
+    },
+    "ear-inner": {
+      "file": "ear-inner.glb",
+      "bytes": 814568,
+      "nodes": [
+        {
+          "structure_id": "ear-l-cochlea",
+          "triangles": 6168,
+          "vertices": 3110,
+          "source": "nervous",
+          "object": "Cochlea.l"
+        },
+        {
+          "structure_id": "ear-l-vestibule",
+          "triangles": 8580,
+          "vertices": 4316,
+          "source": "nervous",
+          "object": "Vestibule.l"
+        },
+        {
+          "structure_id": "ear-l-vestibulocochlear-nerve",
+          "triangles": 1768,
+          "vertices": 936,
+          "source": "nervous",
+          "object": "Vestibulocochlear nerve (VIII).l"
+        },
+        {
+          "structure_id": "ear-r-cochlea",
+          "triangles": 6168,
+          "vertices": 3110,
+          "source": "nervous",
+          "object": "Cochlea.r"
+        },
+        {
+          "structure_id": "ear-r-vestibule",
+          "triangles": 8580,
+          "vertices": 4316,
+          "source": "nervous",
+          "object": "Vestibule.r"
+        },
+        {
+          "structure_id": "ear-r-vestibulocochlear-nerve",
+          "triangles": 1768,
+          "vertices": 936,
+          "source": "nervous",
+          "object": "Vestibulocochlear nerve (VIII).r"
+        }
+      ]
+    }
+  }
+}

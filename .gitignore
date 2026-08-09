@@ -1,0 +1,13 @@
+backend/nhanes/data/raw/
+backend/nhanes/data/tidy/
+__pycache__/
+*.pyc
+.env*
+!.env.example
+node_modules/
+.next/
+*.tsbuildinfo
+backend/blender/inventory/
+
+# The Z-Anatomy FBX sources are external inputs, not repo content.
+*.fbx

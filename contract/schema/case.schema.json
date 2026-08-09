@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eartwin.local/contract/case.schema.json",
+  "title": "EarTwin case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "source_dataset",
+    "source",
+    "tier",
+    "anonymized_meta",
+    "measurements",
+    "derived",
+    "insufficient_input",
+    "structure_mappings",
+    "review_status"
+  ],
+  "$defs": {
+    "thresholdSet": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(250|500|1000|2000|3000|4000|6000|8000)$": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "description": "Null means not measured. It never means zero, and the frontend must render null as not measured rather than plotting it."
+    },
+    "earBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "air_conduction_db",
+        "bone_conduction_db",
+        "air_bone_gap_db",
+        "pta4_db",
+        "who_grade",
+        "configuration",
+        "notch",
+        "tympanogram",
+        "acoustic_reflex",
+        "otoscopy"
+      ],
+      "properties": {
+        "air_conduction_db": {
+          "$ref": "#/$defs/thresholdSet"
+        },
+        "bone_conduction_db": {
+          "$ref": "#/$defs/thresholdSet"
+        },
+        "air_bone_gap_db": {
+          "$ref": "#/$defs/thresholdSet"
+        },
+        "pta4_db": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "high_frequency_average_db": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "who_grade": {
+          "enum": [
+            "normal",
+            "mild",
+            "moderate",
+            "moderately-severe",
+            "severe",
+            "very-severe",
+            "complete",
+            null
+          ],
+          "description": "WHO World Report on Hearing 2021 grades on PTA4. Normal below 20 dB, mild 20-34, moderate 35-49, moderately severe 50-64, severe 65-79, very severe 80-94, complete 95 and above."
+        },
+        "configuration": {
+          "enum": [
+            "flat",
+            "sloping",
+            "rising",
+            "notched",
+            null
+          ]
+        },
+        "notch": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tympanogram": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true,
+          "required": [
+            "type",
+            "provenance"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "A",
+                "Ad",
+                "As",
+                "B",
+                "C",
+                "D",
+                null
+              ]
+            },
+            "peak_pressure_dapa": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "canal_volume_cm3": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "compliance_mmho": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "width_dapa": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "provenance": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "acoustic_reflex": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true,
+          "required": [
+            "detected",
+            "provenance"
+          ],
+          "properties": {
+            "detected": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "provenance": {
+              "type": "string",
+              "minLength": 1
+            },
+            "levels_tested": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "How many stimulus levels were presented. A reflex called present off one level is thinner evidence than one called present off six, and the case says which."
+            },
+            "levels_detected": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "otoscopy": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true,
+          "required": [
+            "normal",
+            "provenance"
+          ],
+          "properties": {
+            "normal": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "provenance": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^(nhanes|efp)-[a-z0-9-]+$"
+    },
+    "source_dataset": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "enum": [
+        "nhanes",
+        "clinic"
+      ],
+      "description": "Which data source the measurements came from. Gates which rules can run, via rules[].sources."
+    },
+    "tier": {
+      "enum": [
+        "public",
+        "clinic"
+      ],
+      "description": "Where this case is published. Orthogonal to source: a de-identified clinic case has source clinic and tier public."
+    },
+    "anonymized_meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "age_band",
+        "sex"
+      ],
+      "properties": {
+        "age_band": {
+          "type": "string",
+          "pattern": "^([0-9]{1,3}-[0-9]{1,3}|[0-9]{1,3}\\+)$",
+          "description": "A band, never a raw age and never a date of birth."
+        },
+        "sex": {
+          "enum": [
+            "M",
+            "F",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "measurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "right",
+        "left"
+      ],
+      "properties": {
+        "right": {
+          "$ref": "#/$defs/earBlock"
+        },
+        "left": {
+          "$ref": "#/$defs/earBlock"
+        }
+      }
+    },
+    "derived": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "disorder_id",
+          "side",
+          "confidence",
+          "fired_on",
+          "provenance"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^R[0-9]{2}-[a-z0-9-]+$"
+          },
+          "disorder_id": {
+            "type": "string"
+          },
+          "side": {
+            "enum": [
+              "left",
+              "right",
+              "both"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "moderate",
+              "low"
+            ]
+          },
+          "fired_on": {
+            "type": "object",
+            "minProperties": 1,
+            "description": "The actual values the rule matched on, so a reviewer can check the decision without rerunning the pipeline."
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "thresholds_used": {
+            "type": "array",
+            "description": "The threshold objects the rule compared against, each with its basis and source, so a reviewer can see which numbers are cited and which are still TODO(ent-review) without opening the code.",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "insufficient_input": {
+      "type": "array",
+      "description": "Not padding. This is how a case says which rules were considered and could not run, so a missing disorder does not read as a negative finding.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "missing"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^R[0-9]{2}-[a-z0-9-]+$"
+          },
+          "missing": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "side": {
+            "enum": [
+              "right",
+              "left"
+            ],
+            "description": "Which ear the rule could not be evaluated on. A rule can have the inputs it needs on one side and not the other, and collapsing that to a single per-case entry would hide it."
+          }
+        }
+      }
+    },
+    "structure_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "structure_id",
+          "role",
+          "evidence_type",
+          "rule_id",
+          "provenance"
+        ],
+        "properties": {
+          "structure_id": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "primary",
+              "secondary"
+            ]
+          },
+          "evidence_type": {
+            "enum": [
+              "derived_rule",
+              "otoscopy",
+              "measurement"
+            ]
+          },
+          "rule_id": {
+            "type": "string",
+            "pattern": "^R[0-9]{2}-[a-z0-9-]+$"
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string"
+          },
+          "substituted_for": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Carried through from the disorder's affected_structures when the atlas has no geometry for the structure the anatomical claim names. See docs/ATLAS_COVERAGE.md."
+          }
+        }
+      }
+    },
+    "review_status": {
+      "enum": [
+        "pending",
+        "reviewed"
+      ]
+    }
+  }
+}
