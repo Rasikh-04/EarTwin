@@ -1,0 +1,71 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 340px;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-surface-1);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  font-size: var(--t-fine);
+  color: var(--color-ink-muted);
+}
+
+.field input {
+  padding: 6px 8px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 4px;
+  background: var(--color-surface-0);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--t-body);
+}
+
+.panel button {
+  padding: 6px 14px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 4px;
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  font-size: var(--t-ctl);
+  cursor: pointer;
+}
+
+.panel button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.status {
+  margin: 0;
+  font-size: var(--t-body);
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+}
+
+.error {
+  margin: 0;
+  font-size: var(--t-body);
+  color: var(--color-primary-role);
+}
+
+.note {
+  max-width: 68ch;
+  margin: 0;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.note code {
+  font-family: var(--font-mono), monospace;
+  font-size: var(--t-fine);
+}

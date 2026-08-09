@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import type { Identity } from "@/lib/types";
@@ -85,7 +86,8 @@ export function IdentityPanel({ caseId }: { caseId: string }) {
 
       {state.status === "locked" && (
         <p className={styles.locked}>
-          Sign in as clinic staff to resolve this case&rsquo;s identity.
+          <Link href="/staff">Sign in as clinic staff</Link> to resolve this
+          case&rsquo;s identity.
         </p>
       )}
 

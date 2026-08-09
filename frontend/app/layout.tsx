@@ -50,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/">Cases</Link>
               <Link href="/disorders">Disorders</Link>
               <Link href="/atlas">Atlas</Link>
+              <Link href="/staff">Staff</Link>
             </nav>
             <div className={styles.spacer} />
             <ThemeToggle />
