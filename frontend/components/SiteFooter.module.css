@@ -1,0 +1,37 @@
+.footer {
+  margin-top: 40px;
+  padding: 16px 20px 24px;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface-1);
+  color: var(--color-ink-faint);
+  font-size: var(--t-fine);
+  line-height: 1.6;
+}
+
+.line {
+  margin: 0;
+}
+
+.label {
+  display: inline-block;
+  min-width: 64px;
+  font-size: var(--t-tag);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-muted);
+}
+
+.fine {
+  margin: 8px 0 0;
+  max-width: 76ch;
+}
+
+.footer a {
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer a:hover {
+  color: var(--color-ink);
+}

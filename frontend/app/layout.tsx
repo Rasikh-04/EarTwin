@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Inter, JetBrains_Mono } from "next/font/google";
 
 import { ReviewBanner } from "@/components/ReviewBanner";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { themeInitScript } from "@/lib/theme";
@@ -54,6 +55,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ThemeToggle />
           </header>
           <main className={styles.main}>{children}</main>
+          {/* CC BY-SA attribution for the Z-Anatomy meshes is a licence
+              obligation, so it sits in the layout and ships on every page. */}
+          <SiteFooter />
         </ThemeProvider>
       </body>
     </html>
