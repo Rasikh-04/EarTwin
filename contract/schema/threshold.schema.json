@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eartwin.local/contract/threshold.schema.json",
+  "title": "EarTwin threshold catalog",
+  "description": "Every numeric threshold the rule engine applied, emitted from backend/derive/thresholds.py. The same shape without `note` appears as a case's derived[].thresholds_used, which is how a reader sees the bound that was actually applied to that ear.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["threshold", "value", "units", "basis", "source", "review", "note"],
+    "properties": {
+      "threshold": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+      "value": {
+        "type": ["number", "null"],
+        "description": "Null means the threshold has no accepted value. A rule needing it records INSUFFICIENT_INPUT rather than guessing, so null must stay expressible."
+      },
+      "units": { "type": "string", "minLength": 1 },
+      "basis": {
+        "enum": ["cited", "provisional", "data"],
+        "description": "cited: traceable to `source` and verified. provisional: a working value, not from a source. data: computed from the NHANES distribution at build time, descriptive rather than normative."
+      },
+      "source": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A citation for `cited`, otherwise the literal TODO(ent-review) or a description of the derivation. Never empty and never invented."
+      },
+      "review": {
+        "enum": ["verified", "TODO(ent-review)"],
+        "description": "Derived from basis in thresholds.py: anything not cited is awaiting a reviewer."
+      },
+      "note": { "type": "string" }
+    },
+    "allOf": [
+      {
+        "description": "A cited threshold is verified and carries a real reference, never the review placeholder.",
+        "if": { "properties": { "basis": { "const": "cited" } } },
+        "then": {
+          "properties": {
+            "review": { "const": "verified" },
+            "source": { "not": { "pattern": "^TODO\\(" } }
+          }
+        }
+      },
+      {
+        "description": "Anything not cited is still awaiting review, whatever its source text says.",
+        "if": { "properties": { "basis": { "enum": ["provisional", "data"] } } },
+        "then": { "properties": { "review": { "const": "TODO(ent-review)" } } }
+      }
+    ]
+  }
+}

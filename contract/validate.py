@@ -91,6 +91,7 @@ def check_schemas(data_dir: Path, cases: dict, report: Report) -> None:
         ("structure.schema.json", data_dir / "structures.json"),
         ("disorder.schema.json", data_dir / "disorders.json"),
         ("rule.schema.json", data_dir / "rules.json"),
+        ("threshold.schema.json", data_dir / "thresholds.json"),
     ]
     for schema_name, doc_path in pairs:
         if not doc_path.exists():
