@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { CaseBrowser } from "@/components/cases/CaseBrowser";
 import { getCaseIndex, getDisorders } from "@/lib/data";
 
@@ -18,7 +20,11 @@ export default async function HomePage() {
           a case with no rule match shows no disorder rather than a plausible one.
         </p>
       </section>
-      <CaseBrowser cases={cases} disorderNames={disorderNames} />
+      {/* CaseBrowser reads its filter from the query string, so it needs a
+          boundary to keep this page statically prerendered. */}
+      <Suspense fallback={null}>
+        <CaseBrowser cases={cases} disorderNames={disorderNames} />
+      </Suspense>
     </>
   );
 }

@@ -7,7 +7,6 @@ import * as THREE from "three";
 import {
   ATLAS_COLORS,
   CUTAWAY_LAYERS,
-  ENTRY_LAYERS,
   LAYER_FILES,
   baseColorFor,
   materialFor,
@@ -224,10 +223,6 @@ function highlightColor(role: HighlightRole): string {
  * user opens a cutaway, not on first paint — preloading all five here would undo
  * the whole reason the export is layered.
  */
-export function preloadEntryLayers() {
-  for (const layer of ENTRY_LAYERS) useGLTF.preload(LAYER_FILES[layer]);
-}
-
 export function preloadCutawayLayers() {
   for (const layer of CUTAWAY_LAYERS) useGLTF.preload(LAYER_FILES[layer]);
 }

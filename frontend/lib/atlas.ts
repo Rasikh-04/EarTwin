@@ -65,8 +65,10 @@ export const Z_UP_TO_Y_UP_X_ROTATION = -Math.PI / 2;
 
 /**
  * Scene units are millimetres. The stapes is about 3 mm across, so a near plane sized
- * for a whole head z-fights on the ossicles. Per view near planes plus a logarithmic
- * depth buffer; verify any change on the stapes specifically.
+ * for a whole head z-fights on the ossicles. Per view near planes carry that on their
+ * own — the cutaway's 0.4 / 2000 is a 5000:1 ratio — so the logarithmic depth buffer
+ * docs/ARCHITECTURE.md offers as the alternative is not enabled; it does not compose
+ * with the AO pass. Verify any change on the stapes specifically, not on the head.
  */
 /**
  * How deep the cutaway cuts, as a distance from the midline in millimetres.
@@ -332,8 +334,3 @@ export function baseColorFor(structureId: string): string {
 }
 
 /** Side from a structure id, using the `ear-l-` / `ear-r-` / `bone-l-` convention. */
-export function sideOf(structureId: string): Side | "none" {
-  if (/^[a-z]+-l-/.test(structureId)) return "left";
-  if (/^[a-z]+-r-/.test(structureId)) return "right";
-  return "none";
-}

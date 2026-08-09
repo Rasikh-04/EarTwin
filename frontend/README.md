@@ -60,9 +60,12 @@ plus a material swap. Verified 1:1 against `public/assets/atlas/node-manifest.js
 nodes, 63 structures, no gaps in either direction. If that ever drifts, picking breaks
 silently — the contract validator's `--assets` check is what catches it.
 
-**Scene units are millimetres and the stapes is ~3 mm.** The canvas sets
-`logarithmicDepthBuffer` and a per-view near plane for this reason. Verify any camera
-change on the stapes specifically, not on the head.
+**Scene units are millimetres and the stapes is ~3 mm.** The canvas sets a per-view
+near and far plane for this reason — the cutaway view runs 0.4 to 2000, a 5000:1 ratio.
+`logarithmicDepthBuffer`, which `docs/ARCHITECTURE.md` offers as the alternative, is
+deliberately **not** enabled: it does not compose with the AO pass, and the per-view
+planes already cover the precision it was there for. Verify any camera change on the
+stapes specifically, not on the head.
 
 **The cutaway is a clipping plane, not geometry.** Applied to `head-shell` and
 `temporal-bone` only; the ear layers are never clipped, because the cutaway exists to

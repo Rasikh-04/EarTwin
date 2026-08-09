@@ -10,7 +10,6 @@ import type {
   Disorder,
   Rule,
   Structure,
-  Threshold,
 } from "./types";
 
 /**
@@ -49,10 +48,6 @@ export const getRules = cached(() =>
   readJson<Rule[]>(path.join(DATA_DIR, "rules.json")),
 );
 
-export const getThresholds = cached(() =>
-  readJson<Threshold[]>(path.join(DATA_DIR, "thresholds.json")),
-);
-
 export const getCaseIndex = cached(() =>
   readJson<CaseSummary[]>(path.join(DATA_DIR, "cases", "index.json")),
 );
@@ -79,23 +74,6 @@ export async function getAllCaseIds(): Promise<string[]> {
     .map((name) => name.slice(0, -".json".length))
     .filter(isValidCaseId)
     .sort();
-}
-
-// --- lookups -----------------------------------------------------------------
-
-export async function getStructureMap(): Promise<Map<string, Structure>> {
-  const structures = await getStructures();
-  return new Map(structures.map((s) => [s.structure_id, s]));
-}
-
-export async function getDisorderMap(): Promise<Map<string, Disorder>> {
-  const disorders = await getDisorders();
-  return new Map(disorders.map((d) => [d.disorder_id, d]));
-}
-
-export async function getRuleMap(): Promise<Map<string, Rule>> {
-  const rules = await getRules();
-  return new Map(rules.map((r) => [r.rule_id, r]));
 }
 
 // --- helpers -----------------------------------------------------------------
