@@ -332,16 +332,79 @@ def test_r13_reports_a_missing_reflex():
 # --- the engine --------------------------------------------------------------
 
 
-def test_evaluate_records_every_clinic_only_rule_as_unevaluable():
+def test_evaluate_records_every_unimplemented_rule_as_unevaluable():
     """Six rules cannot run on this tier. They are recorded with what they were
     missing rather than omitted, which is what stops an absent disorder from reading
     as a negative finding."""
     _, insufficient = R.evaluate(ear(), ctx())
     reported = {result.rule_id for result in insufficient}
-    assert set(R.CLINIC_ONLY_MISSING) <= reported
-    for rule_id, expected in R.CLINIC_ONLY_MISSING.items():
+    assert set(R.UNIMPLEMENTED_RULES) <= reported
+    for rule_id, expected in R.UNIMPLEMENTED_RULES.items():
         entry = next(r for r in insufficient if r.rule_id == rule_id)
-        assert entry.missing == expected
+        assert entry.missing == list(expected)
+
+
+def test_an_unimplemented_rule_names_the_implementation_when_its_inputs_are_present():
+    """A clinic ear has the bone conduction R11 and R12 declare. Reporting it as
+    missing would be a false statement about data the case file plainly carries, so
+    the blocker recorded has to be the real one."""
+    clinic_ear = ear(bone_conduction_db={"500": 10.0}, air_bone_gap_db={"500": 25.0})
+    results = {r.rule_id: r.missing for r in R.unevaluable(clinic_ear, ctx())}
+
+    assert results["R11-otosclerosis"] == [R.NOT_IMPLEMENTED]
+    assert results["R12-loss-type"] == [R.NOT_IMPLEMENTED]
+    # R05 and R06 are unchanged: their symptom inputs are still nowhere in the case.
+    assert results["R05-aom"] == ["otoscopy_bulging", "symptom_otalgia"]
+
+
+def test_an_unimplemented_rule_reports_only_the_inputs_actually_absent():
+    clinic_ear = ear(otoscopy={"discharge": True})
+    results = {r.rule_id: r.missing for r in R.unevaluable(clinic_ear, ctx())}
+
+    assert results["R08-csom"] == ["history_chronic_infection"]
+
+
+def test_history_and_symptom_inputs_are_read_from_the_case_context():
+    """Otoscopy is per ear, history is per case. Looking for history on the ear block
+    would report it missing on a case that records it."""
+    results = {
+        r.rule_id: r.missing
+        for r in R.unevaluable(ear(otoscopy={"discharge": True}),
+                               ctx(history_chronic_infection=True))
+    }
+
+    assert results["R08-csom"] == [R.NOT_IMPLEMENTED]
+
+
+def test_the_engines_source_gate_matches_the_rule_catalog():
+    """Two declarations of the same fact: the engine decides what runs, the catalog
+    is what the validator checks against. If they drift, a rule fires on a source the
+    contract forbids and nothing notices until validate.py runs over shipped data."""
+    import json
+    from pathlib import Path
+
+    catalog = json.loads(
+        (Path(__file__).resolve().parents[2] / "contract/fixtures/rules.json").read_text()
+    )
+    declared = {rule["rule_id"]: set(rule["sources"]) for rule in catalog}
+
+    for rule_id, _, sources in R.IMPLEMENTED_RULES:
+        assert set(sources) == declared[rule_id], rule_id
+    for rule_id in R.UNIMPLEMENTED_RULES:
+        assert rule_id in declared
+
+
+def test_a_rule_the_source_gate_excludes_does_not_run():
+    """R13 is nhanes-only: it is the surrogate for the tier that has no bone
+    conduction, so a clinic ear must not get it."""
+    elevated = ear(pta4_db=45.0)
+
+    nhanes_fired, _ = R.evaluate(elevated, ctx(), source="nhanes")
+    clinic_fired, clinic_missing = R.evaluate(elevated, ctx(), source="clinic")
+
+    assert any(f.rule_id == "R13-loss-type-surrogate" for f in nhanes_fired)
+    assert all(f.rule_id != "R13-loss-type-surrogate" for f in clinic_fired)
+    assert all(m.rule_id != "R13-loss-type-surrogate" for m in clinic_missing)
 
 
 def test_evaluate_on_a_normal_ear_fires_nothing():

@@ -41,14 +41,24 @@ class Insufficient:
     missing: list[str]
 
 
-CLINIC_ONLY_MISSING = {
-    "R05-aom": ["otoscopy_bulging", "symptom_otalgia"],
-    "R06-otitis-externa": ["otoscopy_inflammation", "symptom_otalgia"],
-    "R07-otomycosis": ["otoscopy_fungi"],
-    "R08-csom": ["otoscopy_discharge", "history_chronic_infection"],
-    "R11-otosclerosis": ["bone_conduction_db", "air_bone_gap_db"],
-    "R12-loss-type": ["bone_conduction_db", "air_bone_gap_db"],
+# The six rules docs/DISORDER_RULES.md defines and this engine does not implement,
+# with the inputs each one declares. Every ear records them as unevaluable rather
+# than omitting them, so a disorder absent from `derived` never reads as ruled out.
+UNIMPLEMENTED_RULES = {
+    "R05-aom": ("otoscopy_bulging", "symptom_otalgia"),
+    "R06-otitis-externa": ("otoscopy_inflammation", "symptom_otalgia"),
+    "R07-otomycosis": ("otoscopy_fungi",),
+    "R08-csom": ("otoscopy_discharge", "history_chronic_infection"),
+    "R11-otosclerosis": ("bone_conduction_db", "air_bone_gap_db"),
+    "R12-loss-type": ("bone_conduction_db", "air_bone_gap_db"),
 }
+
+# Recorded when a rule has every input it declared and still cannot run. On NHANES
+# this never appears; on a clinic record it appears for R11 and R12, whose inputs
+# are right there in the file. Saying "needs bone_conduction_db" about a case that
+# has bone conduction would be a false statement about the data, and the reason a
+# reviewer cannot see a finding has to be the real one.
+NOT_IMPLEMENTED = "rule-not-implemented"
 
 
 def _tymp(ear, field_name):
@@ -302,32 +312,72 @@ def r13_loss_type_surrogate(ear, ctx):
 # tympanogram and are separated by canal volume, so they must both run and both
 # record; resolving the overlap is a review decision, not an accident of ordering.
 # See docs/DISORDER_RULES.md review step 4.
-NHANES_RULES = (
-    r01_cerumen_impaction,
-    r02_ome,
-    r03_tm_perforation,
-    r04_etd,
-    r09_nihl,
-    r10_arhl,
-    r13_loss_type_surrogate,
+#
+# The third element is the source gate, mirroring rules[].sources in the contract —
+# and a test asserts the two agree, because a rule running on a source the catalog
+# says it cannot is a contract violation the validator would only catch afterwards.
+# R13 is the one that matters: it infers middle ear involvement from mechanics
+# *because* the public tier has no bone conduction, so running it on a clinic record
+# would apply the weaker proxy while the real air-bone gap sits in the same file.
+IMPLEMENTED_RULES = (
+    ("R01-cerumen-impaction", r01_cerumen_impaction, ("nhanes", "clinic")),
+    ("R02-ome", r02_ome, ("nhanes", "clinic")),
+    ("R03-tm-perforation", r03_tm_perforation, ("nhanes", "clinic")),
+    ("R04-etd", r04_etd, ("nhanes", "clinic")),
+    ("R09-nihl", r09_nihl, ("nhanes", "clinic")),
+    ("R10-arhl", r10_arhl, ("nhanes", "clinic")),
+    ("R13-loss-type-surrogate", r13_loss_type_surrogate, ("nhanes",)),
 )
 
 
-def evaluate(ear: dict, ctx: dict) -> tuple[list[Fired], list[Insufficient]]:
-    """Run every rule against one ear. Returns (fired, insufficient)."""
+def evaluate(
+    ear: dict, ctx: dict, source: str = "nhanes"
+) -> tuple[list[Fired], list[Insufficient]]:
+    """Run every rule the given source may run against one ear.
+
+    A rule the source gate excludes is not evaluated and not recorded as missing an
+    input, because nothing was missing: it does not apply here. Its disorder is still
+    accounted for — R13's disorder is also R12's, and R12 is recorded as unevaluable
+    on every ear — so an absent finding never reads as a ruled-out one.
+    """
     fired: list[Fired] = []
     insufficient: list[Insufficient] = []
 
-    for rule in NHANES_RULES:
+    for _, rule, sources in IMPLEMENTED_RULES:
+        if source not in sources:
+            continue
         result = rule(ear, ctx)
         if isinstance(result, Fired):
             fired.append(result)
         elif isinstance(result, Insufficient):
             insufficient.append(result)
 
-    # The clinic-source rules are recorded as unevaluable rather than omitted. This
-    # is what stops a missing disorder from looking like a negative finding.
-    for rule_id, missing in CLINIC_ONLY_MISSING.items():
-        insufficient.append(Insufficient(rule_id, list(missing)))
-
+    insufficient.extend(unevaluable(ear, ctx))
     return fired, insufficient
+
+
+def _has_input(ear: dict, ctx: dict, name: str) -> bool:
+    """Where each declared input lives.
+
+    Otoscopy findings are per ear. Symptoms and history are per case and read from
+    ctx, which is also where R09 gets its noise exposure. Note what this means for
+    R05 and R06: their symptom inputs have nowhere to live in a case file at all —
+    `earBlock` is closed and carries no symptom field — and in a clinic export the
+    only otalgia signal is free text in `presenting_complaint`, which is denylisted
+    into the identity tier. Those two rules stay unevaluable until somebody codes
+    that text into structured fields, and that is a real finding, not an oversight.
+    """
+    if name.startswith("otoscopy_"):
+        return (ear.get("otoscopy") or {}).get(name.removeprefix("otoscopy_")) is not None
+    if name.startswith(("symptom_", "history_")):
+        return ctx.get(name) is not None
+    return ear.get(name) is not None
+
+
+def unevaluable(ear: dict, ctx: dict) -> list[Insufficient]:
+    """Why each unimplemented rule could not run on this ear, computed not assumed."""
+    results = []
+    for rule_id, required in UNIMPLEMENTED_RULES.items():
+        missing = [name for name in required if not _has_input(ear, ctx, name)]
+        results.append(Insufficient(rule_id, missing or [NOT_IMPLEMENTED]))
+    return results
