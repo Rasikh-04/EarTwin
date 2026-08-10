@@ -110,3 +110,39 @@ the entire reason the check lives in one place.
 
 NHANES cases have no identity entry and return 404 from the identity route regardless
 of session state.
+
+To exercise the whole path locally, build the clinic tier and its blob:
+
+```bash
+python backend/derive/build_clinic_tier.py \
+    --export backend/derive/fixtures/clinic-demo-export.json \
+    --identities-out ~/eartwin-private/identities.json
+python backend/derive/build_identity_blob.py --new-key
+python backend/derive/build_identity_blob.py \
+    --identities ~/eartwin-private/identities.json --key "<that key>"
+```
+
+Put the printed key, blob, a session secret and a passcode in `frontend/.env.local`,
+then open `/cases/efp-001`: the identity panel is locked, `/staff` signs in, the panel
+reveals, signing out locks it again. The two `efp-` cases are synthetic demonstration
+records and say so in the source line under the case title.
+
+## Deploying
+
+The deploy root is `frontend/`, not the repository root — the Python pipeline and the
+NHANES sources are inputs that produced `public/data`, and the app only reads outputs.
+`.vercelignore` in this directory is what keeps tests, lint config and docs out of the
+upload.
+
+```bash
+cd frontend
+npx vercel          # preview deployment
+npx vercel --prod   # promote to production
+```
+
+Deploy with no `EARTWIN_*` variables set the first time. That is not a shortcut: the
+public tier must not depend on them, the identity panel must degrade to a "not
+configured" state rather than 500, and a deployment that works without them is the
+proof. Add them afterwards, in the Vercel project's environment settings, never in a
+committed file. If the project is linked to the git repo instead of deployed from the
+CLI, set its Root Directory to `frontend`.

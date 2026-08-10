@@ -1,0 +1,20 @@
+# Deploy root is this directory, not the repository root. `vercel` is run from
+# frontend/, or the project's Root Directory is set to `frontend` if it is linked
+# to the git repo instead. Either way the Python pipeline, the NHANES source data
+# and the Z-Anatomy sources never enter the upload: they are inputs that produced
+# public/data and public/assets, and the deployed app only reads the outputs.
+
+node_modules
+.next
+*.tsbuildinfo
+
+# Test and lint surface. CI runs these; the build does not need them, and shipping
+# them only widens what is served.
+tests
+vitest.config.mts
+eslint.config.mjs
+
+# Documentation and the env template. `.env*` is already excluded by Vercel, but
+# the example is listed so nobody reads its presence as a deployed default.
+README.md
+.env.example
