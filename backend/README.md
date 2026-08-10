@@ -47,6 +47,8 @@ exporting a hole.
 | `derive/rule_engine.py` | the thirteen rules from `docs/DISORDER_RULES.md` |
 | `derive/structure_substitutions.py` | where a disorder's site has no geometry, which structure carries the highlight instead |
 | `derive/build_public_tier.py` | orchestration, case curation, contract JSON output |
+| `derive/build_clinic_tier.py` | the two-projection clinic script: one export in, a de-identified case and an identity entry out, to different places |
+| `derive/build_identity_blob.py` | encrypts an identity table into `EARTWIN_IDENTITY_BLOB`. Prints, never writes into the tree |
 
 ## What the first real run produced
 
@@ -74,6 +76,44 @@ Six rules never fire on this tier and every case records why: R05, R06, R07, R08
 R11 need otoscopic or bone-conduction inputs NHANES does not collect, and R12 needs an
 air-bone gap. They appear in each case's `insufficient_input` with the missing input
 named, which is what stops an absent disorder from reading as a negative finding.
+
+## The clinic tier
+
+`derive/build_clinic_tier.py` projects a clinic export into its two halves and sends
+them to different places: a de-identified case into `frontend/public/data/cases/`, and
+an identity entry into a file outside the repository that `build_identity_blob.py`
+encrypts. The public half is built by whitelist — every field placed deliberately,
+the source record never copied and pruned — and then scanned against the same
+identifier denylist contract check 8 uses, aborting rather than stripping on a hit.
+
+```bash
+python backend/derive/build_clinic_tier.py \
+    --export backend/derive/fixtures/clinic-demo-export.json \
+    --identities-out ~/eartwin-private/identities.json
+```
+
+Two synthetic demonstration records ship in `derive/fixtures/clinic-demo-export.json`
+so the path is runnable and testable without real records. They are invented, they say
+so in every field, and their `source_dataset` says so on every page that renders them.
+A real export is read from outside the tree and is never committed.
+
+What the clinic tier changes about derivation, all of it visible in the case files:
+
+- **R13 does not run.** It is the public tier's surrogate for R12 — it infers middle
+  ear involvement from tympanometry and reflexes *because* NHANES has no bone
+  conduction. On a record that has an air-bone gap, using the surrogate would apply
+  the weaker inference over the real measurement, so the engine's source gate
+  excludes it and the contract's `rules[].sources` says the same thing.
+- **R11 and R12 report `rule-not-implemented`,** not a missing measurement. Their
+  inputs are present in a clinic case; the rules are what is absent.
+- **R02 and R03 report a missing normal range.** The canal volume bounds are 2.5/97.5
+  percentiles of the NHANES distribution and do not transfer to another population,
+  so a clinic case records that it had no range rather than borrowing one.
+- **R05 and R06 stay unevaluable,** and this one is worth reading twice: the otalgia
+  they need exists only as free text in `presenting_complaint`, which is denylisted
+  into the identity tier. Coding that text into structured fields is human work
+  (`TODO(deid-review)`), and until someone does it those rules cannot run on any
+  clinic record.
 
 ## The one threshold that is neither cited nor provisional
 

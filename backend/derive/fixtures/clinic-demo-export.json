@@ -1,0 +1,194 @@
+{
+  "_comment": [
+    "SYNTHETIC DEMONSTRATION DATA. Not patients. Not derived from any patient.",
+    "Every name, date, address and telephone number below was invented to exercise",
+    "the clinic projection end to end, and the audiograms were constructed to make",
+    "specific rules fire so the path can be checked without real records.",
+    "A real export is not committed to this repository and never should be: it is",
+    "read from outside the tree, and its identity half goes to a secret store.",
+    "See backend/derive/build_clinic_tier.py."
+  ],
+  "source_dataset": "Synthetic clinic demonstration records (not real patients)",
+  "records": [
+    {
+      "record_id": "DEMO-0001",
+      "exam_date": "2026-03-14",
+      "identity": {
+        "full_name": "DEMO PATIENT ONE (synthetic)",
+        "date_of_birth": "1958-01-20",
+        "sex": "F",
+        "address": "1 Example Street (synthetic)",
+        "city": "Sample City",
+        "province": "Sample Province",
+        "facility": "Demonstration Clinic (synthetic)",
+        "telephoneno": "000-0000000",
+        "mobileno": "0000-0000000",
+        "mother_name": "DEMO PARENT A (synthetic)",
+        "father_name": "DEMO PARENT B (synthetic)",
+        "presenting_complaint": "Synthetic record: gradual difficulty following conversation in noise over several years.",
+        "comment": "Synthetic record. Free text is the reason this half is denylisted out of the public tier."
+      },
+      "history": {
+        "noise_exposure": false,
+        "noise_exposure_items": [],
+        "chronic_infection": null
+      },
+      "measurements": {
+        "right": {
+          "air_conduction_db": {
+            "500": 20, "1000": 25, "2000": 30, "3000": 40,
+            "4000": 50, "6000": 60, "8000": 65
+          },
+          "bone_conduction_db": {
+            "500": 20, "1000": 25, "2000": 30, "3000": 40, "4000": 50
+          },
+          "tympanogram": {
+            "type": "A",
+            "peak_pressure_dapa": -15.0,
+            "canal_volume_cm3": 0.9,
+            "width_dapa": 70.0,
+            "compliance_mmho": 0.6,
+            "provenance": "synthetic demonstration record DEMO-0001, right"
+          },
+          "acoustic_reflex": {
+            "detected": true,
+            "provenance": "synthetic demonstration record DEMO-0001, right"
+          },
+          "otoscopy": {
+            "performed": true,
+            "normal": true,
+            "excessive_cerumen": false,
+            "impacted_cerumen": false,
+            "collapsing_canal": false,
+            "other_abnormality": false,
+            "abnormality_code": null,
+            "possible_perforation": false,
+            "provenance": "synthetic demonstration record DEMO-0001, right"
+          }
+        },
+        "left": {
+          "air_conduction_db": {
+            "500": 20, "1000": 25, "2000": 35, "3000": 45,
+            "4000": 50, "6000": 55, "8000": 60
+          },
+          "bone_conduction_db": {
+            "500": 20, "1000": 25, "2000": 35, "3000": 45, "4000": 50
+          },
+          "tympanogram": {
+            "type": "A",
+            "peak_pressure_dapa": -20.0,
+            "canal_volume_cm3": 0.95,
+            "width_dapa": 75.0,
+            "compliance_mmho": 0.55,
+            "provenance": "synthetic demonstration record DEMO-0001, left"
+          },
+          "acoustic_reflex": {
+            "detected": true,
+            "provenance": "synthetic demonstration record DEMO-0001, left"
+          },
+          "otoscopy": {
+            "performed": true,
+            "normal": true,
+            "excessive_cerumen": false,
+            "impacted_cerumen": false,
+            "collapsing_canal": false,
+            "other_abnormality": false,
+            "abnormality_code": null,
+            "possible_perforation": false,
+            "provenance": "synthetic demonstration record DEMO-0001, left"
+          }
+        }
+      }
+    },
+    {
+      "record_id": "DEMO-0002",
+      "exam_date": "2026-03-16",
+      "identity": {
+        "full_name": "DEMO PATIENT TWO (synthetic)",
+        "date_of_birth": "1991-11-05",
+        "sex": "M",
+        "address": "2 Example Street (synthetic)",
+        "city": "Sample City",
+        "province": "Sample Province",
+        "facility": "Demonstration Clinic (synthetic)",
+        "telephoneno": "000-0000000",
+        "mobileno": "0000-0000000",
+        "mother_name": "DEMO PARENT C (synthetic)",
+        "father_name": "DEMO PARENT D (synthetic)",
+        "presenting_complaint": "Synthetic record: blocked sensation and reduced hearing in the right ear for two weeks.",
+        "comment": "Synthetic record. Otalgia, if it were recorded at all, would be in this field and not in a structured one, which is why R05 and R06 stay unevaluable."
+      },
+      "history": {
+        "noise_exposure": null,
+        "noise_exposure_items": [],
+        "chronic_infection": null
+      },
+      "measurements": {
+        "right": {
+          "air_conduction_db": {
+            "500": 40, "1000": 45, "2000": 40, "3000": 40,
+            "4000": 45, "6000": 45, "8000": 50
+          },
+          "bone_conduction_db": {
+            "500": 10, "1000": 10, "2000": 15, "3000": 15, "4000": 15
+          },
+          "tympanogram": {
+            "type": "C",
+            "peak_pressure_dapa": -150.0,
+            "canal_volume_cm3": 0.7,
+            "width_dapa": 110.0,
+            "compliance_mmho": 0.4,
+            "provenance": "synthetic demonstration record DEMO-0002, right"
+          },
+          "acoustic_reflex": {
+            "detected": false,
+            "provenance": "synthetic demonstration record DEMO-0002, right"
+          },
+          "otoscopy": {
+            "performed": true,
+            "normal": false,
+            "excessive_cerumen": true,
+            "impacted_cerumen": true,
+            "collapsing_canal": false,
+            "other_abnormality": false,
+            "abnormality_code": null,
+            "possible_perforation": false,
+            "provenance": "synthetic demonstration record DEMO-0002, right"
+          }
+        },
+        "left": {
+          "air_conduction_db": {
+            "500": 10, "1000": 10, "2000": 10, "3000": 10,
+            "4000": 10, "6000": 15, "8000": 15
+          },
+          "bone_conduction_db": {
+            "500": 10, "1000": 10, "2000": 10, "3000": 10, "4000": 10
+          },
+          "tympanogram": {
+            "type": "A",
+            "peak_pressure_dapa": -5.0,
+            "canal_volume_cm3": 1.1,
+            "width_dapa": 65.0,
+            "compliance_mmho": 0.8,
+            "provenance": "synthetic demonstration record DEMO-0002, left"
+          },
+          "acoustic_reflex": {
+            "detected": true,
+            "provenance": "synthetic demonstration record DEMO-0002, left"
+          },
+          "otoscopy": {
+            "performed": true,
+            "normal": true,
+            "excessive_cerumen": false,
+            "impacted_cerumen": false,
+            "collapsing_canal": false,
+            "other_abnormality": false,
+            "abnormality_code": null,
+            "possible_perforation": false,
+            "provenance": "synthetic demonstration record DEMO-0002, left"
+          }
+        }
+      }
+    }
+  ]
+}

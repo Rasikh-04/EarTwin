@@ -17,7 +17,7 @@ const CC_BY_SA_URL = "https://creativecommons.org/licenses/by-sa/4.0/";
 export async function SiteFooter() {
   const [manifest, cases] = await Promise.all([getAtlasManifest(), getCaseIndex()]);
   const sourceUrl = repositoryUrl(manifest.atlas_source);
-  const caseSource = await firstCaseDataset(cases);
+  const datasets = await caseDatasets(cases);
 
   return (
     <footer className={styles.footer}>
@@ -38,13 +38,15 @@ export async function SiteFooter() {
           </>
         ) : null}
       </p>
-      {caseSource ? (
-        <p className={styles.line}>
+      {datasets.map(({ source, dataset, count }) => (
+        <p key={source} className={styles.line}>
           <span className={styles.label}>Cases</span>
-          {caseSource} — {cases.length} cases, US National Center for Health
-          Statistics, public domain.
+          {dataset} — {count} {count === 1 ? "case" : "cases"}
+          {source === "nhanes"
+            ? ", US National Center for Health Statistics, public domain."
+            : "."}
         </p>
-      ) : null}
+      ))}
       <p className={styles.fine}>
         The meshes shown here are adaptations of the Z-Anatomy atlas and carry the
         same CC BY-SA 4.0 terms. Findings are computed from each case&rsquo;s own
@@ -69,15 +71,30 @@ function repositoryUrl(atlasSource: string): string | null {
 }
 
 /**
- * The case index carries no dataset name — it is per case — so the credit comes
- * from a real case file. Every shipped case is NHANES today; if a second source
- * ever ships this needs to list the distinct datasets instead.
+ * One credit line per distinct case source, largest first.
+ *
+ * The index carries no dataset name — that is a property of the case file — but it
+ * does carry the source, and the dataset name is a property of the source. So this
+ * reads one case per source rather than all of them, and a mixed build credits each
+ * dataset separately instead of attributing every case to whichever one sorts first.
  */
-async function firstCaseDataset(
+async function caseDatasets(
   cases: Awaited<ReturnType<typeof getCaseIndex>>,
-): Promise<string | null> {
-  const first = cases[0];
-  if (!first) return null;
-  const record = await getCase(first.case_id);
-  return record?.source_dataset ?? null;
+): Promise<{ source: string; dataset: string; count: number }[]> {
+  const bySource = new Map<string, { count: number; caseId: string }>();
+  for (const entry of cases) {
+    const seen = bySource.get(entry.source);
+    if (seen) seen.count += 1;
+    else bySource.set(entry.source, { count: 1, caseId: entry.case_id });
+  }
+
+  const resolved = await Promise.all(
+    [...bySource.entries()].map(async ([source, { count, caseId }]) => {
+      const record = await getCase(caseId);
+      return record ? { source, dataset: record.source_dataset, count } : null;
+    }),
+  );
+  return resolved
+    .filter((entry) => entry !== null)
+    .sort((a, b) => b.count - a.count);
 }

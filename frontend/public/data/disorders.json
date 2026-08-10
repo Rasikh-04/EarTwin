@@ -40,7 +40,8 @@
       "nhanes-111359",
       "nhanes-111836",
       "nhanes-112302",
-      "nhanes-112416"
+      "nhanes-112416",
+      "efp-002"
     ],
     "cases": [
       {
@@ -90,6 +91,10 @@
       {
         "case_id": "nhanes-112416",
         "label": "right ear, age 80+, moderate/moderately-severe"
+      },
+      {
+        "case_id": "efp-002",
+        "label": "right ear, age 30-39, moderate/normal"
       }
     ],
     "review_status": "pending"
@@ -338,7 +343,8 @@
       "nhanes-109853",
       "nhanes-110014",
       "nhanes-110086",
-      "nhanes-110205"
+      "nhanes-110205",
+      "efp-002"
     ],
     "cases": [
       {
@@ -388,6 +394,10 @@
       {
         "case_id": "nhanes-110205",
         "label": "left ear, age 10-19"
+      },
+      {
+        "case_id": "efp-002",
+        "label": "right ear, age 30-39, moderate/normal"
       }
     ],
     "review_status": "pending"
@@ -714,7 +724,8 @@
       "nhanes-109565",
       "nhanes-109570",
       "nhanes-109577",
-      "nhanes-109747"
+      "nhanes-109747",
+      "efp-001"
     ],
     "cases": [
       {
@@ -768,6 +779,10 @@
       {
         "case_id": "nhanes-109747",
         "label": "right ear, age 70-79, mild/normal"
+      },
+      {
+        "case_id": "efp-001",
+        "label": "both ears, age 60-69, mild"
       }
     ],
     "review_status": "pending"

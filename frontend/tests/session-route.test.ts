@@ -203,36 +203,75 @@ describe("the session token itself", () => {
   });
 });
 
+/** Encrypts an identity table into the blob shape lib/identity.ts decrypts. */
+function configureIdentityStore(table: Record<string, unknown>): Buffer {
+  const key = crypto.randomBytes(32);
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+  const ciphertext = Buffer.concat([
+    cipher.update(JSON.stringify(table), "utf8"),
+    cipher.final(),
+  ]);
+  process.env.EARTWIN_IDENTITY_KEY = key.toString("base64");
+  process.env.EARTWIN_IDENTITY_BLOB = Buffer.concat([
+    iv,
+    ciphertext,
+    cipher.getAuthTag(),
+  ]).toString("base64");
+  return key;
+}
+
 describe("GET /api/identity/[case_id]", () => {
+  afterEach(() => {
+    delete process.env.EARTWIN_IDENTITY_KEY;
+    delete process.env.EARTWIN_IDENTITY_BLOB;
+  });
+
   it("requires a session", async () => {
+    configureIdentityStore({ "efp-001": { full_name: "must never appear" } });
+
     const response = await requestIdentity("efp-001");
 
     expect(response.status).toBe(401);
+    expect(await response.text()).not.toContain("must never appear");
+  });
+
+  it("returns the identity for a clinic case to a signed-in caller", async () => {
+    // The whole path in one assertion: a case file the pipeline emitted, a session
+    // the route issued, and a blob the backend builder's format produced.
+    configureIdentityStore({
+      "efp-001": { case_id: "efp-001", full_name: "DEMO PATIENT ONE (synthetic)" },
+    });
+    await signIn();
+
+    const response = await requestIdentity("efp-001");
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      full_name: "DEMO PATIENT ONE (synthetic)",
+    });
+    expect(response.headers.get("Cache-Control")).toBe("no-store, private");
   });
 
   it("returns 404 for an NHANES case even with a valid session", async () => {
+    // Belt and braces: an identity store that *does* answer for this id, so a 404
+    // here can only come from the source check and not from an absent store.
+    configureIdentityStore({ "nhanes-109264": { full_name: "must never appear" } });
     await signIn();
-    // Belt and braces: an identity store that *does* answer, so a 404 here can only
-    // come from the source check and not from the store being absent.
-    const key = crypto.randomBytes(32);
-    const iv = crypto.randomBytes(12);
-    const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
-    const payload = JSON.stringify({ "nhanes-109264": { full_name: "must never appear" } });
-    const ciphertext = Buffer.concat([cipher.update(payload, "utf8"), cipher.final()]);
-    process.env.EARTWIN_IDENTITY_KEY = key.toString("base64");
-    process.env.EARTWIN_IDENTITY_BLOB = Buffer.concat([
-      iv,
-      ciphertext,
-      cipher.getAuthTag(),
-    ]).toString("base64");
 
     const response = await requestIdentity("nhanes-109264");
 
     expect(response.status).toBe(404);
     expect(await response.text()).not.toContain("must never appear");
+  });
 
-    delete process.env.EARTWIN_IDENTITY_KEY;
-    delete process.env.EARTWIN_IDENTITY_BLOB;
+  it("returns 404 for a clinic case that has no identity entry", async () => {
+    configureIdentityStore({ "efp-001": { full_name: "one" } });
+    await signIn();
+
+    const response = await requestIdentity("efp-002");
+
+    expect(response.status).toBe(404);
   });
 
   it("rejects a case id that tries to escape the data directory", async () => {
@@ -243,13 +282,23 @@ describe("GET /api/identity/[case_id]", () => {
     expect(response.status).toBe(404);
   });
 
-  it("returns 503, not a stack trace, when the identity store is unconfigured", async () => {
+  it("returns 503, not a decrypted value, when the key does not match the blob", async () => {
+    configureIdentityStore({ "efp-001": { full_name: "must never appear" } });
+    process.env.EARTWIN_IDENTITY_KEY = crypto.randomBytes(32).toString("base64");
     await signIn();
-    // A case that exists and is clinic-sourced is required to reach the store at all;
-    // with no clinic cases shipped, the reachable assertion is that an authenticated
-    // request for an unknown case is a flat 404 and never a 500.
+
     const response = await requestIdentity("efp-001");
 
-    expect(response.status).toBe(404);
+    // A failed auth tag is an operator error. The caller learns only the status.
+    expect(response.status).toBe(503);
+    expect(await response.text()).not.toContain("must never appear");
+  });
+
+  it("returns 503, not a stack trace, when the identity store is unconfigured", async () => {
+    await signIn();
+
+    const response = await requestIdentity("efp-001");
+
+    expect(response.status).toBe(503);
   });
 });

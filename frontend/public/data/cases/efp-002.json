@@ -1,0 +1,316 @@
+{
+  "case_id": "efp-002",
+  "source_dataset": "Synthetic clinic demonstration records (not real patients)",
+  "source": "clinic",
+  "tier": "public",
+  "anonymized_meta": {
+    "age_band": "30-39",
+    "sex": "M"
+  },
+  "measurements": {
+    "right": {
+      "air_conduction_db": {
+        "500": 40.0,
+        "1000": 45.0,
+        "2000": 40.0,
+        "3000": 40.0,
+        "4000": 45.0,
+        "6000": 45.0,
+        "8000": 50.0
+      },
+      "bone_conduction_db": {
+        "500": 10.0,
+        "1000": 10.0,
+        "2000": 15.0,
+        "3000": 15.0,
+        "4000": 15.0,
+        "6000": null,
+        "8000": null
+      },
+      "air_bone_gap_db": {
+        "500": 30.0,
+        "1000": 35.0,
+        "2000": 25.0,
+        "3000": 25.0,
+        "4000": 30.0,
+        "6000": null,
+        "8000": null
+      },
+      "pta4_db": 42.5,
+      "high_frequency_average_db": 46.67,
+      "who_grade": "moderate",
+      "configuration": "flat",
+      "notch": false,
+      "tympanogram": {
+        "type": "C",
+        "peak_pressure_dapa": -150.0,
+        "canal_volume_cm3": 0.7,
+        "width_dapa": 110.0,
+        "compliance_mmho": 0.4,
+        "provenance": "synthetic demonstration record DEMO-0002, right"
+      },
+      "acoustic_reflex": {
+        "detected": false,
+        "provenance": "synthetic demonstration record DEMO-0002, right"
+      },
+      "otoscopy": {
+        "performed": true,
+        "normal": false,
+        "excessive_cerumen": true,
+        "impacted_cerumen": true,
+        "collapsing_canal": false,
+        "other_abnormality": false,
+        "abnormality_code": null,
+        "possible_perforation": false,
+        "provenance": "synthetic demonstration record DEMO-0002, right"
+      }
+    },
+    "left": {
+      "air_conduction_db": {
+        "500": 10.0,
+        "1000": 10.0,
+        "2000": 10.0,
+        "3000": 10.0,
+        "4000": 10.0,
+        "6000": 15.0,
+        "8000": 15.0
+      },
+      "bone_conduction_db": {
+        "500": 10.0,
+        "1000": 10.0,
+        "2000": 10.0,
+        "3000": 10.0,
+        "4000": 10.0,
+        "6000": null,
+        "8000": null
+      },
+      "air_bone_gap_db": {
+        "500": 0.0,
+        "1000": 0.0,
+        "2000": 0.0,
+        "3000": 0.0,
+        "4000": 0.0,
+        "6000": null,
+        "8000": null
+      },
+      "pta4_db": 10.0,
+      "high_frequency_average_db": 13.33,
+      "who_grade": "normal",
+      "configuration": "flat",
+      "notch": false,
+      "tympanogram": {
+        "type": "A",
+        "peak_pressure_dapa": -5.0,
+        "canal_volume_cm3": 1.1,
+        "width_dapa": 65.0,
+        "compliance_mmho": 0.8,
+        "provenance": "synthetic demonstration record DEMO-0002, left"
+      },
+      "acoustic_reflex": {
+        "detected": true,
+        "provenance": "synthetic demonstration record DEMO-0002, left"
+      },
+      "otoscopy": {
+        "performed": true,
+        "normal": true,
+        "excessive_cerumen": false,
+        "impacted_cerumen": false,
+        "collapsing_canal": false,
+        "other_abnormality": false,
+        "abnormality_code": null,
+        "possible_perforation": false,
+        "provenance": "synthetic demonstration record DEMO-0002, left"
+      }
+    }
+  },
+  "derived": [
+    {
+      "rule_id": "R01-cerumen-impaction",
+      "disorder_id": "cerumen-impaction",
+      "side": "right",
+      "confidence": "high",
+      "fired_on": {
+        "otoscopy_impacted_cerumen": true,
+        "otoscopy_excessive_cerumen": true,
+        "pta4_db": 42.5
+      },
+      "thresholds_used": [],
+      "provenance": "computed: rule R01-cerumen-impaction over clinic record DEMO-0002, right ear"
+    },
+    {
+      "rule_id": "R04-etd",
+      "disorder_id": "eustachian-tube-dysfunction",
+      "side": "right",
+      "confidence": "moderate",
+      "fired_on": {
+        "tympanogram_type": "C",
+        "middle_ear_pressure": -150.0
+      },
+      "thresholds_used": [
+        {
+          "threshold": "type_c_peak_pressure_dapa",
+          "value": -100.0,
+          "units": "daPa",
+          "basis": "provisional",
+          "source": "TODO(ent-review)",
+          "review": "TODO(ent-review)"
+        }
+      ],
+      "provenance": "computed: rule R04-etd over clinic record DEMO-0002, right ear"
+    }
+  ],
+  "insufficient_input": [
+    {
+      "rule_id": "R02-ome",
+      "side": "right",
+      "missing": [
+        "ear_canal_volume_normal_range"
+      ]
+    },
+    {
+      "rule_id": "R03-tm-perforation",
+      "side": "right",
+      "missing": [
+        "ear_canal_volume_normal_range"
+      ]
+    },
+    {
+      "rule_id": "R09-nihl",
+      "side": "right",
+      "missing": [
+        "history_noise_exposure"
+      ]
+    },
+    {
+      "rule_id": "R05-aom",
+      "side": "right",
+      "missing": [
+        "otoscopy_bulging",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R06-otitis-externa",
+      "side": "right",
+      "missing": [
+        "otoscopy_inflammation",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R07-otomycosis",
+      "side": "right",
+      "missing": [
+        "otoscopy_fungi"
+      ]
+    },
+    {
+      "rule_id": "R08-csom",
+      "side": "right",
+      "missing": [
+        "otoscopy_discharge",
+        "history_chronic_infection"
+      ]
+    },
+    {
+      "rule_id": "R11-otosclerosis",
+      "side": "right",
+      "missing": [
+        "rule-not-implemented"
+      ]
+    },
+    {
+      "rule_id": "R12-loss-type",
+      "side": "right",
+      "missing": [
+        "rule-not-implemented"
+      ]
+    },
+    {
+      "rule_id": "R02-ome",
+      "side": "left",
+      "missing": [
+        "ear_canal_volume_normal_range"
+      ]
+    },
+    {
+      "rule_id": "R03-tm-perforation",
+      "side": "left",
+      "missing": [
+        "ear_canal_volume_normal_range"
+      ]
+    },
+    {
+      "rule_id": "R09-nihl",
+      "side": "left",
+      "missing": [
+        "history_noise_exposure"
+      ]
+    },
+    {
+      "rule_id": "R05-aom",
+      "side": "left",
+      "missing": [
+        "otoscopy_bulging",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R06-otitis-externa",
+      "side": "left",
+      "missing": [
+        "otoscopy_inflammation",
+        "symptom_otalgia"
+      ]
+    },
+    {
+      "rule_id": "R07-otomycosis",
+      "side": "left",
+      "missing": [
+        "otoscopy_fungi"
+      ]
+    },
+    {
+      "rule_id": "R08-csom",
+      "side": "left",
+      "missing": [
+        "otoscopy_discharge",
+        "history_chronic_infection"
+      ]
+    },
+    {
+      "rule_id": "R11-otosclerosis",
+      "side": "left",
+      "missing": [
+        "rule-not-implemented"
+      ]
+    },
+    {
+      "rule_id": "R12-loss-type",
+      "side": "left",
+      "missing": [
+        "rule-not-implemented"
+      ]
+    }
+  ],
+  "structure_mappings": [
+    {
+      "structure_id": "ear-r-auricle",
+      "role": "primary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R01-cerumen-impaction",
+      "provenance": "joined: disorder cerumen-impaction affected_structures, cited DOI:10.1177/0194599816671491",
+      "notes": "cerumen accumulates in the external acoustic meatus The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that. Highlight substituted: the anatomical claim names ear-r-external-acoustic-meatus, which the atlas does not carry.",
+      "substituted_for": "ear-r-external-acoustic-meatus"
+    },
+    {
+      "structure_id": "ear-r-auditory-tube",
+      "role": "primary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R04-etd",
+      "provenance": "joined: disorder eustachian-tube-dysfunction affected_structures, cited NEEDS_SOURCE",
+      "notes": "TODO(ent-review) confirm citation for the anatomical claim"
+    }
+  ],
+  "review_status": "pending"
+}

@@ -1,5 +1,36 @@
 [
   {
+    "case_id": "efp-001",
+    "source": "clinic",
+    "tier": "public",
+    "age_band": "60-69",
+    "sex": "F",
+    "disorder_ids": [
+      "presbycusis"
+    ],
+    "who_grade": {
+      "right": "mild",
+      "left": "mild"
+    },
+    "review_status": "pending"
+  },
+  {
+    "case_id": "efp-002",
+    "source": "clinic",
+    "tier": "public",
+    "age_band": "30-39",
+    "sex": "M",
+    "disorder_ids": [
+      "cerumen-impaction",
+      "eustachian-tube-dysfunction"
+    ],
+    "who_grade": {
+      "right": "moderate",
+      "left": "normal"
+    },
+    "review_status": "pending"
+  },
+  {
     "case_id": "nhanes-109264",
     "source": "nhanes",
     "tier": "public",
