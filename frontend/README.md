@@ -14,7 +14,24 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build      # prerenders every case page
 npm run typecheck
+npm run lint
+npm test           # vitest, the server seam only — see tests/
 ```
+
+`tests/session-route.test.ts` drives the two route handlers with `next/headers`
+mocked, and every case in it is a fail-closed assertion: no passcode configured, no
+signing secret, an edited expiry, a rotated secret, an expired token, an NHANES case
+requested with a valid session. It runs with no `EARTWIN_*` variables set on purpose —
+setting them would hide the failures the file exists to catch. There are no component
+tests; `typecheck` plus `build` is the honest gate for rendering, and a jsdom harness
+around an R3F canvas would test the mock rather than the app.
+
+`package.json` carries `overrides` for `postcss` and `sharp`. Next 15.5 pins versions
+of both that carry high-severity advisories, and the only npm-blessed fix is a major
+bump to Next 16. Neither is reachable here — `sharp` is only loaded by `next/image`,
+which the app does not use, and postcss processes first-party CSS modules at build
+time — but pinning forward keeps `npm audit --audit-level=high` a usable signal
+instead of permanent noise. Drop the overrides when Next 16 lands.
 
 ## Layout
 

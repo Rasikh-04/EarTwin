@@ -51,6 +51,15 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
+      # High and above only. The moderate/low noise floor in a Next dependency tree
+      # is not something a data project can act on, and a step that is always red is
+      # a step nobody reads.
+      - name: Dependency advisories
+        run: npm audit --audit-level=high
+      # No env vars set here either: these tests assert the fail-closed behaviour,
+      # so a passcode or signing secret in the environment would hide the failures
+      # they exist to catch.
+      - run: npm test
       # No env vars are set. The public tier must build and serve without any of
       # them; the clinic view degrades to a "not configured" state rather than
       # failing, and this job is what keeps that true.
