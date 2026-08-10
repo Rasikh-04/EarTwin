@@ -199,19 +199,19 @@ def structure(sid: str, parent: str | None = None) -> dict:
 
 
 def test_check2_rejects_an_unresolvable_parent(report):
-    V.check_structures([structure("ear-r-stapes", parent="ear-r-ossicles")], report)
+    V.check_structures([structure("ear-r-stapes", parent="ear-r-ossicles")], report, False)
     assert any("does not resolve" in e for e in report.errors)
 
 
 def test_check2_rejects_a_cycle_in_the_parent_graph(report):
     V.check_structures(
-        [structure("a", parent="b"), structure("b", parent="a")], report
+        [structure("a", parent="b"), structure("b", parent="a")], report, False
     )
     assert any("cycle" in e.lower() for e in report.errors)
 
 
 def test_check1_rejects_a_duplicate_structure_id(report):
-    V.check_structures([structure("ear-r-auricle"), structure("ear-r-auricle")], report)
+    V.check_structures([structure("ear-r-auricle"), structure("ear-r-auricle")], report, False)
     assert any("duplicate" in e for e in report.errors)
 
 
@@ -219,6 +219,7 @@ def test_check2_accepts_a_valid_chain(report):
     V.check_structures(
         [structure("ear-r-ossicles"), structure("ear-r-stapes", parent="ear-r-ossicles")],
         report,
+        False,
     )
     assert report.errors == []
 
@@ -262,3 +263,59 @@ def test_needs_source_is_a_warning_on_a_working_branch_and_an_error_when_shippin
 
     assert working.errors == [] and working.warnings
     assert shipping.errors
+
+
+# --- check 11: unsourced prose is visible debt, not silence -------------------
+
+
+def described_structure(sid: str, description: str, source: str | None) -> dict:
+    return {"structure_id": sid, "name": sid, "parent_structure_id": None,
+            "mesh_status": "verified", "normal_function_description": description,
+            "description_source": source}
+
+
+def test_check11_counts_unsourced_structure_descriptions_and_blocks_shipping():
+    """These 63 fields were invisible to the gate before: not flagged even under
+    --shipping, so the debt did not appear anywhere CI could see it."""
+    working, shipping = V.Report(), V.Report()
+    structures = [described_structure("ear-r-cochlea", V.NEEDS_SOURCE, None)]
+    V.check_structures(structures, working, False)
+    V.check_structures(structures, shipping, True)
+
+    assert working.errors == []
+    assert any("normal_function_description" in w for w in working.warnings)
+    assert any("normal_function_description" in e for e in shipping.errors)
+
+
+def test_check11_rejects_a_structure_description_with_no_source_in_every_mode():
+    """A filled description without a citation is worse than an empty one: it reads
+    as reviewed. That is an error whether or not the build is shipping."""
+    report = V.Report()
+    V.check_structures(
+        [described_structure("ear-r-cochlea", "Transduces sound into neural firing.", None)],
+        report, False,
+    )
+    assert any("description_source is null" in e for e in errors_for(report, "structures"))
+
+
+def test_check11_accepts_a_sourced_structure_description(report):
+    V.check_structures(
+        [described_structure("ear-r-cochlea", "Transduces sound.", "PMID:1")], report, False
+    )
+    assert report.errors == [] and report.warnings == []
+
+
+def test_check11_counts_unsourced_disorder_descriptions_and_blocks_shipping():
+    working, shipping = V.Report(), V.Report()
+    disorders = [dict(DISORDER, description=V.NEEDS_SOURCE, description_source=None)]
+    V.check_disorders(disorders, set(), working, False)
+    V.check_disorders(disorders, set(), shipping, True)
+
+    assert working.errors == []
+    assert any("NEEDS_SOURCE description" in w for w in working.warnings)
+    assert any("NEEDS_SOURCE description" in e for e in shipping.errors)
+
+
+def test_summarize_ids_caps_the_listing_but_never_the_count():
+    summary = V.summarize_ids([f"s{n:02d}" for n in range(20)], limit=3)
+    assert summary == "s00, s01, s02 and 17 more"

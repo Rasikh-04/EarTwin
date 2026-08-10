@@ -20,7 +20,7 @@ python contract/validate.py \
 
 `pip install jsonschema` enables JSON Schema validation. Without it the schema pass is skipped and the structural and cross-reference checks still run, which are the ones carrying the safety properties.
 
-Two modes on purpose. The default allows `NEEDS_SOURCE` so work can proceed while citations are being chased. `--shipping` turns every unresolved source into an error, and it is what gates the build that goes in front of the instructor or a reviewer. As of now `--shipping` fails with 18 errors, all of them the known blocked rules listed in `docs/DISORDER_RULES.md`.
+Two modes on purpose. The default allows `NEEDS_SOURCE` so work can proceed while citations are being chased. `--shipping` turns every unresolved source into an error, and it is what gates the build that goes in front of the instructor or a reviewer. As of now `--shipping` fails with 20 errors: the four blocked rules and fourteen unsourced `affected_structures` entries listed in `docs/DISORDER_RULES.md`, plus two aggregate lines counting the 63 structure `normal_function_description` and 12 disorder `description` fields still sitting at `NEEDS_SOURCE`. Those last two are aggregated on purpose — 75 identical lines would bury the rest of the report — and both name the count, which is the number that has to reach zero.
 
 ## Mesh cross-check
 

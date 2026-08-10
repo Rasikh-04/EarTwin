@@ -64,6 +64,22 @@ class Report:
         return not self.errors
 
 
+def flag_needs_source(report: Report, check: str, message: str, shipping: bool) -> None:
+    """NEEDS_SOURCE is a warning on a working branch and an error in front of a reviewer."""
+    if shipping:
+        report.error(check, message)
+    else:
+        report.warn(check, message)
+
+
+def summarize_ids(ids: list[str], limit: int = 8) -> str:
+    """Names a few offenders and counts the rest. Dumping all 63 unsourced structures
+    on every run trains a reader to skip the line, which defeats the point of it."""
+    ordered = sorted(ids)
+    suffix = f" and {len(ordered) - limit} more" if len(ordered) > limit else ""
+    return ", ".join(ordered[:limit]) + suffix
+
+
 def load_json(path: Path):
     with path.open() as handle:
         return json.load(handle)
@@ -112,8 +128,8 @@ def check_schemas(data_dir: Path, cases: dict, report: Report) -> None:
                 report.error("schema", f"{path.name}: {exc.message} at {list(exc.absolute_path)}")
 
 
-def check_structures(structures: list, report: Report) -> set[str]:
-    """Checks 1 and 2: identity, parent resolution, no cycles."""
+def check_structures(structures: list, report: Report, shipping: bool) -> set[str]:
+    """Checks 1, 2 and 11: identity, parent resolution, no cycles, sourced prose."""
     ids = set()
     for structure in structures:
         sid = structure["structure_id"]
@@ -147,6 +163,29 @@ def check_structures(structures: list, report: Report) -> set[str]:
             "structures",
             f"{len(unverified)} structure(s) not confirmed present in the source meshes: "
             + ", ".join(sorted(unverified)),
+        )
+
+    # Check 11 for structures. Aggregated rather than one line per structure: this is
+    # a single body of work for one reviewer, and 63 identical lines would bury the
+    # rest of the report. A filled description without a source is a different fault
+    # and stays an error in every mode.
+    unsourced: list[str] = []
+    for structure in structures:
+        sid = structure["structure_id"]
+        if structure.get("normal_function_description", NEEDS_SOURCE) == NEEDS_SOURCE:
+            unsourced.append(sid)
+        elif not structure.get("description_source"):
+            report.error(
+                "structures",
+                f"{sid} has a normal_function_description but description_source is null",
+            )
+    if unsourced:
+        flag_needs_source(
+            report,
+            "structures",
+            f"{len(unsourced)} structure(s) have a {NEEDS_SOURCE} normal_function_description: "
+            + summarize_ids(unsourced),
+            shipping,
         )
     return ids
 
@@ -206,11 +245,7 @@ def check_rules(rules: list, disorders: list, report: Report, shipping: bool) ->
         if not rule["citations"]:
             report.error("rules", f"{rid} has no citations")
         elif NEEDS_SOURCE in rule["citations"]:
-            message = f"{rid} is blocked on {NEEDS_SOURCE}"
-            if shipping:
-                report.error("rules", message)
-            else:
-                report.warn("rules", message)
+            flag_needs_source(report, "rules", f"{rid} is blocked on {NEEDS_SOURCE}", shipping)
 
     # Check 4, the reverse direction.
     for disorder in disorders:
@@ -233,6 +268,7 @@ def check_rules(rules: list, disorders: list, report: Report, shipping: bool) ->
 
 def check_disorders(disorders: list, structure_ids: set[str], report: Report, shipping: bool) -> None:
     """Checks 5, 7 and 11 for the disorder catalog."""
+    unsourced: list[str] = []
     for disorder in disorders:
         did = disorder["disorder_id"]
         for entry in disorder["affected_structures"]:
@@ -245,15 +281,28 @@ def check_disorders(disorders: list, structure_ids: set[str], report: Report, sh
             if not source:
                 report.error("disorders", f"{did} affected_structures entry has no source")
             elif source == NEEDS_SOURCE:
-                message = f"{did} affected_structures entry for {entry['structure_id']} is {NEEDS_SOURCE}"
-                if shipping:
-                    report.error("disorders", message)
-                else:
-                    report.warn("disorders", message)
+                flag_needs_source(
+                    report,
+                    "disorders",
+                    f"{did} affected_structures entry for {entry['structure_id']} is {NEEDS_SOURCE}",
+                    shipping,
+                )
 
-        # Check 11: a filled description must carry a source.
-        if disorder["description"] != NEEDS_SOURCE and not disorder["description_source"]:
+        # Check 11: a filled description must carry a source, and an unfilled one is
+        # review debt the gate has to name rather than pass over in silence.
+        if disorder["description"] == NEEDS_SOURCE:
+            unsourced.append(did)
+        elif not disorder["description_source"]:
             report.error("disorders", f"{did} has a description but description_source is null")
+
+    if unsourced:
+        flag_needs_source(
+            report,
+            "disorders",
+            f"{len(unsourced)} disorder(s) have a {NEEDS_SOURCE} description: "
+            + summarize_ids(unsourced),
+            shipping,
+        )
 
 
 def check_cases(
@@ -369,7 +418,7 @@ def main() -> int:
             case = load_json(path)
             cases[case.get("case_id", path.stem)] = (case, path)
 
-    structure_ids = check_structures(structures, report)
+    structure_ids = check_structures(structures, report, args.shipping)
     check_meshes(structures, args.assets, report)
     rule_ids = check_rules(rules, disorders, report, args.shipping)
     check_disorders(disorders, structure_ids, report, args.shipping)

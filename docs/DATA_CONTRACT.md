@@ -272,7 +272,7 @@ Rules:
 8. **No public case file contains a denylisted identifier field.** This is the one that protects the tier separation, and it fails loudly.
 9. No `bone_conduction_db` or `air_bone_gap_db` is non-null on a case whose `source_dataset` starts with `NHANES`.
 10. Every referenced asset path exists.
-11. No field contains invented content where a `NEEDS_SOURCE` marker belongs, checked by requiring `description_source` to be non-null whenever `description` is not `NEEDS_SOURCE`.
+11. No field contains invented content where a `NEEDS_SOURCE` marker belongs, checked by requiring `description_source` to be non-null whenever `description` is not `NEEDS_SOURCE`. This applies to `disorders[].description` and to `structures[].normal_function_description`, and it is an error in both modes — a filled description with no citation reads as reviewed when it is not. Descriptions still carrying `NEEDS_SOURCE` are counted and named: a warning by default, an error under `--shipping`, so the outstanding sourcing work is visible to CI rather than invisible.
 
 ## Changes made while building the first real data
 
