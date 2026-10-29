@@ -23,6 +23,22 @@ const SCREENED: { key: keyof EarMeasurements["otoscopy"]; label: string }[] = [
 /** Clinic-tier only. Listed so their absence is visible rather than implied. */
 const NOT_IN_SCREENING = ["Bulging", "Retraction", "Inflammation", "Fungi", "Discharge"];
 
+/**
+ * The clinic form records the drum state as one choice (normal, dullness, red or
+ * bulging, perforation, not seen) plus canal inflammation and otorrhoea ticks. It
+ * has no cerumen, retraction or fungal field, so those are named as not recorded
+ * rather than shown as negatives.
+ */
+const CLINIC: { key: keyof EarMeasurements["otoscopy"]; label: string }[] = [
+  { key: "normal", label: "Normal drum" },
+  { key: "possible_perforation", label: "Perforation" },
+  { key: "bulging", label: "Red / bulging" },
+  { key: "other_abnormality", label: "Other drum finding" },
+  { key: "inflammation", label: "Canal inflammation" },
+  { key: "discharge", label: "Discharge" },
+];
+const NOT_ON_CLINIC_FORM = ["Cerumen", "Retraction", "Fungi"];
+
 export function OtoscopyPanel({
   measurements,
 }: {
@@ -32,18 +48,23 @@ export function OtoscopyPanel({
     <div className={styles.pair}>
       {(["right", "left"] as Side[]).map((side) => {
         const { otoscopy, acoustic_reflex: reflex } = measurements[side];
+        const isClinicForm = "bulging" in otoscopy;
+        const findings = isClinicForm ? CLINIC : SCREENED;
+        const notRecorded = isClinicForm ? NOT_ON_CLINIC_FORM : NOT_IN_SCREENING;
         return (
           <section key={side} className={styles.ear} data-side={side}>
             <header className={styles.head}>
               <span className={styles.side}>{side === "right" ? "Right" : "Left"}</span>
               {!otoscopy.performed && (
-                <span className={styles.absent}>exam not performed</span>
+                <span className={styles.absent}>
+                  {isClinicForm ? "drum not seen" : "exam not performed"}
+                </span>
               )}
             </header>
 
             {otoscopy.performed && (
               <ul className={styles.findings}>
-                {SCREENED.map(({ key, label }) => {
+                {findings.map(({ key, label }) => {
                   const value = otoscopy[key] as boolean | null;
                   return (
                     <li key={key} className={styles.finding} data-state={stateOf(value)}>
@@ -51,6 +72,12 @@ export function OtoscopyPanel({
                         {value === true ? "●" : value === false ? "○" : "?"}
                       </span>
                       <span>{label}</span>
+                      {isClinicForm &&
+                        key === "other_abnormality" &&
+                        value === true &&
+                        typeof otoscopy.abnormality_code === "string" && (
+                          <em className={styles.tail}>{otoscopy.abnormality_code}</em>
+                        )}
                       {value == null && <em className={styles.tail}>not assessed</em>}
                     </li>
                   );
@@ -85,7 +112,8 @@ export function OtoscopyPanel({
             </div>
 
             <p className={styles.notScreened}>
-              Not in this exam: {NOT_IN_SCREENING.join(", ").toLowerCase()}.
+              {isClinicForm ? "Not on the clinic form" : "Not in this exam"}:{" "}
+              {notRecorded.join(", ").toLowerCase()}.
             </p>
 
             <Provenance text={otoscopy.provenance} />

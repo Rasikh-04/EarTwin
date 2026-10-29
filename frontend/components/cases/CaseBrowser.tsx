@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import type { CaseSummary, WhoGrade } from "@/lib/types";
 import { GradeChip } from "@/components/evidence/GradeChip";
@@ -12,6 +12,10 @@ interface Props {
   cases: CaseSummary[];
   disorderNames: Record<string, string>;
 }
+
+/** Cards rendered at once. The clinic export is ~3,100 cases and a card is a link, so
+ * rendering them all at once is thousands of DOM nodes nobody scrolls through. */
+const PAGE_SIZE = 60;
 
 const ALL = "__all__";
 const NONE = "__none__";
@@ -27,6 +31,7 @@ export function CaseBrowser({ cases, disorderNames }: Props) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  const [limit, setLimit] = useState(PAGE_SIZE);
   const disorderFilter = searchParams.get("disorder") ?? ALL;
   const sourceFilter = searchParams.get("source") ?? ALL;
 
@@ -36,6 +41,7 @@ export function CaseBrowser({ cases, disorderNames }: Props) {
       if (value === ALL) next.delete(key);
       else next.set(key, value);
       const query = next.toString();
+      setLimit(PAGE_SIZE);
       // replace, not push: cycling a dropdown should not fill the back button.
       router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
     },
@@ -99,12 +105,13 @@ export function CaseBrowser({ cases, disorderNames }: Props) {
           </select>
         </label>
         <span className={styles.count}>
-          {visible.length} of {cases.length}
+          {Math.min(limit, visible.length)} shown &middot; {visible.length} of{" "}
+          {cases.length}
         </span>
       </div>
 
       <div className={styles.grid}>
-        {visible.map((c) => (
+        {visible.slice(0, limit).map((c) => (
           <Link key={c.case_id} href={`/cases/${c.case_id}`} className={styles.card}>
             <div className={styles.cardHead}>
               <span className={styles.caseId}>{c.case_id}</span>
@@ -132,6 +139,16 @@ export function CaseBrowser({ cases, disorderNames }: Props) {
           </Link>
         ))}
       </div>
+
+      {visible.length > limit && (
+        <button
+          type="button"
+          className={styles.more}
+          onClick={() => setLimit((current) => current + PAGE_SIZE)}
+        >
+          Show {Math.min(PAGE_SIZE, visible.length - limit)} more
+        </button>
+      )}
 
       {visible.length === 0 && (
         <p className={styles.empty}>No case matches this filter.</p>

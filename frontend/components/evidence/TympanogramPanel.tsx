@@ -33,7 +33,25 @@ export function TympanogramPanel({
   );
 }
 
-function EarTympanogram({ side, tympanogram }: { side: Side; tympanogram: Tympanogram }) {
+function EarTympanogram({
+  side,
+  tympanogram,
+}: {
+  side: Side;
+  tympanogram: Tympanogram | null;
+}) {
+  if (!tympanogram) {
+    // A null block means tympanometry was never run on this ear. That is not a
+    // type that could not be classified, and it must not read as a normal result.
+    return (
+      <section className={styles.ear} data-side={side}>
+        <header className={styles.head}>
+          <span className={styles.side}>{side === "right" ? "Right" : "Left"}</span>
+          <span className={styles.type}>not tested</span>
+        </header>
+      </section>
+    );
+  }
   const meaning = tympanogram.type ? TYPE_MEANING[tympanogram.type] : null;
 
   return (

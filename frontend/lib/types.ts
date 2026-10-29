@@ -154,6 +154,10 @@ export interface Otoscopy {
   abnormality_code: string | number | null;
   possible_perforation: boolean | null;
   normal: boolean | null;
+  /** Clinic form only. Absent on NHANES cases, which is how the panel tells them apart. */
+  bulging?: boolean | null;
+  inflammation?: boolean | null;
+  discharge?: boolean | null;
   provenance: string;
 }
 
@@ -168,7 +172,9 @@ export interface EarMeasurements {
   who_grade: WhoGrade | null;
   configuration: string | null;
   notch: boolean | null;
-  tympanogram: Tympanogram;
+  /** Null when tympanometry was not done on this ear, distinct from a type that could
+   *  not be classified, which is `{ type: null }`. */
+  tympanogram: Tympanogram | null;
   /** Null when reflex testing was not done at all on this ear, distinct from a
    *  tested-and-absent reflex, which is `{ detected: false }`. */
   acoustic_reflex: AcousticReflex | null;

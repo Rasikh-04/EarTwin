@@ -110,7 +110,11 @@ export function CaseWorkspace({ case_, structures, rules, disorders }: Props) {
         <section className={styles.evidence}>
           <div className={styles.block}>
             <h2 className={styles.blockHeading}>Audiogram</h2>
-            <Audiogram measurements={case_.measurements} onInspect={setInspection} />
+            <Audiogram
+              measurements={case_.measurements}
+              source={case_.source}
+              onInspect={setInspection}
+            />
             <SummaryRow case_={case_} />
           </div>
 

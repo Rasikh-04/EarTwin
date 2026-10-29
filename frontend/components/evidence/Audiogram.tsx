@@ -5,6 +5,7 @@ import { useId, useState } from "react";
 import {
   AUDIOGRAM_FREQUENCIES,
   type EarMeasurements,
+  type CaseSource,
   type FrequencyKey,
   type Side,
 } from "@/lib/types";
@@ -17,8 +18,10 @@ import styles from "./Audiogram.module.css";
  *  - dB HL increases downward, so a worse threshold plots lower.
  *  - Frequency is log-spaced on the x axis.
  *  - Right ear is a red circle, left ear a blue cross.
- *  - Bone conduction is null on every NHANES case. Null is drawn as nothing and
- *    stated as "not measured" in the legend; it is never plotted as 0 dB.
+ *  - Bone conduction (clinic cases) is a red "<" for the right ear and a blue ">"
+ *    for the left, joined by a dashed line. It is null on every NHANES case. Null is
+ *    drawn as nothing and stated as "not measured" in the legend; it is never
+ *    plotted as 0 dB. A negative threshold is a real measurement and is plotted.
  */
 
 const DB_MIN = -10;
@@ -46,11 +49,13 @@ function yFor(db: number): number {
 
 interface Props {
   measurements: Record<Side, EarMeasurements>;
+  /** Decides which "bone conduction not measured" reason is true. */
+  source: CaseSource;
   /** Fires as the reader moves across the plot, for live structure highlighting. */
   onInspect?: (inspection: { side: Side; frequency: FrequencyKey } | null) => void;
 }
 
-export function Audiogram({ measurements, onInspect }: Props) {
+export function Audiogram({ measurements, source, onInspect }: Props) {
   const titleId = useId();
   const [hover, setHover] = useState<{ side: Side; frequency: FrequencyKey } | null>(
     null,
@@ -64,6 +69,9 @@ export function Audiogram({ measurements, onInspect }: Props) {
   const dbTicks: number[] = [];
   for (let db = 0; db <= DB_MAX; db += DB_STEP) dbTicks.push(db);
 
+  const hasAir = (["right", "left"] as Side[]).some(
+    (side) => measurements[side].air_conduction_db != null,
+  );
   const hasBone = (["right", "left"] as Side[]).some(
     (side) => measurements[side].bone_conduction_db != null,
   );
@@ -146,6 +154,10 @@ export function Audiogram({ measurements, onInspect }: Props) {
             onInspect={setInspection}
           />
         ))}
+
+        {(["right", "left"] as Side[]).map((side) => (
+          <BoneTrace key={side} side={side} thresholds={measurements[side].bone_conduction_db} />
+        ))}
       </svg>
 
       <figcaption className={styles.legend}>
@@ -161,10 +173,29 @@ export function Audiogram({ measurements, onInspect }: Props) {
           </svg>
           Left, air
         </span>
+        {hasBone && (
+          <>
+            <span className={styles.legendItem} data-side="right">
+              <svg width="14" height="14" aria-hidden="true">
+                <path d="M9.5 3 L4.5 7 L9.5 11" className={styles.markerRight} />
+              </svg>
+              Right, bone
+            </span>
+            <span className={styles.legendItem} data-side="left">
+              <svg width="14" height="14" aria-hidden="true">
+                <path d="M4.5 3 L9.5 7 L4.5 11" className={styles.markerLeft} />
+              </svg>
+              Left, bone
+            </span>
+          </>
+        )}
         {!hasBone && (
           <span className={styles.notMeasured}>
-            Bone conduction not measured &mdash; NHANES has no bone conduction in any
-            cycle, so the air&ndash;bone gap cannot be computed on this tier.
+            {!hasAir
+              ? "No pure-tone audiogram was recorded for this case."
+              : source === "nhanes"
+                ? "Bone conduction not measured — NHANES has no bone conduction in any cycle, so the air–bone gap cannot be computed on this tier."
+                : "Bone conduction was not recorded for this case, so the air–bone gap cannot be computed."}
           </span>
         )}
       </figcaption>
@@ -226,6 +257,51 @@ function EarTrace({
               </text>
             )}
           </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/** Bone conduction for one ear. Markers sit a few pixels outside the air marker, as on
+ * a paper audiogram, so a small air-bone gap does not hide one under the other. */
+function BoneTrace({
+  side,
+  thresholds,
+}: {
+  side: Side;
+  thresholds: EarMeasurements["bone_conduction_db"];
+}) {
+  if (!thresholds) return null;
+
+  const points = AUDIOGRAM_FREQUENCIES.filter(
+    (f) => typeof thresholds[f] === "number",
+  ).map((f) => ({ frequency: f, db: thresholds[f] as number }));
+  if (points.length === 0) return null;
+
+  const shift = side === "right" ? -4 : 4;
+  const path = points
+    .map((p, i) => `${i === 0 ? "M" : "L"}${xFor(p.frequency) + shift} ${yFor(p.db)}`)
+    .join(" ");
+
+  return (
+    <g className={styles.trace} data-side={side}>
+      <path d={path} className={`${styles.traceLine} ${styles.boneLine}`} />
+      {points.map((p) => {
+        const x = xFor(p.frequency) + shift;
+        const y = yFor(p.db);
+        return side === "right" ? (
+          <path
+            key={p.frequency}
+            d={`M${x + 3} ${y - 4} L${x - 3} ${y} L${x + 3} ${y + 4}`}
+            className={styles.markerRight}
+          />
+        ) : (
+          <path
+            key={p.frequency}
+            d={`M${x - 3} ${y - 4} L${x + 3} ${y} L${x - 3} ${y + 4}`}
+            className={styles.markerLeft}
+          />
         );
       })}
     </g>

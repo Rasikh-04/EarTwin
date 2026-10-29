@@ -43,8 +43,18 @@ export function DerivedFindings({
         <h2 className={styles.heading}>Derived findings</h2>
         {case_.derived.length === 0 ? (
           <p className={styles.noneFired}>
-            No rule matched this case&rsquo;s measurements. That is the finding — no
-            disorder is offered in place of one.
+            {hasAudiogram(case_) ? (
+              <>
+                No rule matched this case&rsquo;s measurements. That is the finding — no
+                disorder is offered in place of one.
+              </>
+            ) : (
+              <>
+                No pure-tone audiogram was recorded for this case, so most rules could
+                not run. Nothing is concluded either way; the rules that could not run
+                are listed below.
+              </>
+            )}
           </p>
         ) : (
           <ul className={styles.findings}>
@@ -265,4 +275,13 @@ function formatValue(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(formatValue).join(", ")}]`;
   if (typeof value === "boolean") return value ? "true" : "false";
   return String(value);
+}
+
+/** A case with no air-conduction thresholds on either ear, such as an infant tested
+ * only by OAE or ABR, has not been tested out of a disorder. "No rule matched" would
+ * read as a clean result there, so the empty state says what is actually true. */
+function hasAudiogram(case_: Case): boolean {
+  return (["right", "left"] as const).some(
+    (side) => case_.measurements[side].air_conduction_db != null,
+  );
 }

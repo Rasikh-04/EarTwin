@@ -11,3 +11,7 @@ backend/blender/inventory/
 
 # The Z-Anatomy FBX sources are external inputs, not repo content.
 *.fbx
+.vercel
+
+# Raw clinic database dumps hold identified patient data: never commit.
+backend/database_dump/
