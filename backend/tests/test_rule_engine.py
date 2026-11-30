@@ -345,35 +345,177 @@ def test_evaluate_records_every_unimplemented_rule_as_unevaluable():
 
 
 def test_an_unimplemented_rule_names_the_implementation_when_its_inputs_are_present():
-    """A clinic ear has the bone conduction R11 and R12 declare. Reporting it as
-    missing would be a false statement about data the case file plainly carries, so
-    the blocker recorded has to be the real one."""
-    clinic_ear = ear(bone_conduction_db={"500": 10.0}, air_bone_gap_db={"500": 25.0})
-    results = {r.rule_id: r.missing for r in R.unevaluable(clinic_ear, ctx())}
-
-    assert results["R11-otosclerosis"] == [R.NOT_IMPLEMENTED]
-    assert results["R12-loss-type"] == [R.NOT_IMPLEMENTED]
-    # R05 and R06 are unchanged: their symptom inputs are still nowhere in the case.
-    assert results["R05-aom"] == ["otoscopy_bulging", "symptom_otalgia"]
+    """R07 is the one rule left unimplemented. With its input present, the blocker it
+    records has to be the real one, not a false claim about the data."""
+    results = {r.rule_id: r.missing for r in R.unevaluable(ear(otoscopy={"fungi": True}), ctx())}
+    assert results["R07-otomycosis"] == [R.NOT_IMPLEMENTED]
 
 
 def test_an_unimplemented_rule_reports_only_the_inputs_actually_absent():
-    clinic_ear = ear(otoscopy={"discharge": True})
-    results = {r.rule_id: r.missing for r in R.unevaluable(clinic_ear, ctx())}
-
-    assert results["R08-csom"] == ["history_chronic_infection"]
+    results = {r.rule_id: r.missing for r in R.unevaluable(ear(), ctx())}
+    assert results["R07-otomycosis"] == ["otoscopy_fungi"]
 
 
-def test_history_and_symptom_inputs_are_read_from_the_case_context():
-    """Otoscopy is per ear, history is per case. Looking for history on the ear block
-    would report it missing on a case that records it."""
-    results = {
-        r.rule_id: r.missing
-        for r in R.unevaluable(ear(otoscopy={"discharge": True}),
-                               ctx(history_chronic_infection=True))
-    }
+# --- clinic rules and the demonstration paths ----------------------------------
 
-    assert results["R08-csom"] == [R.NOT_IMPLEMENTED]
+
+def clinic(ear_block, approximate=False, side="right", **ctx_overrides):
+    return R.evaluate(ear_block, ctx(**ctx_overrides), source="clinic", side=side,
+                      approximate=approximate)
+
+
+def fired_ids(result):
+    return {f.rule_id for f in result[0]}
+
+
+def missing_for(result, rule_id):
+    return next(i.missing for i in result[1] if i.rule_id == rule_id)
+
+
+def clinic_ear(**overrides):
+    """A clinic right ear: no canal volume or pressure, bone conduction at 500 to 4000."""
+    base = ear(
+        tympanogram={"type": "A", "canal_volume_cm3": None, "peak_pressure_dapa": None},
+        bone_conduction_db={"500": 10.0, "1000": 10.0, "2000": 10.0, "4000": 10.0},
+        air_bone_gap_db={"500": 0.0, "1000": 0.0, "2000": 0.0, "4000": 0.0},
+    )
+    for key, value in overrides.items():
+        if key in ("tympanogram", "otoscopy", "acoustic_reflex") and isinstance(value, dict):
+            base[key] = {**(base[key] or {}), **value}
+        else:
+            base[key] = value
+    return base
+
+
+def loss(air, bone):
+    """An ear with these PTA4 air and bone values flat across 500 to 4000 Hz."""
+    freqs = ("500", "1000", "2000", "4000")
+    return clinic_ear(
+        pta4_db=float(air),
+        air_conduction_db={f: float(air) for f in freqs},
+        bone_conduction_db={f: float(bone) for f in freqs},
+        air_bone_gap_db={f: float(air - bone) for f in freqs},
+    )
+
+
+@pytest.mark.parametrize("air,bone,rule_id", [
+    (45, 10, "R12-conductive"),   # 35 dB gap, normal bone
+    (50, 45, "R12-sensorineural"),  # 5 dB gap, raised bone
+    (70, 40, "R12-mixed"),        # 30 dB gap, raised bone
+])
+def test_r12_classifies_from_the_air_bone_gap(air, bone, rule_id):
+    result = clinic(loss(air, bone))
+    assert rule_id in fired_ids(result)
+    finding = next(f for f in result[0] if f.rule_id == rule_id)
+    assert finding.fired_on["path"] == "computed" and finding.confidence == "moderate"
+
+
+def test_r12_normal_hearing_is_no_finding():
+    assert not {i for i in fired_ids(clinic(loss(15, 5))) if i.startswith("R12")}
+
+
+def test_r12_gap_at_exactly_the_threshold_counts():
+    """15 dB is significant, 14 is not: a hand-worked boundary."""
+    assert "R12-conductive" in fired_ids(clinic(loss(25, 10)))
+    assert "R12-conductive" not in fired_ids(clinic(loss(24, 10)))
+
+
+def test_r12_records_agreement_with_the_clinic_record():
+    subject = loss(45, 10)
+    subject["clinic_record"] = {"loss_type": "sensorineural", "provenance": "test"}
+    finding = next(f for f in clinic(subject)[0] if f.rule_id.startswith("R12"))
+    assert finding.fired_on["agrees_with_clinic_record"] is False
+
+
+def test_r12_falls_back_on_the_clinic_record_only_in_approximate_mode():
+    subject = clinic_ear(bone_conduction_db=None, air_bone_gap_db=None, pta4_db=50.0)
+    subject["clinic_record"] = {"loss_type": "mixed", "provenance": "test"}
+
+    strict = clinic(subject)
+    assert not {i for i in fired_ids(strict) if i.startswith("R12")}
+    assert "bone_conduction_db" in missing_for(strict, "R12-loss-type")
+
+    approx = clinic(subject, approximate=True)
+    finding = next(f for f in approx[0] if f.rule_id == "R12-mixed")
+    assert finding.fired_on["path"] == "clinic-recorded"
+    assert finding.confidence == "low" and finding.fired_on["approximation"]
+
+
+def test_r02_and_r04_clinic_paths_need_approximate_mode():
+    type_b = clinic_ear(tympanogram={"type": "B", "canal_volume_cm3": None,
+                                     "peak_pressure_dapa": None})
+    assert "R02-ome" not in fired_ids(clinic(type_b))
+    approx = clinic(type_b, approximate=True)
+    assert "R02-ome" in fired_ids(approx)
+    assert next(f for f in approx[0] if f.rule_id == "R02-ome").confidence == "low"
+
+    type_c = clinic_ear(tympanogram={"type": "C", "canal_volume_cm3": None,
+                                     "peak_pressure_dapa": None})
+    assert "R04-etd" not in fired_ids(clinic(type_c))
+    assert "R04-etd" in fired_ids(clinic(type_c, approximate=True))
+
+
+def test_r02_clinic_path_refuses_when_a_perforation_is_seen():
+    holed = clinic_ear(
+        tympanogram={"type": "B", "canal_volume_cm3": None, "peak_pressure_dapa": None},
+        otoscopy={"possible_perforation": True},
+    )
+    result = clinic(holed, approximate=True)
+    assert "R02-ome" not in fired_ids(result)
+    assert "R03-tm-perforation" in fired_ids(result)
+
+
+def test_r03_fires_on_the_clinic_tympanogram_perforation_code_in_both_modes():
+    coded = clinic_ear(tympanogram={"type": None, "coded_perforation": True})
+    for approximate in (False, True):
+        finding = next(f for f in clinic(coded, approximate)[0]
+                       if f.rule_id == "R03-tm-perforation")
+        assert finding.fired_on["path"] == "clinic-tympanogram-code"
+
+
+def test_r05_needs_bulging_and_pain_on_the_same_ear():
+    bulging = clinic_ear(otoscopy={"bulging": True})
+    assert "R05-aom" in fired_ids(clinic(bulging, otalgia_sides=["right"]))
+    assert "R05-aom" not in fired_ids(clinic(bulging, otalgia_sides=["left"]))
+    assert missing_for(clinic(bulging, otalgia_sides=None), "R05-aom") == ["symptom_otalgia"]
+
+
+def test_r05_records_when_the_patient_is_outside_the_guideline_ages():
+    result = clinic(clinic_ear(otoscopy={"bulging": True}), otalgia_sides=["right"],
+                    age_years=40.0)
+    finding = next(f for f in result[0] if f.rule_id == "R05-aom")
+    assert finding.fired_on["outside_guideline_age_range"] is True
+
+
+def test_r08_is_demonstration_only_and_needs_both_inputs():
+    holed = clinic_ear(otoscopy={"possible_perforation": True})
+    assert missing_for(clinic(holed, history_chronic_infection=True), "R08-csom") == [
+        R.APPROXIMATION_ONLY
+    ]
+    assert "R08-csom" in fired_ids(clinic(holed, True, history_chronic_infection=True))
+    assert "R08-csom" not in fired_ids(clinic(holed, True, history_chronic_infection=False))
+
+
+def test_r09_uses_the_4_and_6_khz_notch_only_in_approximate_mode():
+    """A 4 kHz notch: 10 dB at 500-2000, 35 at 4000, 25 at 6000, 15 at 8000, no 3000."""
+    notched = clinic_ear(
+        air_conduction_db={"500": 10.0, "1000": 10.0, "2000": 10.0, "3000": None,
+                           "4000": 35.0, "6000": 25.0, "8000": 15.0},
+        notch=None,
+    )
+    assert "R09-nihl" not in fired_ids(clinic(notched, history_noise_exposure=True))
+    approx = clinic(notched, True, history_noise_exposure=True)
+    finding = next(f for f in approx[0] if f.rule_id == "R09-nihl")
+    assert "3 kHz" in finding.fired_on["approximation"]
+
+
+def test_nhanes_evaluation_is_unchanged_by_approximate_mode():
+    """The demonstration paths are gated on the clinic source."""
+    subject = ear(tympanogram={"type": "C", "peak_pressure_dapa": None})
+    strict = R.evaluate(subject, ctx(), source="nhanes")
+    approx = R.evaluate(subject, ctx(), source="nhanes", approximate=True)
+    assert fired_ids(strict) == fired_ids(approx)
+    assert [i.rule_id for i in strict[1]] == [i.rule_id for i in approx[1]]
 
 
 def test_the_engines_source_gate_matches_the_rule_catalog():
@@ -390,6 +532,8 @@ def test_the_engines_source_gate_matches_the_rule_catalog():
 
     for rule_id, _, sources in R.IMPLEMENTED_RULES:
         assert set(sources) == declared[rule_id], rule_id
+        for produced in R.PRODUCES.get(rule_id, ()):
+            assert set(sources) == declared[produced], produced
     for rule_id in R.UNIMPLEMENTED_RULES:
         assert rule_id in declared
 

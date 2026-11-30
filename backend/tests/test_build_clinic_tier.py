@@ -104,12 +104,34 @@ def test_a_rule_the_source_excludes_is_not_recorded_as_missing_an_input(projecte
     assert "R13-loss-type-surrogate" not in reported
 
 
-def test_the_unimplemented_rules_name_the_implementation_not_the_measurement(projected):
-    """These cases carry bone conduction. Saying R11 needs it would be false."""
+def test_demonstration_only_rules_say_so_in_strict_mode(projected):
+    """R08 and R11 only run with --approximate. In strict mode they must name that as
+    the reason, not claim an input is missing that the case plainly carries."""
     for case in projected:
+        assert case["evaluation_mode"] == "strict"
         for entry in case["insufficient_input"]:
-            if entry["rule_id"] in ("R11-otosclerosis", "R12-loss-type"):
-                assert entry["missing"] == ["rule-not-implemented"]
+            if entry["rule_id"] in ("R08-csom", "R11-otosclerosis"):
+                assert entry["missing"] == ["runs-only-in-demonstration-mode"]
+
+
+def test_strict_mode_never_produces_an_approximated_finding(projected):
+    for case in projected:
+        for finding in case["derived"]:
+            assert "approximation" not in finding["fired_on"], finding["rule_id"]
+
+
+def test_approximate_mode_labels_every_approximated_finding(demo_records):
+    """Each demonstration path writes a plain statement of what it stood in for."""
+    cases = [
+        B.build_case(record, f"efp-{n:03d}", "test", approximate=True)
+        for n, record in enumerate(demo_records, start=1)
+    ]
+    for case in cases:
+        assert case["evaluation_mode"] == "approximate"
+        for finding in case["derived"]:
+            approx = finding["fired_on"].get("approximation")
+            if approx is not None:
+                assert len(approx) > 40 and finding["confidence"] in ("low", "moderate")
 
 
 def test_canal_volume_rules_report_the_missing_range_rather_than_borrowing_one(projected):

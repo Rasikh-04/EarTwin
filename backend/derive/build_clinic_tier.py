@@ -65,7 +65,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import thresholds as T
-from build_public_tier import case_label, structure_mappings
+from build_public_tier import FIXTURES, build_disorders, case_label, structure_mappings
 from nhanes_measurements import (
     FREQUENCIES,
     HIGH_FREQUENCIES,
@@ -171,7 +171,7 @@ def ear_block(raw: dict) -> dict:
 
     tympanogram = raw.get("tympanogram")
     otoscopy = raw.get("otoscopy")
-    return {
+    block = {
         "air_conduction_db": air,
         "bone_conduction_db": bone,
         "air_bone_gap_db": air_bone_gap(air, bone),
@@ -186,9 +186,16 @@ def ear_block(raw: dict) -> dict:
         "acoustic_reflex": raw.get("acoustic_reflex"),
         "otoscopy": otoscopy,
     }
+    # The audiologist's own recorded conclusions, when the export carries them. Kept
+    # beside the measurements, never merged into them.
+    if raw.get("clinic_record"):
+        block["clinic_record"] = raw["clinic_record"]
+    return block
 
 
-def build_case(record: dict, case_id: str, source_dataset: str) -> dict:
+def build_case(
+    record: dict, case_id: str, source_dataset: str, approximate: bool = False
+) -> dict:
     identity = record.get("identity") or {}
     age = years_between(identity.get("date_of_birth"), record.get("exam_date"))
     history = record.get("history") or {}
@@ -208,12 +215,16 @@ def build_case(record: dict, case_id: str, source_dataset: str) -> dict:
         "history_noise_exposure": history.get("noise_exposure"),
         "noise_exposure_items": history.get("noise_exposure_items", []),
         "history_chronic_infection": history.get("chronic_infection"),
+        "history_glue_ear": history.get("glue_ear"),
+        "otalgia_sides": history.get("otalgia_sides"),
         "interaural_pta4_difference": difference,
     }
 
     derived, insufficient = [], []
     for side in ("right", "left"):
-        fired, missing = evaluate(measurements[side], ctx, source="clinic")
+        fired, missing = evaluate(
+            measurements[side], ctx, source="clinic", side=side, approximate=approximate
+        )
         for result in fired:
             derived.append({
                 "rule_id": result.rule_id,
@@ -242,6 +253,7 @@ def build_case(record: dict, case_id: str, source_dataset: str) -> dict:
         "derived": derived,
         "insufficient_input": insufficient,
         "structure_mappings": [],
+        "evaluation_mode": "approximate" if approximate else "strict",
         "review_status": "pending",
     }
 
@@ -287,9 +299,27 @@ def merge_index(cases: list[dict]) -> list[dict]:
     return [entries[key] for key in sorted(entries)]
 
 
+def refreshed_catalog() -> list[dict]:
+    """The disorder catalog rebuilt from the contract fixture, keeping existing case links.
+
+    The published `disorders.json` carries the NHANES case links the public build made,
+    and that build needs the raw NHANES files, so it cannot be rerun everywhere. The
+    anatomy, sources and new disorders come from the fixture; the links are carried over.
+    """
+    published_path = DATA_DIR / "disorders.json"
+    published = json.loads(published_path.read_text()) if published_path.exists() else []
+    links = {d["disorder_id"]: (d.get("case_ids", []), d.get("cases", [])) for d in published}
+    disorders = build_disorders()
+    for disorder in disorders:
+        case_ids, cases = links.get(disorder["disorder_id"], ([], []))
+        disorder["case_ids"] = list(case_ids)
+        disorder["cases"] = list(cases)
+    return disorders
+
+
 def merge_disorders(cases: list[dict]) -> list[dict]:
     """Link each clinic case from the disorders its rules fired on."""
-    disorders = json.loads((DATA_DIR / "disorders.json").read_text())
+    disorders = refreshed_catalog()
     by_id = {d["disorder_id"]: d for d in disorders}
 
     for case in cases:
@@ -317,6 +347,11 @@ def main() -> int:
                         help="overrides the export's own source_dataset label")
     parser.add_argument("--dry-run", action="store_true",
                         help="project and report, write nothing")
+    parser.add_argument(
+        "--approximate", action="store_true",
+        help="also run the labelled demonstration paths (rule_engine module docstring); "
+             "every finding they produce says what was approximated",
+    )
     args = parser.parse_args()
 
     identities_out = args.identities_out.expanduser().resolve()
@@ -339,7 +374,7 @@ def main() -> int:
     cases, identities = [], {}
     for position, record in enumerate(sorted(records, key=lambda r: str(r["record_id"])), start=1):
         case_id = f"{CASE_ID_PREFIX}-{position:03d}"
-        case = build_case(record, case_id, source_dataset)
+        case = build_case(record, case_id, source_dataset, approximate=args.approximate)
         assert_deidentified(case)
         cases.append(case)
         identities[case_id] = identity_entry(record, case_id)
@@ -362,6 +397,9 @@ def main() -> int:
         (CASES_DIR / f"{case['case_id']}.json").write_text(json.dumps(case, indent=2) + "\n")
     (CASES_DIR / "index.json").write_text(json.dumps(merge_index(cases), indent=2) + "\n")
     (DATA_DIR / "disorders.json").write_text(json.dumps(disorders, indent=2) + "\n")
+    # The frontend looks rules up by id, so the catalog it reads must carry the rules
+    # these cases were derived with.
+    (DATA_DIR / "rules.json").write_text((FIXTURES / "rules.json").read_text())
 
     identities_out.parent.mkdir(parents=True, exist_ok=True)
     identities_out.write_text(json.dumps(identities, indent=2) + "\n")

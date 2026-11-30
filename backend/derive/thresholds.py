@@ -108,6 +108,54 @@ ARHL_SYMMETRY_DB = Threshold(
     note="Maximum PTA4 difference between ears for R10's 'symmetric' requirement.",
 )
 
+AIR_BONE_GAP_DB = Threshold(
+    name="air_bone_gap_significant_db",
+    value=15.0,
+    units="dB",
+    basis="provisional",
+    source="TODO(ent-review)",
+    note=(
+        "A per-frequency air-bone gap at or above this counts as significant. Published "
+        "sources use 10 dB and 15 dB about equally, per docs/DISORDER_RULES.md; 15 is the "
+        "more conservative of the two."
+    ),
+)
+
+AIR_BONE_GAP_MIN_FREQUENCIES = Threshold(
+    name="air_bone_gap_min_frequencies",
+    value=2.0,
+    units="frequencies",
+    basis="provisional",
+    source="TODO(ent-review)",
+    note="How many of 500, 1000, 2000 and 4000 Hz must show a significant gap.",
+)
+
+BONE_NORMAL_DB = Threshold(
+    name="bone_conduction_normal_db",
+    value=20.0,
+    units="dB",
+    basis="provisional",
+    source="TODO(ent-review)",
+    note=(
+        "Mean bone conduction at 500 to 4000 Hz below this is called normal. The number is "
+        "the WHO 2021 normal boundary for air conduction (PTA4), applied to bone conduction "
+        "by analogy; the WHO grades do not define a bone conduction boundary."
+    ),
+)
+
+CARHART_DIP_DB = Threshold(
+    name="bone_conduction_2k_dip_db",
+    value=10.0,
+    units="dB",
+    basis="provisional",
+    source="NEEDS_SOURCE",
+    note=(
+        "R11's bone conduction dip: 2 kHz worse than both 1 kHz and 4 kHz by at least this. "
+        "The Carhart notch attribution is unverified (docs/DISORDER_RULES.md, R11), so this "
+        "runs only with --approximate."
+    ),
+)
+
 ELEVATED_PTA4_DB = Threshold(
     name="elevated_pta4_db",
     value=20.0,
@@ -169,6 +217,10 @@ ALL = (
     TYPE_C_PRESSURE_DAPA,
     ARHL_MIN_AGE_YEARS,
     ARHL_SYMMETRY_DB,
+    AIR_BONE_GAP_DB,
+    AIR_BONE_GAP_MIN_FREQUENCIES,
+    BONE_NORMAL_DB,
+    CARHART_DIP_DB,
     ELEVATED_PTA4_DB,
     STATIC_ADMITTANCE_ADULT,
 )

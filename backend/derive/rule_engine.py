@@ -17,6 +17,28 @@ written this way rather than as a chain of conditionals:
    rule could not be evaluated and in neither case is a negative finding implied.
 
 Nothing here assigns a disorder from clinical judgement. Golden rule 2.
+
+Strict and approximate evaluation
+---------------------------------
+`evaluate(..., approximate=False)` is the rule set exactly as docs/DISORDER_RULES.md
+states it. `approximate=True` adds a few clearly labelled demonstration paths for clinic
+records, each standing in for an input the Audimed form does not record:
+
+* R02 and R04 without a canal volume or a pressure: the clinic's tympanogram type label
+  plus an intact drum on otoscopy (R02), or the type C label alone (R04).
+* R09 and R10 without a 3 kHz threshold: the notch evaluated at 4 and 6 kHz only.
+* R08 with no otorrhoea duration: a perforation now plus a history of a chronically
+  discharging ear.
+* R11, whose 2 kHz bone conduction dip criterion has no verified source.
+* R12 on an ear without a complete bone conduction audiogram: the loss type the clinic's
+  own audiologist recorded on the form.
+
+Every finding produced on one of these paths carries `fired_on["approximation"]`, a plain
+statement of what was stood in for, and its confidence is at most "low" unless the
+input is a direct clinic record. A path that only runs approximately reports
+`APPROXIMATION_ONLY` as its reason in strict mode, so strict output never hides why a rule
+did not fire. Nothing in approximate mode is a reviewed clinical value; it exists so the
+clinic can see what the rule set could do with the data they hold.
 """
 
 from __future__ import annotations
@@ -24,6 +46,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import thresholds as T
+from nhanes_measurements import notch_without_3k
 
 
 @dataclass
@@ -41,17 +64,26 @@ class Insufficient:
     missing: list[str]
 
 
-# The six rules docs/DISORDER_RULES.md defines and this engine does not implement,
-# with the inputs each one declares. Every ear records them as unevaluable rather
-# than omitting them, so a disorder absent from `derived` never reads as ruled out.
+# The rule docs/DISORDER_RULES.md defines and this engine does not implement, with the
+# inputs it declares. Every ear records it as unevaluable rather than omitting it, so a
+# disorder absent from `derived` never reads as ruled out. R07 stays here: it is blocked
+# on NEEDS_SOURCE, and the Audimed fungi field is empty on every row anyway.
 UNIMPLEMENTED_RULES = {
-    "R05-aom": ("otoscopy_bulging", "symptom_otalgia"),
-    "R06-otitis-externa": ("otoscopy_inflammation", "symptom_otalgia"),
     "R07-otomycosis": ("otoscopy_fungi",),
-    "R08-csom": ("otoscopy_discharge", "history_chronic_infection"),
-    "R11-otosclerosis": ("bone_conduction_db", "air_bone_gap_db"),
-    "R12-loss-type": ("bone_conduction_db", "air_bone_gap_db"),
 }
+
+# Recorded as the missing reason, in strict mode, for a path that only runs under
+# approximate=True. See the module docstring.
+APPROXIMATION_ONLY = "runs-only-in-demonstration-mode"
+
+# Clinic loss-type labels as the Audimed form records them, mapped to the R12 outcome.
+LOSS_TYPES = ("conductive", "sensorineural", "mixed")
+R12_RULE_FOR = {
+    "conductive": ("R12-conductive", "conductive-hearing-loss"),
+    "sensorineural": ("R12-sensorineural", "sensorineural-hearing-loss"),
+    "mixed": ("R12-mixed", "mixed-hearing-loss"),
+}
+ABG_FREQUENCIES = ("500", "1000", "2000", "4000")
 
 # Recorded when a rule has every input it declared and still cannot run. On NHANES
 # this never appears; on a clinic record it appears for R11 and R12, whose inputs
@@ -68,6 +100,30 @@ def _tymp(ear, field_name):
 def _reflex_detected(ear):
     reflex = ear.get("acoustic_reflex")
     return None if reflex is None else reflex.get("detected")
+
+
+def _approximate(ctx) -> bool:
+    return bool(ctx.get("approximate")) and ctx.get("source") == "clinic"
+
+
+def _otalgia_here(ctx) -> bool | None:
+    """Whether the case records ear pain on the ear being evaluated, or None if unknown.
+
+    The Audimed form records ear pain as normal, right, left or both, so it is a
+    structured per-side field, not free text.
+    """
+    sides = ctx.get("otalgia_sides")
+    side = ctx.get("side")
+    if sides is None or side is None:
+        return None
+    return side in sides
+
+
+def _perforation_seen(ear) -> bool:
+    otoscopy = ear.get("otoscopy") or {}
+    return bool(otoscopy.get("possible_perforation")) or bool(
+        (ear.get("tympanogram") or {}).get("coded_perforation")
+    )
 
 
 def r01_cerumen_impaction(ear, ctx):
@@ -101,6 +157,9 @@ def r02_ome(ear, ctx):
     perforation = ear["otoscopy"]["possible_perforation"]
     bounds = ctx["canal_volume_bounds"]
 
+    if volume is None and _approximate(ctx):
+        return _r02_clinic_approximation(ear, ctx, tymp_type)
+
     missing = []
     if tymp_type is None:
         missing.append("tympanogram_type")
@@ -128,13 +187,54 @@ def r02_ome(ear, ctx):
     )
 
 
+def _r02_clinic_approximation(ear, ctx, tymp_type):
+    """Type B with an intact drum seen on otoscopy, standing in for the canal volume.
+
+    The canal volume's job in R02 is to rule out a hole in the drum. On a clinic record
+    the drum was looked at directly, and the clinic's tympanogram form has its own
+    "perforation" option, so both are used to rule the hole out instead.
+    """
+    otoscopy = ear.get("otoscopy") or {}
+    if tymp_type is None:
+        return Insufficient("R02-ome", ["tympanogram_type"])
+    if not otoscopy.get("performed"):
+        return Insufficient("R02-ome", ["otoscopy_perforation"])
+    if tymp_type != "B" or _perforation_seen(ear):
+        return None
+    return Fired(
+        "R02-ome", "otitis-media-effusion", "low",
+        {
+            "path": "clinic-type-b-intact-drum",
+            "tympanogram_type": "B",
+            "otoscopy_perforation": False,
+            "otoscopy_dullness": otoscopy.get("dullness"),
+            "history_glue_ear": ctx.get("history_glue_ear"),
+            "approximation": (
+                "The clinic records no canal volume, so an intact drum on otoscopy and no "
+                "perforation code on the tympanogram stand in for the volume check."
+            ),
+        },
+    )
+
+
 def r03_tm_perforation(ear, ctx):
-    """Two independent paths: a flat tympanogram with an abnormally large canal
-    volume, or a direct otoscopic observation. Either fires the rule."""
+    """Three paths: a flat tympanogram with an abnormally large canal volume, a direct
+    otoscopic observation, or the clinic tympanogram form's own "perforation" code.
+    Any one fires the rule."""
     tymp_type = _tymp(ear, "type")
     volume = _tymp(ear, "canal_volume_cm3")
     perforation = ear["otoscopy"]["possible_perforation"]
     bounds = ctx["canal_volume_bounds"]
+
+    if _tymp(ear, "coded_perforation"):
+        return Fired(
+            "R03-tm-perforation", "tm-perforation", "moderate",
+            {
+                "path": "clinic-tympanogram-code",
+                "tympanogram_coded_perforation": True,
+                "otoscopy_perforation": perforation,
+            },
+        )
 
     if perforation:
         return Fired(
@@ -177,6 +277,23 @@ def r04_etd(ear, ctx):
     finding, not a disorder: negative middle ear pressure is common and often transient."""
     tymp_type = _tymp(ear, "type")
     pressure = _tymp(ear, "peak_pressure_dapa")
+    if pressure is None and tymp_type is not None and _approximate(ctx):
+        if tymp_type != "C":
+            return None
+        return Fired(
+            "R04-etd", "eustachian-tube-dysfunction", "low",
+            {
+                "path": "clinic-type-c-label",
+                "tympanogram_type": "C",
+                "middle_ear_pressure": None,
+                "approximation": (
+                    "The clinic records the tympanogram type but not the peak pressure. "
+                    "Jerger's type C is defined by a negative pressure peak, so the label "
+                    "stands in for the -100 daPa comparison, which could not be made."
+                ),
+            },
+            [T.TYPE_C_PRESSURE_DAPA.as_provenance()],
+        )
     missing = [
         name for name, value in (("tympanogram_type", tymp_type), ("middle_ear_pressure", pressure))
         if value is None
@@ -192,10 +309,24 @@ def r04_etd(ear, ctx):
     )
 
 
+def _notch_or_partial(ear, ctx) -> tuple[bool | None, str | None]:
+    """The ear's notch, or under approximate mode the 4-and-6-kHz-only notch, with the
+    approximation statement when the partial one was used."""
+    if ear["notch"] is not None or not _approximate(ctx):
+        return ear["notch"], None
+    partial = notch_without_3k(ear.get("air_conduction_db") or {})
+    if partial is None:
+        return None, None
+    return partial, (
+        "The clinic form records no 3 kHz threshold, so the notch was looked for at 4 and "
+        "6 kHz only. A notch at 3 kHz would be missed."
+    )
+
+
 def r09_nihl(ear, ctx):
     """Coles R1 to R3. The noise exposure requirement comes from the questionnaire,
     which is per participant rather than per ear."""
-    has_notch = ear["notch"]
+    has_notch, approximation = _notch_or_partial(ear, ctx)
     exposure = ctx["history_noise_exposure"]
     missing = []
     if has_notch is None:
@@ -206,20 +337,22 @@ def r09_nihl(ear, ctx):
         return Insufficient("R09-nihl", missing)
     if not has_notch or not exposure:
         return None
+    fired_on = {
+        "notch": True,
+        "history_noise_exposure": True,
+        # The exact questionnaire items that established R2, so a reviewer can
+        # see whether the exposure was occupational, recreational or firearms.
+        "noise_exposure_items": ctx["noise_exposure_items"],
+        "air_conduction_db": ear["air_conduction_db"],
+        "high_frequency_average_db": ear["high_frequency_average_db"],
+        # Recorded so the case carries the fact that medicolegal criteria were
+        # applied to a cross-sectional screening dataset, which is not their setting.
+        "criteria_applied_outside_intended_setting": True,
+    }
+    if approximation:
+        fired_on["approximation"] = approximation
     return Fired(
-        "R09-nihl", "noise-induced-hearing-loss", "low",
-        {
-            "notch": True,
-            "history_noise_exposure": True,
-            # The exact questionnaire items that established R2, so a reviewer can
-            # see whether the exposure was occupational, recreational or firearms.
-            "noise_exposure_items": ctx["noise_exposure_items"],
-            "air_conduction_db": ear["air_conduction_db"],
-            "high_frequency_average_db": ear["high_frequency_average_db"],
-            # Recorded so the case carries the fact that medicolegal criteria were
-            # applied to a cross-sectional screening dataset, which is not their setting.
-            "criteria_applied_outside_intended_setting": True,
-        },
+        "R09-nihl", "noise-induced-hearing-loss", "low", fired_on,
         [T.NOTCH_DEPTH_DB.as_provenance()],
     )
 
@@ -230,7 +363,7 @@ def r10_arhl(ear, ctx):
     age = ctx["age_years"]
     config = ear["configuration"]
     tymp_type = _tymp(ear, "type")
-    has_notch = ear["notch"]
+    has_notch, approximation = _notch_or_partial(ear, ctx)
     symmetry = ctx["interaural_pta4_difference"]
 
     missing = []
@@ -253,17 +386,221 @@ def r10_arhl(ear, ctx):
         return None
     if symmetry > T.ARHL_SYMMETRY_DB.value:
         return None
+    fired_on = {
+        "age_band": ctx["age_band"],
+        "configuration": "sloping",
+        "tympanogram_type": "A",
+        "notch": False,
+        "interaural_pta4_difference_db": symmetry,
+    }
+    if approximation:
+        fired_on["approximation"] = approximation
     return Fired(
-        "R10-arhl", "presbycusis", "low",
-        {
-            "age_band": ctx["age_band"],
-            "configuration": "sloping",
-            "tympanogram_type": "A",
-            "notch": False,
-            "interaural_pta4_difference_db": symmetry,
-        },
+        "R10-arhl", "presbycusis", "low", fired_on,
         [T.ARHL_MIN_AGE_YEARS.as_provenance(), T.ARHL_SYMMETRY_DB.as_provenance()],
     )
+
+
+def r05_aom(ear, ctx):
+    """Red or bulging drum on otoscopy plus ear pain on the same side.
+
+    The guideline's criteria are bulging of the drum, or mild bulging with recent onset
+    ear pain. The clinic form's "red/bulging" option does not grade the bulging, so the
+    rule requires the pain as well, which is the stricter of the two readings.
+    """
+    bulging = (ear.get("otoscopy") or {}).get("bulging")
+    otalgia = _otalgia_here(ctx)
+    missing = [n for n, v in (("otoscopy_bulging", bulging), ("symptom_otalgia", otalgia))
+               if v is None]
+    if missing:
+        return Insufficient("R05-aom", missing)
+    if not bulging or not otalgia:
+        return None
+    age = ctx.get("age_years")
+    return Fired(
+        "R05-aom", "acute-otitis-media", "moderate",
+        {
+            "otoscopy_bulging": True,
+            "symptom_otalgia": True,
+            "age_band": ctx.get("age_band"),
+            # The guideline covers children 6 months to 12 years.
+            "outside_guideline_age_range": None if age is None else not (0.5 <= age < 13),
+            "recent_onset": "not recorded per ear",
+        },
+    )
+
+
+def r06_otitis_externa(ear, ctx):
+    """Canal inflammation on otoscopy plus ear pain on the same side."""
+    inflamed = (ear.get("otoscopy") or {}).get("inflammation")
+    otalgia = _otalgia_here(ctx)
+    missing = [n for n, v in (("otoscopy_inflammation", inflamed), ("symptom_otalgia", otalgia))
+               if v is None]
+    if missing:
+        return Insufficient("R06-otitis-externa", missing)
+    if not inflamed or not otalgia:
+        return None
+    return Fired(
+        "R06-otitis-externa", "otitis-externa", "moderate",
+        {"otoscopy_inflammation": True, "symptom_otalgia": True},
+    )
+
+
+def r08_csom(ear, ctx):
+    """A perforation now, plus a recorded history of a chronically discharging ear.
+
+    Approximate only: the clinic form has no otorrhoea duration, so "does not heal" and
+    "keeps draining" (MedlinePlus, chronic ear infection) are read from the history field
+    "yes (discharging ear)" rather than measured.
+    """
+    if not _approximate(ctx):
+        return Insufficient("R08-csom", [APPROXIMATION_ONLY])
+    chronic = ctx.get("history_chronic_infection")
+    otoscopy = ear.get("otoscopy") or {}
+    if chronic is None or not otoscopy.get("performed"):
+        return Insufficient("R08-csom", [n for n, v in (
+            ("history_chronic_infection", chronic),
+            ("otoscopy_perforation", otoscopy.get("performed") or None),
+        ) if v is None])
+    if not chronic or not _perforation_seen(ear):
+        return None
+    return Fired(
+        "R08-csom", "csom", "low",
+        {
+            "otoscopy_perforation": True,
+            "history_chronic_infection": True,
+            "approximation": (
+                "The form records a history of a discharging ear but no duration, so the "
+                "chronic criterion comes from that history rather than a measured duration."
+            ),
+        },
+    )
+
+
+def _bone_dip_at_2k(bone) -> bool | None:
+    values = [bone.get(f) for f in ("1000", "2000", "4000")]
+    if any(v is None for v in values):
+        return None
+    b1k, b2k, b4k = values
+    dip = T.CARHART_DIP_DB.value
+    return b2k - b1k >= dip and b2k - b4k >= dip
+
+
+def r11_otosclerosis(ear, ctx):
+    """Significant air-bone gap, a bone conduction dip at 2 kHz, a type A or As
+    tympanogram and absent acoustic reflexes. Approximate only: the dip criterion has
+    no verified source (thresholds.CARHART_DIP_DB)."""
+    if not _approximate(ctx):
+        return Insufficient("R11-otosclerosis", [APPROXIMATION_ONLY])
+    gap = _significant_gap(ear)
+    bone = ear.get("bone_conduction_db") or {}
+    dip = _bone_dip_at_2k(bone)
+    tymp_type = _tymp(ear, "type")
+    reflex = _reflex_detected(ear)
+    missing = [n for n, v in (("air_bone_gap_db", gap), ("bone_conduction_db", dip),
+                              ("tympanogram_type", tymp_type), ("acoustic_reflex", reflex))
+               if v is None]
+    if missing:
+        return Insufficient("R11-otosclerosis", missing)
+    if not gap[0] or not dip or tymp_type not in ("A", "As") or reflex:
+        return None
+    return Fired(
+        "R11-otosclerosis", "otosclerosis", "low",
+        {
+            "air_bone_gap_db": {f: (ear.get("air_bone_gap_db") or {}).get(f) for f in ABG_FREQUENCIES},
+            "significant_gap_frequencies": gap[1],
+            "bone_conduction_dip_at_2k": True,
+            "tympanogram_type": tymp_type,
+            "acoustic_reflex": "absent",
+            "approximation": (
+                "The 2 kHz bone conduction dip criterion has no verified source yet; the "
+                f"{T.CARHART_DIP_DB.value:g} dB depth is provisional."
+            ),
+        },
+        [T.AIR_BONE_GAP_DB.as_provenance(), T.CARHART_DIP_DB.as_provenance()],
+    )
+
+
+def _significant_gap(ear) -> tuple[bool, int] | None:
+    """(significant, how many frequencies), or None if the gap is not measured at all
+    four of 500, 1000, 2000 and 4000 Hz."""
+    gaps = ear.get("air_bone_gap_db") or {}
+    values = [gaps.get(f) for f in ABG_FREQUENCIES]
+    if any(v is None for v in values):
+        return None
+    count = sum(1 for v in values if v >= T.AIR_BONE_GAP_DB.value)
+    return count >= T.AIR_BONE_GAP_MIN_FREQUENCIES.value, count
+
+
+def r12_loss_type(ear, ctx):
+    """Conductive, sensorineural or mixed, from the air-bone gap and bone conduction.
+
+    Normal hearing (PTA4 below the WHO 20 dB boundary) produces no finding. When the
+    bone conduction audiogram is incomplete, approximate mode falls back on the loss
+    type the clinic's audiologist recorded on the form, which is a professional's
+    recorded conclusion, not ours, and the finding says which path it came from.
+    """
+    recorded = (ear.get("clinic_record") or {}).get("loss_type")
+    gap = _significant_gap(ear)
+    bone = ear.get("bone_conduction_db") or {}
+    bone_values = [bone.get(f) for f in ABG_FREQUENCIES]
+    pta4 = ear.get("pta4_db")
+
+    if gap is not None and pta4 is not None and all(v is not None for v in bone_values):
+        if pta4 < T.ELEVATED_PTA4_DB.value:
+            return None
+        bone_mean = round(sum(bone_values) / len(bone_values), 2)
+        bone_normal = bone_mean < T.BONE_NORMAL_DB.value
+        significant, count = gap
+        if significant and bone_normal:
+            outcome = "conductive"
+        elif significant:
+            outcome = "mixed"
+        elif not bone_normal:
+            outcome = "sensorineural"
+        else:
+            # Raised air thresholds, no significant gap, normal bone: the measurements
+            # disagree with each other, and no type is claimed.
+            return None
+        rule_id, disorder_id = R12_RULE_FOR[outcome]
+        return Fired(
+            rule_id, disorder_id, "moderate",
+            {
+                "path": "computed",
+                "outcome": outcome,
+                "pta4_db": pta4,
+                "bone_conduction_mean_db": bone_mean,
+                "air_bone_gap_db": {f: (ear.get("air_bone_gap_db") or {}).get(f) for f in ABG_FREQUENCIES},
+                "significant_gap_frequencies": count,
+                "clinic_recorded_loss_type": recorded,
+                "agrees_with_clinic_record": None if recorded not in LOSS_TYPES else recorded == outcome,
+            },
+            [T.ELEVATED_PTA4_DB.as_provenance(), T.AIR_BONE_GAP_DB.as_provenance(),
+             T.AIR_BONE_GAP_MIN_FREQUENCIES.as_provenance(), T.BONE_NORMAL_DB.as_provenance()],
+        )
+
+    if _approximate(ctx) and recorded in LOSS_TYPES:
+        rule_id, disorder_id = R12_RULE_FOR[recorded]
+        return Fired(
+            rule_id, disorder_id, "low",
+            {
+                "path": "clinic-recorded",
+                "outcome": recorded,
+                "clinic_recorded_loss_type": recorded,
+                "approximation": (
+                    "Bone conduction is incomplete for this ear, so the loss type is the one "
+                    "the clinic's audiologist recorded on the form, not one computed here."
+                ),
+            },
+        )
+    missing = []
+    if pta4 is None:
+        missing.append("pta4_db")
+    if any(v is None for v in bone_values):
+        missing.append("bone_conduction_db")
+    if gap is None:
+        missing.append("air_bone_gap_db")
+    return Insufficient("R12-loss-type", missing)
 
 
 def r13_loss_type_surrogate(ear, ctx):
@@ -324,14 +661,31 @@ IMPLEMENTED_RULES = (
     ("R02-ome", r02_ome, ("nhanes", "clinic")),
     ("R03-tm-perforation", r03_tm_perforation, ("nhanes", "clinic")),
     ("R04-etd", r04_etd, ("nhanes", "clinic")),
+    ("R05-aom", r05_aom, ("clinic",)),
+    ("R06-otitis-externa", r06_otitis_externa, ("clinic",)),
+    ("R08-csom", r08_csom, ("clinic",)),
     ("R09-nihl", r09_nihl, ("nhanes", "clinic")),
     ("R10-arhl", r10_arhl, ("nhanes", "clinic")),
+    ("R11-otosclerosis", r11_otosclerosis, ("clinic",)),
+    # One function, three possible findings (R12-conductive, R12-sensorineural, R12-mixed
+    # mixed), each its own rule in the catalog so each can carry its own anatomy. When
+    # it cannot run it reports under the umbrella id R12-loss-type.
+    ("R12-loss-type", r12_loss_type, ("clinic",)),
     ("R13-loss-type-surrogate", r13_loss_type_surrogate, ("nhanes",)),
 )
 
+# The rule ids a family entry above can produce, for the catalog agreement test.
+PRODUCES = {
+    "R12-loss-type": tuple(rule_id for rule_id, _ in R12_RULE_FOR.values()),
+}
+
 
 def evaluate(
-    ear: dict, ctx: dict, source: str = "nhanes"
+    ear: dict,
+    ctx: dict,
+    source: str = "nhanes",
+    side: str | None = None,
+    approximate: bool = False,
 ) -> tuple[list[Fired], list[Insufficient]]:
     """Run every rule the given source may run against one ear.
 
@@ -342,6 +696,7 @@ def evaluate(
     """
     fired: list[Fired] = []
     insufficient: list[Insufficient] = []
+    ctx = {**ctx, "source": source, "side": side, "approximate": approximate}
 
     for _, rule, sources in IMPLEMENTED_RULES:
         if source not in sources:

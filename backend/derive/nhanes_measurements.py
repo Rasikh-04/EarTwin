@@ -157,6 +157,27 @@ def notch(thresholds: dict[str, float | None]) -> bool | None:
     return False
 
 
+def notch_without_3k(thresholds: dict[str, float | None]) -> bool | None:
+    """The same criterion evaluated at 4 and 6 kHz only, for a record with no 3 kHz.
+
+    Coles R3 names 3, 4 *or* 6 kHz, so a notch at 4 or 6 kHz is still the criterion;
+    what is lost is the chance to find one at 3 kHz. A False here therefore means "no
+    notch at 4 or 6 kHz", which is weaker than `notch` returning False, and the rules
+    only use it under --approximate and say so in the finding. The Audimed form has no
+    3 kHz column (verified over all 3,137 rows, 2026-11-30).
+    """
+    needed = [500, 1000, 2000, 4000, 6000, 8000]
+    values = {f: thresholds.get(str(f)) for f in needed}
+    if any(values[f] is None for f in needed):
+        return None
+    depth = NOTCH_DEPTH_DB.value
+    for notch_freq in (4000, 6000):
+        preceding = [values[f] for f in needed if f < notch_freq]
+        if values[notch_freq] - min(preceding) >= depth and values[8000] < values[notch_freq]:
+            return True
+    return False
+
+
 def tympanogram(row, ear: str) -> dict:
     suffix = EAR_COLUMN_SUFFIX[ear]
     raw_type = row.get(TYMPANOGRAM_TYPE_COLUMN[ear])
