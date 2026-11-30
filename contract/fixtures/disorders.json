@@ -41,8 +41,8 @@
     "description": "NEEDS_SOURCE",
     "description_source": null,
     "affected_structures": [
-      { "structure_id": "ear-r-tympanic-membrane", "role": "primary", "source": "NEEDS_SOURCE", "note": "TODO(ent-review) confirm citation for the anatomical claim" },
-      { "structure_id": "ear-l-tympanic-membrane", "role": "primary", "source": "NEEDS_SOURCE", "note": "TODO(ent-review) confirm citation for the anatomical claim" }
+      { "structure_id": "ear-r-tympanic-membrane", "role": "primary", "source": "URL:https://medlineplus.gov/ency/article/001038.htm", "note": "MedlinePlus, Ruptured eardrum: 'A ruptured eardrum is an opening or hole in the eardrum.' TODO(ent-review)" },
+      { "structure_id": "ear-l-tympanic-membrane", "role": "primary", "source": "URL:https://medlineplus.gov/ency/article/001038.htm", "note": "MedlinePlus, Ruptured eardrum: 'A ruptured eardrum is an opening or hole in the eardrum.' TODO(ent-review)" }
     ],
     "derived_by_rules": ["R03-tm-perforation"],
     "case_ids": [],
@@ -57,8 +57,8 @@
     "description": "NEEDS_SOURCE",
     "description_source": null,
     "affected_structures": [
-      { "structure_id": "ear-r-auditory-tube", "role": "primary", "source": "NEEDS_SOURCE", "note": "TODO(ent-review) confirm citation for the anatomical claim" },
-      { "structure_id": "ear-l-auditory-tube", "role": "primary", "source": "NEEDS_SOURCE", "note": "TODO(ent-review) confirm citation for the anatomical claim" }
+      { "structure_id": "ear-r-auditory-tube", "role": "primary", "source": "URL:https://medlineplus.gov/ency/article/001064.htm", "note": "MedlinePlus, Ear barotrauma: 'The eustachian tube is the connection between the middle ear and the back of the nose and upper throat.' TODO(ent-review)" },
+      { "structure_id": "ear-l-auditory-tube", "role": "primary", "source": "URL:https://medlineplus.gov/ency/article/001064.htm", "note": "MedlinePlus, Ear barotrauma: 'The eustachian tube is the connection between the middle ear and the back of the nose and upper throat.' TODO(ent-review)" }
     ],
     "derived_by_rules": ["R04-etd"],
     "case_ids": [],
@@ -125,10 +125,10 @@
     "description": "NEEDS_SOURCE",
     "description_source": null,
     "affected_structures": [
-      { "structure_id": "ear-r-tympanic-membrane", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R08" },
-      { "structure_id": "ear-l-tympanic-membrane", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R08" },
-      { "structure_id": "ear-r-tympanic-cavity", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R08" },
-      { "structure_id": "ear-l-tympanic-cavity", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R08" }
+      { "structure_id": "ear-r-tympanic-membrane", "role": "primary", "source": "URL:https://medlineplus.gov/ency/article/000619.htm", "note": "MedlinePlus, Ear infection - chronic: 'involves a hole in the eardrum (perforation) that does not heal.' TODO(ent-review)" },
+      { "structure_id": "ear-l-tympanic-membrane", "role": "primary", "source": "URL:https://medlineplus.gov/ency/article/000619.htm", "note": "MedlinePlus, Ear infection - chronic: 'involves a hole in the eardrum (perforation) that does not heal.' TODO(ent-review)" },
+      { "structure_id": "ear-r-tympanic-cavity", "role": "primary", "source": "URL:https://medlineplus.gov/ency/article/000619.htm", "note": "MedlinePlus, Ear infection - chronic: 'fluid, swelling, or an infection behind the eardrum'. TODO(ent-review)" },
+      { "structure_id": "ear-l-tympanic-cavity", "role": "primary", "source": "URL:https://medlineplus.gov/ency/article/000619.htm", "note": "MedlinePlus, Ear infection - chronic: 'fluid, swelling, or an infection behind the eardrum'. TODO(ent-review)" }
     ],
     "derived_by_rules": ["R08-csom"],
     "case_ids": [],
@@ -143,8 +143,8 @@
     "description": "NEEDS_SOURCE",
     "description_source": null,
     "affected_structures": [
-      { "structure_id": "ear-r-cochlea", "role": "primary", "source": "PMID:10971532", "note": "high-frequency notch localises to the basal turn of the cochlea. TODO(ent-review) confirm this anatomical attribution is supported by the cited guideline rather than assumed" },
-      { "structure_id": "ear-l-cochlea", "role": "primary", "source": "PMID:10971532", "note": "high-frequency notch localises to the basal turn of the cochlea. TODO(ent-review) confirm this anatomical attribution is supported by the cited guideline rather than assumed" }
+      { "structure_id": "ear-r-cochlea", "role": "primary", "source": "URL:https://www.nidcd.nih.gov/health/noise-induced-hearing-loss", "note": "NIDCD, Noise-induced hearing loss: 'These sounds can damage sensitive structures in the inner ear'; hair cells sit in 'the cochlea of the inner ear'. TODO(ent-review)" },
+      { "structure_id": "ear-l-cochlea", "role": "primary", "source": "URL:https://www.nidcd.nih.gov/health/noise-induced-hearing-loss", "note": "NIDCD, Noise-induced hearing loss: 'These sounds can damage sensitive structures in the inner ear'; hair cells sit in 'the cochlea of the inner ear'. TODO(ent-review)" }
     ],
     "derived_by_rules": ["R09-nihl"],
     "case_ids": [],
@@ -159,8 +159,8 @@
     "description": "NEEDS_SOURCE",
     "description_source": null,
     "affected_structures": [
-      { "structure_id": "ear-r-cochlea", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R10" },
-      { "structure_id": "ear-l-cochlea", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R10" }
+      { "structure_id": "ear-r-cochlea", "role": "primary", "source": "URL:https://www.nidcd.nih.gov/health/age-related-hearing-loss", "note": "NIDCD, Age-related hearing loss: 'changes in the inner ear that can affect hearing are common.' The page also names middle ear and nerve pathway changes; the cochlea is the inner ear structure the atlas draws. TODO(ent-review)" },
+      { "structure_id": "ear-l-cochlea", "role": "primary", "source": "URL:https://www.nidcd.nih.gov/health/age-related-hearing-loss", "note": "NIDCD, Age-related hearing loss: 'changes in the inner ear that can affect hearing are common.' The page also names middle ear and nerve pathway changes; the cochlea is the inner ear structure the atlas draws. TODO(ent-review)" }
     ],
     "derived_by_rules": ["R10-arhl"],
     "case_ids": [],
@@ -175,8 +175,8 @@
     "description": "NEEDS_SOURCE",
     "description_source": null,
     "affected_structures": [
-      { "structure_id": "ear-r-stapes-base", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R11" },
-      { "structure_id": "ear-l-stapes-base", "role": "primary", "source": "NEEDS_SOURCE", "note": "BLOCKED with R11" }
+      { "structure_id": "ear-r-stapes-base", "role": "primary", "source": "URL:https://www.nidcd.nih.gov/health/otosclerosis", "note": "NIDCD, Otosclerosis: 'Otosclerosis is most often caused when one of the bones in the middle ear, the stapes, becomes stuck in place.' TODO(ent-review)" },
+      { "structure_id": "ear-l-stapes-base", "role": "primary", "source": "URL:https://www.nidcd.nih.gov/health/otosclerosis", "note": "NIDCD, Otosclerosis: 'Otosclerosis is most often caused when one of the bones in the middle ear, the stapes, becomes stuck in place.' TODO(ent-review)" }
     ],
     "derived_by_rules": ["R11-otosclerosis"],
     "case_ids": [],
@@ -192,6 +192,72 @@
     "description_source": null,
     "affected_structures": [],
     "derived_by_rules": ["R12-loss-type", "R13-loss-type-surrogate"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "conductive-hearing-loss",
+    "name": "Conductive hearing loss",
+    "category": "middle-ear",
+    "evidence_renderer": ["audiogram"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-external-acoustic-meatus", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "outer ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)" },
+      { "structure_id": "ear-r-tympanic-membrane", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)" },
+      { "structure_id": "ear-r-malleus", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)" },
+      { "structure_id": "ear-r-incus", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)" },
+      { "structure_id": "ear-r-stapes", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)" },
+      { "structure_id": "ear-l-external-acoustic-meatus", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "outer ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)" },
+      { "structure_id": "ear-l-tympanic-membrane", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)" },
+      { "structure_id": "ear-l-malleus", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)" },
+      { "structure_id": "ear-l-incus", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)" },
+      { "structure_id": "ear-l-stapes", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)" }
+    ],
+    "derived_by_rules": ["R12-conductive"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "sensorineural-hearing-loss",
+    "name": "Sensorineural hearing loss",
+    "category": "sensorineural",
+    "evidence_renderer": ["audiogram"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-cochlea", "role": "primary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "CDC, Types of hearing loss: 'a problem in the way the inner ear or hearing nerve works'; MedlinePlus, Hearing loss: hair cells 'in the inner ear'. The atlas draws no hearing nerve, so the cochlea carries the highlight. TODO(ent-review)" },
+      { "structure_id": "ear-l-cochlea", "role": "primary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "CDC, Types of hearing loss: 'a problem in the way the inner ear or hearing nerve works'; MedlinePlus, Hearing loss: hair cells 'in the inner ear'. The atlas draws no hearing nerve, so the cochlea carries the highlight. TODO(ent-review)" }
+    ],
+    "derived_by_rules": ["R12-sensorineural"],
+    "case_ids": [],
+    "cases": [],
+    "review_status": "pending"
+  },
+  {
+    "disorder_id": "mixed-hearing-loss",
+    "name": "Mixed hearing loss",
+    "category": "functional",
+    "evidence_renderer": ["audiogram"],
+    "description": "NEEDS_SOURCE",
+    "description_source": null,
+    "affected_structures": [
+      { "structure_id": "ear-r-cochlea", "role": "primary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "CDC, Types of hearing loss: mixed loss 'includes both a conductive and a sensorineural hearing loss'. Inner ear part. TODO(ent-review)" },
+      { "structure_id": "ear-l-cochlea", "role": "primary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "CDC, Types of hearing loss: mixed loss 'includes both a conductive and a sensorineural hearing loss'. Inner ear part. TODO(ent-review)" },
+      { "structure_id": "ear-r-external-acoustic-meatus", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "outer ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)" },
+      { "structure_id": "ear-r-tympanic-membrane", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)" },
+      { "structure_id": "ear-r-malleus", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)" },
+      { "structure_id": "ear-r-incus", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)" },
+      { "structure_id": "ear-r-stapes", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)" },
+      { "structure_id": "ear-l-external-acoustic-meatus", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "outer ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)" },
+      { "structure_id": "ear-l-tympanic-membrane", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)" },
+      { "structure_id": "ear-l-malleus", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)" },
+      { "structure_id": "ear-l-incus", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)" },
+      { "structure_id": "ear-l-stapes", "role": "secondary", "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html", "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)" }
+    ],
+    "derived_by_rules": ["R12-mixed"],
     "case_ids": [],
     "cases": [],
     "review_status": "pending"

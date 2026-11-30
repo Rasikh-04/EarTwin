@@ -43,6 +43,7 @@ MEASUREMENT_VOCABULARY = {
     "otoscopy_bulging", "otoscopy_inflammation", "otoscopy_fungi",
     "otoscopy_discharge", "symptom_otalgia", "symptom_tinnitus",
     "symptom_vertigo", "history_noise_exposure", "history_chronic_infection",
+    "tympanogram_coded_perforation", "otoscopy_dullness", "clinic_loss_type",
 }
 
 NEEDS_SOURCE = "NEEDS_SOURCE"

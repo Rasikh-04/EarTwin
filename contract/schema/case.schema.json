@@ -208,6 +208,42 @@
               "minLength": 1
             }
           }
+        },
+        "clinic_record": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "provenance"
+          ],
+          "properties": {
+            "loss_type": {
+              "enum": [
+                "conductive",
+                "sensorineural",
+                "mixed",
+                "normal",
+                null
+              ]
+            },
+            "degree": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "screening": {
+              "enum": [
+                "pass",
+                "refer",
+                null
+              ]
+            },
+            "provenance": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "description": "Clinic source only. The clinic audiologist's own recorded conclusions for this ear, kept beside the measurements and never presented as computed."
         }
       }
     }
@@ -408,6 +444,13 @@
           }
         }
       }
+    },
+    "evaluation_mode": {
+      "enum": [
+        "strict",
+        "approximate"
+      ],
+      "description": "Clinic cases only. 'approximate' means the labelled demonstration paths in backend/derive/rule_engine.py ran; each finding from one carries fired_on.approximation."
     },
     "review_status": {
       "enum": [
