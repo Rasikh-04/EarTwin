@@ -34,6 +34,49 @@ Four fields carry most of the weight.
 
 **`citations`** is never empty. A rule with no source carries the literal string `NEEDS_SOURCE` and does not ship until it is resolved.
 
+## Strict and demonstration modes (added 2026-11-30)
+
+The clinic build has two modes. **Strict** (the default) is this document exactly. **Demonstration**
+(`build_clinic_tier.py --approximate`) adds a few labelled stand-ins for things the Audimed
+form does not record, so the clinic can see what the rule set could do with the data it already
+holds. It is a proposal to the clinic, not a reviewed result.
+
+| Rule | Stands in for | With | Confidence |
+|---|---|---|---|
+| R02 | canal volume | intact drum on otoscopy and no "perforation" tympanogram code | low |
+| R04 | peak pressure | the type C label itself, which Jerger defines by a negative peak | low |
+| R08 | otorrhoea duration | history field "yes (discharging ear)" | low |
+| R09, R10 | 3 kHz threshold | the Coles notch looked for at 4 and 6 kHz only | low |
+| R11 | a verified Carhart notch source | a provisional 10 dB dip at 2 kHz in bone conduction | low |
+| R12 | a complete bone conduction audiogram | the loss type the clinic's audiologist recorded | low |
+
+Every finding produced this way carries `fired_on.approximation`, a sentence saying what was
+stood in for, and the case carries `evaluation_mode: "approximate"`. The UI shows both. In strict
+mode R08 and R11 record `runs-only-in-demonstration-mode` as their reason, so nothing reads as a
+negative finding. NHANES evaluation is identical in both modes.
+
+**Measured on the Audimed export (3,131 cases, as of 2026-11-03), counts only:**
+
+| | Cases with a finding | Cases that light up the model |
+|---|---|---|
+| Before this change | 130 | 130 |
+| Strict | 1,764 | 1,764 |
+| Demonstration | 2,566 | 2,566 |
+
+R12's computed type agrees with the loss type the clinic's audiologist recorded on **2,480 of
+3,071 ears (81%)**. The largest disagreement is computed mixed against recorded sensorineural
+(282 ears), which is the air-bone gap threshold question below put as a number. Of the 565
+cases still without a finding, 290 have normal hearing in both ears and 194 have no audiogram
+numbers at all (mostly infants, whose OAE and ABR results the form does not store).
+
+### Audimed fields now read
+
+`ear_pain` is a structured field (normal, right, left, both), not free text, so R05 and R06 have
+per-ear otalgia. The drum field's "dullness" and "red/bulging" options, the tympanogram list's
+"perforation" option, `glue_ear_ome`, and the audiologist's own `hearing_loss_*`, `result_ear_*`
+and `screening_refer_*` are converted too; the last three are kept under `clinic_record` and are
+never presented as computed. Wax, fungi, OAE and ABR result fields are empty on every row.
+
 ## What each source can actually measure
 
 This table is the constraint that shapes everything below. It was verified against the CDC codebooks, not assumed.
@@ -112,8 +155,8 @@ Computed by the backend before any rule runs. Each is stored on the case so the 
 | R08 | Chronic suppurative otitis media | clinic | moderate | persistent perforation plus otorrhoea plus history of chronic infection |
 | R09 | Noise-induced hearing loss | nhanes, clinic | low | high-frequency notch at 3, 4 or 6 kHz with recovery at 8 kHz, plus sufficient noise exposure history |
 | R10 | Age-related hearing loss | nhanes, clinic | low | age 60 or over, symmetric sloping high-frequency loss, type A tympanogram, no notch |
-| R11 | Otosclerosis | clinic | low | significant air-bone gap, bone conduction dip maximal at 2 kHz, type A or As tympanogram, absent reflexes |
-| R12 | Loss type classification | clinic | moderate | air-bone gap present, absent or partial |
+| R11 | Otosclerosis | clinic | low | significant air-bone gap, bone conduction dip maximal at 2 kHz, type A or As tympanogram, absent reflexes (demonstration mode only) |
+| R12 | Loss type classification | clinic | moderate | air-bone gap present, absent or partial; reported as R12-conductive, R12-sensorineural or R12-mixed, each with its own anatomy |
 | R13 | Loss type surrogate | public | low | tympanogram type and reflex status, no air-bone gap available |
 
 Thirteen rules covering ten named disorders plus two classification rules. Nine of the thirteen run on NHANES data, which is the source that ships first.
@@ -295,14 +338,31 @@ Verified references, with the identifier confirmed against the source.
 | `DOI:10.1177/0194599816671491` | Schwartz SR, Magit AE, Rosenfeld RM, et al. Clinical practice guideline (update): earwax (cerumen impaction). Otolaryngology Head and Neck Surgery. 2017;156(1 Suppl):S1-S29. |
 | `WHO:2021` | World Health Organization. World Report on Hearing. Geneva: WHO; 2021. Hearing loss grades. |
 
+Public health pages, read 2026-11-30, cited for **where in the ear** a finding sits (the anatomy
+links in `contract/fixtures/disorders.json`) and as `URL:` citations. Each quote is verbatim.
+
+| Key | Page | Quote |
+|---|---|---|
+| `URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html` | CDC, Types of Hearing Loss (dated May 15, 2024) | conductive: "caused by something that stops sounds from getting through the outer or middle ear"; sensorineural: "a problem in the way the inner ear or hearing nerve works"; mixed: "includes both a conductive and a sensorineural hearing loss" |
+| `URL:https://medlineplus.gov/ency/article/003044.htm` | MedlinePlus, Hearing loss (reviewed 4/29/2026) | "Conductive hearing loss (CHL) occurs because of a mechanical problem in the outer or middle ear." |
+| `URL:https://medlineplus.gov/ency/article/001038.htm` | MedlinePlus, Ruptured eardrum (reviewed 4/29/2026) | "A ruptured eardrum is an opening or hole in the eardrum." |
+| `URL:https://medlineplus.gov/ency/article/001064.htm` | MedlinePlus, Ear barotrauma (reviewed 4/29/2026) | "The eustachian tube is the connection between the middle ear and the back of the nose and upper throat." |
+| `URL:https://medlineplus.gov/ency/article/000619.htm` | MedlinePlus, Ear infection - chronic (reviewed 1/1/2025) | "involves a hole in the eardrum (perforation) that does not heal." |
+| `URL:https://www.nidcd.nih.gov/health/age-related-hearing-loss` | NIDCD, Age-Related Hearing Loss (updated March 17, 2023) | "changes in the inner ear that can affect hearing are common." |
+| `URL:https://www.nidcd.nih.gov/health/otosclerosis` | NIDCD, Otosclerosis (updated March 16, 2022) | "Otosclerosis is most often caused when one of the bones in the middle ear, the stapes, becomes stuck in place." |
+| `URL:https://www.nidcd.nih.gov/health/noise-induced-hearing-loss` | NIDCD, Noise-Induced Hearing Loss (updated April 16, 2025) | "These sounds can damage sensitive structures in the inner ear and cause noise-induced hearing loss (NIHL)." |
+
+These cite the anatomy and the condition. They do not cite any rule's numeric thresholds, which
+stay `TODO(ent-review)`. Every anatomy link still carries `review_status: pending`.
+
 Unresolved, blocking the rules named:
 
 | Marker | Blocks | What is needed |
 |---|---|---|
 | `NEEDS_SOURCE` | R07 otomycosis | any citable diagnostic criterion |
-| `NEEDS_SOURCE` | R08 chronic suppurative otitis media | verified WHO reference and the otorrhoea duration criterion |
-| `NEEDS_SOURCE` | R10 age-related hearing loss | verified presbycusis reference, and confirmation that a rule-based derivation is defensible |
-| `NEEDS_SOURCE` | R11 otosclerosis | verified source for the Carhart notch |
+| `TODO(ent-review)` | R08 chronic suppurative otitis media | the WHO definition with its otorrhoea duration criterion; MedlinePlus now cites the anatomy, and the rule runs in demonstration mode only |
+| `TODO(ent-review)` | R10 age-related hearing loss | confirmation that a rule-based derivation is defensible; NIDCD now cites the anatomy |
+| `NEEDS_SOURCE` | R11 otosclerosis | verified source for the Carhart notch; NIDCD now cites the stapes, and the rule runs in demonstration mode only |
 
 ## Data sources
 
