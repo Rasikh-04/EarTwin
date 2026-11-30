@@ -37,7 +37,7 @@
       "PMID:26832942",
       "PMID:3632475"
     ],
-    "caveat": "Tympanometry infers effusion, it does not visualise it. The guideline reference standard is pneumatic otoscopy, which neither tier performs. Canal volume normal range is TODO(ent-review) and age dependent.",
+    "caveat": "Tympanometry infers effusion, it does not visualise it. The guideline reference standard is pneumatic otoscopy, which neither tier performs. Canal volume normal range is TODO(ent-review) and age dependent. Clinic records carry no canal volume: in demonstration mode a type B trace with an intact drum on otoscopy and no perforation code stands in for the volume check, at low confidence. Demonstration mode only (build_clinic_tier.py --approximate); the finding records what was approximated.",
     "ui_label": "Tympanometric pattern consistent with middle ear effusion",
     "review_status": "pending"
   },
@@ -51,15 +51,16 @@
     "required_inputs": [
       "tympanogram_type",
       "ear_canal_volume",
-      "otoscopy_perforation"
+      "otoscopy_perforation",
+      "tympanogram_coded_perforation"
     ],
-    "logic": "(tympanogram_type == 'B' AND ear_canal_volume > age-normal upper bound) OR otoscopy_perforation == true",
+    "logic": "(tympanogram_type == 'B' AND ear_canal_volume > age-normal upper bound) OR otoscopy_perforation == true OR the clinic tympanogram form's own 'perforation' code",
     "confidence": "moderate",
     "citations": [
       "PMID:5455571",
       "PMID:3632475"
     ],
-    "caveat": "A patent ventilation tube produces the same tympanometric pattern and cannot be distinguished. NHANES codes this as possible perforated eardrum in a screening exam. Large-volume cutoff is TODO(ent-review).",
+    "caveat": "A patent ventilation tube produces the same tympanometric pattern and cannot be distinguished. NHANES codes this as possible perforated eardrum in a screening exam. Large-volume cutoff is TODO(ent-review). The clinic form's 'perforation' tympanogram option is the clinician's reading of the trace and is used as recorded.",
     "ui_label": "Pattern consistent with an open tympanic membrane",
     "review_status": "pending"
   },
@@ -79,7 +80,7 @@
     "citations": [
       "PMID:5455571"
     ],
-    "caveat": "Negative middle ear pressure is common, often transient, and frequently of no clinical significance. Presented as a finding, not a disorder. The -100 daPa cutoff is TODO(ent-review); published values range from -100 to -200.",
+    "caveat": "Negative middle ear pressure is common, often transient, and frequently of no clinical significance. Presented as a finding, not a disorder. The -100 daPa cutoff is TODO(ent-review); published values range from -100 to -200. Clinic records carry the type but not the pressure: in demonstration mode the type C label stands in for the pressure comparison, at low confidence. Demonstration mode only (build_clinic_tier.py --approximate); the finding records what was approximated.",
     "ui_label": "Negative middle ear pressure",
     "review_status": "pending"
   },
@@ -93,12 +94,12 @@
       "otoscopy_bulging",
       "symptom_otalgia"
     ],
-    "logic": "otoscopy_bulging == true AND symptom_otalgia == true AND recent onset",
+    "logic": "otoscopy_bulging == true AND symptom_otalgia on the same ear == true",
     "confidence": "moderate",
     "citations": [
       "PMID:23439909"
     ],
-    "caveat": "Guideline scope is children 6 months through 12 years. Applying these criteria to an adult record is outside the source's scope and the case must record that it did so. NHANES otoscopy has no bulging category, so the public tier records INSUFFICIENT_INPUT.",
+    "caveat": "Guideline scope is children 6 months through 12 years. Applying these criteria to an adult record is outside the source's scope and the case must record that it did so. NHANES otoscopy has no bulging category, so the public tier records INSUFFICIENT_INPUT. The clinic form's 'red/bulging' option does not grade the bulging, so ear pain on the same side is required as well. Recent onset is not recorded per ear.",
     "ui_label": "Otoscopic findings consistent with acute otitis media",
     "review_status": "pending"
   },
@@ -147,15 +148,14 @@
     ],
     "required_inputs": [
       "otoscopy_perforation",
-      "otoscopy_discharge",
       "history_chronic_infection"
     ],
-    "logic": "otoscopy_perforation == true AND otoscopy_discharge == true AND history_chronic_infection == true",
-    "confidence": "moderate",
+    "logic": "perforation on otoscopy or the tympanogram code AND history_chronic_infection == 'yes (discharging ear)'",
+    "confidence": "low",
     "citations": [
-      "NEEDS_SOURCE"
+      "URL:https://medlineplus.gov/ency/article/000619.htm"
     ],
-    "caveat": "BLOCKED. The usual reference is a WHO report defining CSOM by persistent perforation with discharge over a stated duration, which is not verified and so not cited. The clinic schema has no otorrhoea duration field, so even with a source the duration criterion may not be evaluable; if it is not, relabel as perforation with active discharge.",
+    "caveat": "MedlinePlus describes chronic suppurative otitis as a hole in the eardrum that does not heal, with ongoing drainage. The clinic form records a perforation now and a history of a discharging ear, but no duration, so 'does not heal' is taken from the history rather than measured. The WHO definition with a duration criterion is still unverified. Demonstration mode only (build_clinic_tier.py --approximate); the finding records what was approximated.",
     "ui_label": "Perforation with active discharge",
     "review_status": "pending"
   },
@@ -176,7 +176,7 @@
     "citations": [
       "PMID:10971532"
     ],
-    "caveat": "These are medicolegal criteria for adjudicating individual compensation claims, applied here to a cross-sectional screening dataset with no verified occupational history and no serial audiograms. That is not what they were written for. The clinic tier stops at 4 kHz so the recovery-at-8-kHz component cannot be evaluated there, and the case must record that the criterion was partial.",
+    "caveat": "These are medicolegal criteria for adjudicating individual compensation claims, applied here to a cross-sectional screening dataset with no verified occupational history and no serial audiograms. That is not what they were written for. The clinic tier stops at 4 kHz so the recovery-at-8-kHz component cannot be evaluated there, and the case must record that the criterion was partial. The clinic form has no 3 kHz column: in demonstration mode the notch is looked for at 4 and 6 kHz only, and the finding says so.",
     "ui_label": "Audiometric pattern consistent with noise exposure",
     "review_status": "pending"
   },
@@ -196,9 +196,9 @@
     "logic": "age_band >= 60 AND configuration == 'sloping' AND symmetric between ears AND tympanogram_type == 'A' AND notch == false",
     "confidence": "low",
     "citations": [
-      "NEEDS_SOURCE"
+      "URL:https://www.nidcd.nih.gov/health/age-related-hearing-loss"
     ],
-    "caveat": "BLOCKED. Presbycusis is a diagnosis of exclusion defined by the absence of other causes rather than by a threshold rule, so a reviewer must confirm a rule-based derivation is defensible at all. Age plus a sloping loss is a pattern; every other cause of high-frequency loss produces the same audiogram. Deliberately mutually exclusive with R09 via the notch exclusion.",
+    "caveat": "NIDCD describes age-related hearing loss as arising mostly from changes in the inner ear. That cites the condition, not this rule's numbers: the age cutoff, the sloping boundary and the symmetry limit are TODO(ent-review), and presbycusis is a diagnosis of exclusion, so a reviewer must still confirm a rule-based derivation is defensible. Deliberately mutually exclusive with R09 via the notch exclusion. On clinic records the notch is evaluated at 4 and 6 kHz only in demonstration mode.",
     "ui_label": "Audiometric pattern consistent with age-related hearing loss",
     "review_status": "pending"
   },
@@ -217,9 +217,10 @@
     "logic": "air_bone_gap_db significant AND bone conduction dip maximal at 2 kHz AND tympanogram_type in ('A','As') AND acoustic_reflex == absent",
     "confidence": "low",
     "citations": [
+      "URL:https://www.nidcd.nih.gov/health/otosclerosis",
       "NEEDS_SOURCE"
     ],
-    "caveat": "BLOCKED. The Carhart notch attribution is unverified. Most likely of the thirteen to be cut: there are 19 clinic records total and otosclerosis is unlikely to appear in them. A rule that never fires is better dropped than kept for completeness.",
+    "caveat": "NIDCD: otosclerosis is most often the stapes becoming stuck in place, which supports the anatomy. The 2 kHz bone conduction dip criterion (the Carhart notch) is still unverified, so the rule keeps NEEDS_SOURCE and its depth is provisional. Acoustic reflexes are recorded on few clinic ears. Demonstration mode only (build_clinic_tier.py --approximate); the finding records what was approximated.",
     "ui_label": "Pattern consistent with stapes fixation",
     "review_status": "pending"
   },
@@ -235,13 +236,83 @@
       "air_bone_gap_db",
       "pta4_db"
     ],
-    "logic": "conductive if air_bone_gap significant and bone normal; sensorineural if no significant gap and both elevated; mixed if significant gap and bone elevated; normal if pta4_db < 20 in both ears",
+    "logic": "umbrella for R12-conductive, R12-sensorineural and R12-mixed: recorded here only when the type could not be evaluated. Normal (no finding) when pta4_db < 20",
     "confidence": "moderate",
     "citations": [
-      "WHO:2021"
+      "WHO:2021",
+      "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html"
     ],
     "caveat": "Air-bone gap significance threshold is TODO(ent-review); published sources use 10 dB and 15 dB about equally. WHO 2021 moved the normal boundary from 25 dB to 20 dB, so this disagrees with pre-2021 literature by design.",
     "ui_label": "Type of hearing loss",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R12-conductive",
+    "disorder_id": "conductive-hearing-loss",
+    "sources": [
+      "clinic"
+    ],
+    "required_inputs": [
+      "air_conduction_db",
+      "bone_conduction_db",
+      "air_bone_gap_db",
+      "pta4_db"
+    ],
+    "logic": "significant air_bone_gap AND mean bone conduction (500-4000 Hz) < 20 dB AND pta4_db >= 20. Significant gap: >= 15 dB at 2 or more of 500, 1000, 2000, 4000 Hz.",
+    "confidence": "moderate",
+    "citations": [
+      "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+      "URL:https://medlineplus.gov/ency/article/003044.htm",
+      "WHO:2021"
+    ],
+    "caveat": "Gap size, frequency count and the bone conduction normal limit are TODO(ent-review); the 20 dB bone limit borrows the WHO air conduction boundary by analogy. In demonstration mode an ear without a complete bone conduction audiogram takes the type the clinic's audiologist recorded, at low confidence, and says so. Every computed finding also records whether it agrees with the clinic's recorded type.",
+    "ui_label": "Air-bone gap pattern consistent with conductive hearing loss",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R12-sensorineural",
+    "disorder_id": "sensorineural-hearing-loss",
+    "sources": [
+      "clinic"
+    ],
+    "required_inputs": [
+      "air_conduction_db",
+      "bone_conduction_db",
+      "air_bone_gap_db",
+      "pta4_db"
+    ],
+    "logic": "NOT significant air_bone_gap AND mean bone conduction >= 20 dB AND pta4_db >= 20. Significant gap: >= 15 dB at 2 or more of 500, 1000, 2000, 4000 Hz.",
+    "confidence": "moderate",
+    "citations": [
+      "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+      "URL:https://medlineplus.gov/ency/article/003044.htm",
+      "WHO:2021"
+    ],
+    "caveat": "Gap size, frequency count and the bone conduction normal limit are TODO(ent-review); the 20 dB bone limit borrows the WHO air conduction boundary by analogy. In demonstration mode an ear without a complete bone conduction audiogram takes the type the clinic's audiologist recorded, at low confidence, and says so. Every computed finding also records whether it agrees with the clinic's recorded type.",
+    "ui_label": "Pattern consistent with sensorineural hearing loss",
+    "review_status": "pending"
+  },
+  {
+    "rule_id": "R12-mixed",
+    "disorder_id": "mixed-hearing-loss",
+    "sources": [
+      "clinic"
+    ],
+    "required_inputs": [
+      "air_conduction_db",
+      "bone_conduction_db",
+      "air_bone_gap_db",
+      "pta4_db"
+    ],
+    "logic": "significant air_bone_gap AND mean bone conduction >= 20 dB AND pta4_db >= 20. Significant gap: >= 15 dB at 2 or more of 500, 1000, 2000, 4000 Hz.",
+    "confidence": "moderate",
+    "citations": [
+      "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+      "URL:https://medlineplus.gov/ency/article/003044.htm",
+      "WHO:2021"
+    ],
+    "caveat": "Gap size, frequency count and the bone conduction normal limit are TODO(ent-review); the 20 dB bone limit borrows the WHO air conduction boundary by analogy. In demonstration mode an ear without a complete bone conduction audiogram takes the type the clinic's audiologist recorded, at low confidence, and says so. Every computed finding also records whether it agrees with the clinic's recorded type.",
+    "ui_label": "Pattern consistent with mixed hearing loss",
     "review_status": "pending"
   },
   {

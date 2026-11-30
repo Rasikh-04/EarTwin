@@ -230,6 +230,9 @@ export interface Case {
   derived: DerivedFinding[];
   insufficient_input: InsufficientInput[];
   structure_mappings: StructureMapping[];
+  /** Clinic cases only. "approximate" means labelled demonstration paths ran; see
+   *  backend/derive/rule_engine.py. Absent on cases built before the field existed. */
+  evaluation_mode?: "strict" | "approximate";
   review_status: ReviewStatus;
 }
 

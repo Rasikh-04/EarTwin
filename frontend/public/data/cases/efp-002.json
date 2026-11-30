@@ -157,6 +157,62 @@
         }
       ],
       "provenance": "computed: rule R04-etd over clinic record DEMO-0002, right ear"
+    },
+    {
+      "rule_id": "R12-conductive",
+      "disorder_id": "conductive-hearing-loss",
+      "side": "right",
+      "confidence": "moderate",
+      "fired_on": {
+        "path": "computed",
+        "outcome": "conductive",
+        "pta4_db": 42.5,
+        "bone_conduction_mean_db": 12.5,
+        "air_bone_gap_db": {
+          "500": 30.0,
+          "1000": 35.0,
+          "2000": 25.0,
+          "4000": 30.0
+        },
+        "significant_gap_frequencies": 4,
+        "clinic_recorded_loss_type": null,
+        "agrees_with_clinic_record": null
+      },
+      "thresholds_used": [
+        {
+          "threshold": "elevated_pta4_db",
+          "value": 20.0,
+          "units": "dB",
+          "basis": "cited",
+          "source": "WHO:2021",
+          "review": "verified"
+        },
+        {
+          "threshold": "air_bone_gap_significant_db",
+          "value": 15.0,
+          "units": "dB",
+          "basis": "provisional",
+          "source": "TODO(ent-review)",
+          "review": "TODO(ent-review)"
+        },
+        {
+          "threshold": "air_bone_gap_min_frequencies",
+          "value": 2.0,
+          "units": "frequencies",
+          "basis": "provisional",
+          "source": "TODO(ent-review)",
+          "review": "TODO(ent-review)"
+        },
+        {
+          "threshold": "bone_conduction_normal_db",
+          "value": 20.0,
+          "units": "dB",
+          "basis": "provisional",
+          "source": "TODO(ent-review)",
+          "review": "TODO(ent-review)"
+        }
+      ],
+      "provenance": "computed: rule R12-conductive over clinic record DEMO-0002, right ear"
     }
   ],
   "insufficient_input": [
@@ -175,13 +231,6 @@
       ]
     },
     {
-      "rule_id": "R09-nihl",
-      "side": "right",
-      "missing": [
-        "history_noise_exposure"
-      ]
-    },
-    {
       "rule_id": "R05-aom",
       "side": "right",
       "missing": [
@@ -198,32 +247,31 @@
       ]
     },
     {
-      "rule_id": "R07-otomycosis",
-      "side": "right",
-      "missing": [
-        "otoscopy_fungi"
-      ]
-    },
-    {
       "rule_id": "R08-csom",
       "side": "right",
       "missing": [
-        "otoscopy_discharge",
-        "history_chronic_infection"
+        "runs-only-in-demonstration-mode"
+      ]
+    },
+    {
+      "rule_id": "R09-nihl",
+      "side": "right",
+      "missing": [
+        "history_noise_exposure"
       ]
     },
     {
       "rule_id": "R11-otosclerosis",
       "side": "right",
       "missing": [
-        "rule-not-implemented"
+        "runs-only-in-demonstration-mode"
       ]
     },
     {
-      "rule_id": "R12-loss-type",
+      "rule_id": "R07-otomycosis",
       "side": "right",
       "missing": [
-        "rule-not-implemented"
+        "otoscopy_fungi"
       ]
     },
     {
@@ -241,13 +289,6 @@
       ]
     },
     {
-      "rule_id": "R09-nihl",
-      "side": "left",
-      "missing": [
-        "history_noise_exposure"
-      ]
-    },
-    {
       "rule_id": "R05-aom",
       "side": "left",
       "missing": [
@@ -264,32 +305,31 @@
       ]
     },
     {
-      "rule_id": "R07-otomycosis",
-      "side": "left",
-      "missing": [
-        "otoscopy_fungi"
-      ]
-    },
-    {
       "rule_id": "R08-csom",
       "side": "left",
       "missing": [
-        "otoscopy_discharge",
-        "history_chronic_infection"
+        "runs-only-in-demonstration-mode"
+      ]
+    },
+    {
+      "rule_id": "R09-nihl",
+      "side": "left",
+      "missing": [
+        "history_noise_exposure"
       ]
     },
     {
       "rule_id": "R11-otosclerosis",
       "side": "left",
       "missing": [
-        "rule-not-implemented"
+        "runs-only-in-demonstration-mode"
       ]
     },
     {
-      "rule_id": "R12-loss-type",
+      "rule_id": "R07-otomycosis",
       "side": "left",
       "missing": [
-        "rule-not-implemented"
+        "otoscopy_fungi"
       ]
     }
   ],
@@ -308,9 +348,51 @@
       "role": "primary",
       "evidence_type": "derived_rule",
       "rule_id": "R04-etd",
-      "provenance": "joined: disorder eustachian-tube-dysfunction affected_structures, cited NEEDS_SOURCE",
-      "notes": "TODO(ent-review) confirm citation for the anatomical claim"
+      "provenance": "joined: disorder eustachian-tube-dysfunction affected_structures, cited URL:https://medlineplus.gov/ency/article/001064.htm",
+      "notes": "MedlinePlus, Ear barotrauma: 'The eustachian tube is the connection between the middle ear and the back of the nose and upper throat.' TODO(ent-review)"
+    },
+    {
+      "structure_id": "ear-r-auricle",
+      "role": "secondary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R12-conductive",
+      "provenance": "joined: disorder conductive-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+      "notes": "outer ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review) The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that. Highlight substituted: the anatomical claim names ear-r-external-acoustic-meatus, which the atlas does not carry.",
+      "substituted_for": "ear-r-external-acoustic-meatus"
+    },
+    {
+      "structure_id": "ear-r-tympanic-membrane",
+      "role": "secondary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R12-conductive",
+      "provenance": "joined: disorder conductive-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+      "notes": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+    },
+    {
+      "structure_id": "ear-r-malleus",
+      "role": "secondary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R12-conductive",
+      "provenance": "joined: disorder conductive-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+      "notes": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+    },
+    {
+      "structure_id": "ear-r-incus",
+      "role": "secondary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R12-conductive",
+      "provenance": "joined: disorder conductive-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+      "notes": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+    },
+    {
+      "structure_id": "ear-r-stapes",
+      "role": "secondary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R12-conductive",
+      "provenance": "joined: disorder conductive-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+      "notes": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
     }
   ],
+  "evaluation_mode": "strict",
   "review_status": "pending"
 }

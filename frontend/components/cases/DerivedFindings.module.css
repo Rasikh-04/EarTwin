@@ -96,6 +96,17 @@
   line-height: 1.4;
 }
 
+.approximation {
+  margin: 7px 0 0;
+  padding: 6px 8px;
+  background: var(--pending-soft);
+  border: 1px dashed var(--pending-edge);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-muted);
+  font-size: var(--t-ctl);
+  line-height: 1.4;
+}
+
 .blocked {
   margin: 7px 0 0;
   padding: 6px 8px;

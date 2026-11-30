@@ -157,6 +157,62 @@
       "provenance": "computed: rule R10-arhl over clinic record DEMO-0001, right ear"
     },
     {
+      "rule_id": "R12-sensorineural",
+      "disorder_id": "sensorineural-hearing-loss",
+      "side": "right",
+      "confidence": "moderate",
+      "fired_on": {
+        "path": "computed",
+        "outcome": "sensorineural",
+        "pta4_db": 31.25,
+        "bone_conduction_mean_db": 31.25,
+        "air_bone_gap_db": {
+          "500": 0.0,
+          "1000": 0.0,
+          "2000": 0.0,
+          "4000": 0.0
+        },
+        "significant_gap_frequencies": 0,
+        "clinic_recorded_loss_type": null,
+        "agrees_with_clinic_record": null
+      },
+      "thresholds_used": [
+        {
+          "threshold": "elevated_pta4_db",
+          "value": 20.0,
+          "units": "dB",
+          "basis": "cited",
+          "source": "WHO:2021",
+          "review": "verified"
+        },
+        {
+          "threshold": "air_bone_gap_significant_db",
+          "value": 15.0,
+          "units": "dB",
+          "basis": "provisional",
+          "source": "TODO(ent-review)",
+          "review": "TODO(ent-review)"
+        },
+        {
+          "threshold": "air_bone_gap_min_frequencies",
+          "value": 2.0,
+          "units": "frequencies",
+          "basis": "provisional",
+          "source": "TODO(ent-review)",
+          "review": "TODO(ent-review)"
+        },
+        {
+          "threshold": "bone_conduction_normal_db",
+          "value": 20.0,
+          "units": "dB",
+          "basis": "provisional",
+          "source": "TODO(ent-review)",
+          "review": "TODO(ent-review)"
+        }
+      ],
+      "provenance": "computed: rule R12-sensorineural over clinic record DEMO-0001, right ear"
+    },
+    {
       "rule_id": "R10-arhl",
       "disorder_id": "presbycusis",
       "side": "left",
@@ -187,6 +243,62 @@
         }
       ],
       "provenance": "computed: rule R10-arhl over clinic record DEMO-0001, left ear"
+    },
+    {
+      "rule_id": "R12-sensorineural",
+      "disorder_id": "sensorineural-hearing-loss",
+      "side": "left",
+      "confidence": "moderate",
+      "fired_on": {
+        "path": "computed",
+        "outcome": "sensorineural",
+        "pta4_db": 32.5,
+        "bone_conduction_mean_db": 32.5,
+        "air_bone_gap_db": {
+          "500": 0.0,
+          "1000": 0.0,
+          "2000": 0.0,
+          "4000": 0.0
+        },
+        "significant_gap_frequencies": 0,
+        "clinic_recorded_loss_type": null,
+        "agrees_with_clinic_record": null
+      },
+      "thresholds_used": [
+        {
+          "threshold": "elevated_pta4_db",
+          "value": 20.0,
+          "units": "dB",
+          "basis": "cited",
+          "source": "WHO:2021",
+          "review": "verified"
+        },
+        {
+          "threshold": "air_bone_gap_significant_db",
+          "value": 15.0,
+          "units": "dB",
+          "basis": "provisional",
+          "source": "TODO(ent-review)",
+          "review": "TODO(ent-review)"
+        },
+        {
+          "threshold": "air_bone_gap_min_frequencies",
+          "value": 2.0,
+          "units": "frequencies",
+          "basis": "provisional",
+          "source": "TODO(ent-review)",
+          "review": "TODO(ent-review)"
+        },
+        {
+          "threshold": "bone_conduction_normal_db",
+          "value": 20.0,
+          "units": "dB",
+          "basis": "provisional",
+          "source": "TODO(ent-review)",
+          "review": "TODO(ent-review)"
+        }
+      ],
+      "provenance": "computed: rule R12-sensorineural over clinic record DEMO-0001, left ear"
     }
   ],
   "insufficient_input": [
@@ -221,32 +333,24 @@
       ]
     },
     {
-      "rule_id": "R07-otomycosis",
-      "side": "right",
-      "missing": [
-        "otoscopy_fungi"
-      ]
-    },
-    {
       "rule_id": "R08-csom",
       "side": "right",
       "missing": [
-        "otoscopy_discharge",
-        "history_chronic_infection"
+        "runs-only-in-demonstration-mode"
       ]
     },
     {
       "rule_id": "R11-otosclerosis",
       "side": "right",
       "missing": [
-        "rule-not-implemented"
+        "runs-only-in-demonstration-mode"
       ]
     },
     {
-      "rule_id": "R12-loss-type",
+      "rule_id": "R07-otomycosis",
       "side": "right",
       "missing": [
-        "rule-not-implemented"
+        "otoscopy_fungi"
       ]
     },
     {
@@ -280,32 +384,24 @@
       ]
     },
     {
-      "rule_id": "R07-otomycosis",
-      "side": "left",
-      "missing": [
-        "otoscopy_fungi"
-      ]
-    },
-    {
       "rule_id": "R08-csom",
       "side": "left",
       "missing": [
-        "otoscopy_discharge",
-        "history_chronic_infection"
+        "runs-only-in-demonstration-mode"
       ]
     },
     {
       "rule_id": "R11-otosclerosis",
       "side": "left",
       "missing": [
-        "rule-not-implemented"
+        "runs-only-in-demonstration-mode"
       ]
     },
     {
-      "rule_id": "R12-loss-type",
+      "rule_id": "R07-otomycosis",
       "side": "left",
       "missing": [
-        "rule-not-implemented"
+        "otoscopy_fungi"
       ]
     }
   ],
@@ -315,17 +411,34 @@
       "role": "primary",
       "evidence_type": "derived_rule",
       "rule_id": "R10-arhl",
-      "provenance": "joined: disorder presbycusis affected_structures, cited NEEDS_SOURCE",
-      "notes": "BLOCKED with R10"
+      "provenance": "joined: disorder presbycusis affected_structures, cited URL:https://www.nidcd.nih.gov/health/age-related-hearing-loss",
+      "notes": "NIDCD, Age-related hearing loss: 'changes in the inner ear that can affect hearing are common.' The page also names middle ear and nerve pathway changes; the cochlea is the inner ear structure the atlas draws. TODO(ent-review)"
+    },
+    {
+      "structure_id": "ear-r-cochlea",
+      "role": "primary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R12-sensorineural",
+      "provenance": "joined: disorder sensorineural-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+      "notes": "CDC, Types of hearing loss: 'a problem in the way the inner ear or hearing nerve works'; MedlinePlus, Hearing loss: hair cells 'in the inner ear'. The atlas draws no hearing nerve, so the cochlea carries the highlight. TODO(ent-review)"
     },
     {
       "structure_id": "ear-l-cochlea",
       "role": "primary",
       "evidence_type": "derived_rule",
       "rule_id": "R10-arhl",
-      "provenance": "joined: disorder presbycusis affected_structures, cited NEEDS_SOURCE",
-      "notes": "BLOCKED with R10"
+      "provenance": "joined: disorder presbycusis affected_structures, cited URL:https://www.nidcd.nih.gov/health/age-related-hearing-loss",
+      "notes": "NIDCD, Age-related hearing loss: 'changes in the inner ear that can affect hearing are common.' The page also names middle ear and nerve pathway changes; the cochlea is the inner ear structure the atlas draws. TODO(ent-review)"
+    },
+    {
+      "structure_id": "ear-l-cochlea",
+      "role": "primary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R12-sensorineural",
+      "provenance": "joined: disorder sensorineural-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+      "notes": "CDC, Types of hearing loss: 'a problem in the way the inner ear or hearing nerve works'; MedlinePlus, Hearing loss: hair cells 'in the inner ear'. The atlas draws no hearing nerve, so the cochlea carries the highlight. TODO(ent-review)"
     }
   ],
+  "evaluation_mode": "strict",
   "review_status": "pending"
 }

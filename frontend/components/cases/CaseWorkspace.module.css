@@ -28,6 +28,17 @@
   color: var(--color-ink-muted);
 }
 
+.demoMode {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  background: var(--pending-soft);
+  border: 1px solid var(--pending-edge);
+  border-radius: var(--radius-sm);
+  color: var(--color-pending);
+  font-size: var(--t-ctl);
+  line-height: 1.45;
+}
+
 .grades {
   display: flex;
   gap: 6px;

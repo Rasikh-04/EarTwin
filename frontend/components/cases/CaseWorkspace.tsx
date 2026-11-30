@@ -80,6 +80,15 @@ export function CaseWorkspace({ case_, structures, rules, disorders }: Props) {
         </div>
       </header>
 
+      {case_.evaluation_mode === "approximate" && (
+        <p className={styles.demoMode} role="note">
+          <strong>Demonstration mode.</strong> Some findings on this case stand in for
+          measurements the clinic form does not record (canal volume, middle ear pressure,
+          3&nbsp;kHz, discharge duration). Each one says what it approximated. None has been
+          reviewed by an audiologist.
+        </p>
+      )}
+
       {case_.source === "clinic" && <IdentityPanel caseId={case_.case_id} />}
 
       <div className={styles.columns}>

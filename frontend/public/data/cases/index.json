@@ -6,7 +6,8 @@
     "age_band": "60-69",
     "sex": "F",
     "disorder_ids": [
-      "presbycusis"
+      "presbycusis",
+      "sensorineural-hearing-loss"
     ],
     "who_grade": {
       "right": "mild",
@@ -22,6 +23,7 @@
     "sex": "M",
     "disorder_ids": [
       "cerumen-impaction",
+      "conductive-hearing-loss",
       "eustachian-tube-dysfunction"
     ],
     "who_grade": {

@@ -32,14 +32,25 @@ export function Citation({ value }: { value: string }) {
   const href = citationUrl(value);
   if (!href) return <span className={styles.plain}>{value}</span>;
 
+  // A public health page is cited by its address; show where it points, not the scheme.
+  const label = value.startsWith("URL:") ? shortUrl(href) : value;
   return (
     <a className={styles.link} href={href} target="_blank" rel="noreferrer noopener">
-      {value}
+      {label}
     </a>
   );
 }
 
+function shortUrl(href: string): string {
+  const url = new URL(href);
+  return `${url.hostname.replace(/^www\./, "")}${url.pathname.replace(/\/$/, "")}`;
+}
+
 function citationUrl(value: string): string | null {
+  if (value.startsWith("URL:")) {
+    const url = value.slice("URL:".length).trim();
+    return url.startsWith("https://") ? url : null;
+  }
   if (value.startsWith("PMID:")) {
     const id = value.slice("PMID:".length).trim();
     return /^\d+$/.test(id) ? `https://pubmed.ncbi.nlm.nih.gov/${id}/` : null;

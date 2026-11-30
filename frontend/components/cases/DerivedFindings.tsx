@@ -116,6 +116,12 @@ function FindingCard({
 
       {rule && <p className={styles.uiLabel}>{rule.ui_label}</p>}
 
+      {typeof finding.fired_on.approximation === "string" && (
+        <p className={styles.approximation}>
+          <strong>Approximation:</strong> {finding.fired_on.approximation}
+        </p>
+      )}
+
       {blocked && (
         <p className={styles.blocked}>
           This rule carries <code>NEEDS_SOURCE</code> and does not ship until a citation
