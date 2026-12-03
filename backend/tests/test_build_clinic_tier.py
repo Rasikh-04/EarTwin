@@ -134,6 +134,46 @@ def test_approximate_mode_labels_every_approximated_finding(demo_records):
                 assert len(approx) > 40 and finding["confidence"] in ("low", "moderate")
 
 
+def test_recorded_mode_keeps_only_the_stand_ins_the_clinic_recorded(demo_records):
+    """The middle mode records itself on the case and never carries an inferred
+    stand-in: no R08, no R11, no 4-and-6-kHz notch."""
+    cases = [
+        B.build_case(record, f"efp-{n:03d}", "test", mode="recorded")
+        for n, record in enumerate(demo_records, start=1)
+    ]
+    for case in cases:
+        assert case["evaluation_mode"] == "recorded"
+        for finding in case["derived"]:
+            assert finding["rule_id"] not in ("R08-csom", "R11-otosclerosis")
+            assert "3 kHz" not in finding["fired_on"].get("approximation", "")
+
+
+def test_clinic_only_lists_and_links_these_cases_and_nothing_else(
+    projected, tmp_path, monkeypatch
+):
+    cases_dir = tmp_path / "cases"
+    cases_dir.mkdir()
+    monkeypatch.setattr(B, "CASES_DIR", cases_dir)
+    monkeypatch.setattr(B, "DATA_DIR", tmp_path)
+    (cases_dir / "index.json").write_text(json.dumps([{"case_id": "nhanes-1"}]))
+    for name in ("nhanes-1.json", "efp-001.json", "efp-099.json"):
+        (cases_dir / name).write_text("{}")
+    catalog = B.refreshed_catalog()
+    for disorder in catalog:
+        disorder["case_ids"], disorder["cases"] = ["nhanes-1"], [{"case_id": "nhanes-1"}]
+    (tmp_path / "disorders.json").write_text(json.dumps(catalog))
+
+    ids = {case["case_id"] for case in projected}
+    assert {entry["case_id"] for entry in B.merge_index(projected, clinic_only=True)} == ids
+    assert "nhanes-1" in {e["case_id"] for e in B.merge_index(projected)}
+
+    linked = {i for d in B.merge_disorders(projected, clinic_only=True) for i in d["case_ids"]}
+    assert linked <= ids
+
+    # efp-001 is rebuilt this run; efp-099 is left over from a larger earlier one.
+    assert [p.name for p in B.stale_case_files(projected)] == ["efp-099.json", "nhanes-1.json"]
+
+
 def test_canal_volume_rules_report_the_missing_range_rather_than_borrowing_one(projected):
     """The NHANES percentile bounds are a property of that survey's distribution.
     R02 and R03 record that they had no range rather than comparing against it."""

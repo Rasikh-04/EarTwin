@@ -18,27 +18,35 @@ written this way rather than as a chain of conditionals:
 
 Nothing here assigns a disorder from clinical judgement. Golden rule 2.
 
-Strict and approximate evaluation
----------------------------------
-`evaluate(..., approximate=False)` is the rule set exactly as docs/DISORDER_RULES.md
-states it. `approximate=True` adds a few clearly labelled demonstration paths for clinic
-records, each standing in for an input the Audimed form does not record:
+Evaluation modes: strict, recorded, approximate
+-----------------------------------------------
+`evaluate(..., mode="strict")` is the rule set exactly as docs/DISORDER_RULES.md states
+it. The other two modes add clearly labelled stand-in paths for clinic records, each
+standing in for an input the Audimed form does not record. The stand-ins come in two
+kinds, and the mode decides which may run:
 
-* R02 and R04 without a canal volume or a pressure: the clinic's tympanogram type label
-  plus an intact drum on otoscopy (R02), or the type C label alone (R04).
+Recorded stand-ins (modes "recorded" and "approximate"). The stand-in is an answer the
+clinic itself wrote on the form:
+
+* R02 without a canal volume: the clinic's type B tympanogram label plus an intact drum
+  seen on otoscopy.
+* R04 without a pressure: the clinic's type C tympanogram label.
+* R12 on an ear without a complete bone conduction audiogram: the loss type the clinic's
+  own audiologist recorded.
+
+Inferred stand-ins (mode "approximate" only). The stand-in is a guess this code makes:
+
 * R09 and R10 without a 3 kHz threshold: the notch evaluated at 4 and 6 kHz only.
 * R08 with no otorrhoea duration: a perforation now plus a history of a chronically
   discharging ear.
 * R11, whose 2 kHz bone conduction dip criterion has no verified source.
-* R12 on an ear without a complete bone conduction audiogram: the loss type the clinic's
-  own audiologist recorded on the form.
 
-Every finding produced on one of these paths carries `fired_on["approximation"]`, a plain
-statement of what was stood in for, and its confidence is at most "low" unless the
-input is a direct clinic record. A path that only runs approximately reports
-`APPROXIMATION_ONLY` as its reason in strict mode, so strict output never hides why a rule
-did not fire. Nothing in approximate mode is a reviewed clinical value; it exists so the
-clinic can see what the rule set could do with the data they hold.
+Every finding produced on a stand-in path carries `fired_on["approximation"]`, a plain
+statement of what was stood in for, at "low" confidence. A path the mode does not allow
+reports `APPROXIMATION_ONLY` (for R08 and R11) or its real missing input, so the output
+never hides why a rule did not fire. Nothing on a stand-in path is a reviewed clinical
+value; the paths exist so the clinic can see what the rule set could do with the data
+they hold. `approximate=True` is the older spelling of `mode="approximate"`.
 """
 
 from __future__ import annotations
@@ -72,9 +80,19 @@ UNIMPLEMENTED_RULES = {
     "R07-otomycosis": ("otoscopy_fungi",),
 }
 
-# Recorded as the missing reason, in strict mode, for a path that only runs under
-# approximate=True. See the module docstring.
+# Recorded as the missing reason for a rule that only runs on an inferred stand-in,
+# when the mode does not allow one. See the module docstring.
 APPROXIMATION_ONLY = "runs-only-in-demonstration-mode"
+
+# The evaluation modes, strictest first, and the stand-in kinds each one allows.
+MODES = ("strict", "recorded", "approximate")
+RECORDED = "recorded"
+INFERRED = "inferred"
+_ALLOWED_STAND_INS = {
+    "strict": frozenset(),
+    "recorded": frozenset({RECORDED}),
+    "approximate": frozenset({RECORDED, INFERRED}),
+}
 
 # Clinic loss-type labels as the Audimed form records them, mapped to the R12 outcome.
 LOSS_TYPES = ("conductive", "sensorineural", "mixed")
@@ -102,8 +120,11 @@ def _reflex_detected(ear):
     return None if reflex is None else reflex.get("detected")
 
 
-def _approximate(ctx) -> bool:
-    return bool(ctx.get("approximate")) and ctx.get("source") == "clinic"
+def _allows(ctx, kind: str) -> bool:
+    """Whether this evaluation may use a stand-in of the given kind. Clinic only."""
+    if ctx.get("source") != "clinic":
+        return False
+    return kind in _ALLOWED_STAND_INS[ctx.get("mode", "strict")]
 
 
 def _otalgia_here(ctx) -> bool | None:
@@ -157,7 +178,7 @@ def r02_ome(ear, ctx):
     perforation = ear["otoscopy"]["possible_perforation"]
     bounds = ctx["canal_volume_bounds"]
 
-    if volume is None and _approximate(ctx):
+    if volume is None and _allows(ctx, RECORDED):
         return _r02_clinic_approximation(ear, ctx, tymp_type)
 
     missing = []
@@ -277,7 +298,7 @@ def r04_etd(ear, ctx):
     finding, not a disorder: negative middle ear pressure is common and often transient."""
     tymp_type = _tymp(ear, "type")
     pressure = _tymp(ear, "peak_pressure_dapa")
-    if pressure is None and tymp_type is not None and _approximate(ctx):
+    if pressure is None and tymp_type is not None and _allows(ctx, RECORDED):
         if tymp_type != "C":
             return None
         return Fired(
@@ -310,9 +331,9 @@ def r04_etd(ear, ctx):
 
 
 def _notch_or_partial(ear, ctx) -> tuple[bool | None, str | None]:
-    """The ear's notch, or under approximate mode the 4-and-6-kHz-only notch, with the
+    """The ear's notch, or in approximate mode the 4-and-6-kHz-only notch, with the
     approximation statement when the partial one was used."""
-    if ear["notch"] is not None or not _approximate(ctx):
+    if ear["notch"] is not None or not _allows(ctx, INFERRED):
         return ear["notch"], None
     partial = notch_without_3k(ear.get("air_conduction_db") or {})
     if partial is None:
@@ -453,7 +474,7 @@ def r08_csom(ear, ctx):
     "keeps draining" (MedlinePlus, chronic ear infection) are read from the history field
     "yes (discharging ear)" rather than measured.
     """
-    if not _approximate(ctx):
+    if not _allows(ctx, INFERRED):
         return Insufficient("R08-csom", [APPROXIMATION_ONLY])
     chronic = ctx.get("history_chronic_infection")
     otoscopy = ear.get("otoscopy") or {}
@@ -490,7 +511,7 @@ def r11_otosclerosis(ear, ctx):
     """Significant air-bone gap, a bone conduction dip at 2 kHz, a type A or As
     tympanogram and absent acoustic reflexes. Approximate only: the dip criterion has
     no verified source (thresholds.CARHART_DIP_DB)."""
-    if not _approximate(ctx):
+    if not _allows(ctx, INFERRED):
         return Insufficient("R11-otosclerosis", [APPROXIMATION_ONLY])
     gap = _significant_gap(ear)
     bone = ear.get("bone_conduction_db") or {}
@@ -536,7 +557,7 @@ def r12_loss_type(ear, ctx):
     """Conductive, sensorineural or mixed, from the air-bone gap and bone conduction.
 
     Normal hearing (PTA4 below the WHO 20 dB boundary) produces no finding. When the
-    bone conduction audiogram is incomplete, approximate mode falls back on the loss
+    bone conduction audiogram is incomplete, recorded and approximate modes fall back on the loss
     type the clinic's audiologist recorded on the form, which is a professional's
     recorded conclusion, not ours, and the finding says which path it came from.
     """
@@ -579,7 +600,7 @@ def r12_loss_type(ear, ctx):
              T.AIR_BONE_GAP_MIN_FREQUENCIES.as_provenance(), T.BONE_NORMAL_DB.as_provenance()],
         )
 
-    if _approximate(ctx) and recorded in LOSS_TYPES:
+    if _allows(ctx, RECORDED) and recorded in LOSS_TYPES:
         rule_id, disorder_id = R12_RULE_FOR[recorded]
         return Fired(
             rule_id, disorder_id, "low",
@@ -686,8 +707,12 @@ def evaluate(
     source: str = "nhanes",
     side: str | None = None,
     approximate: bool = False,
+    mode: str | None = None,
 ) -> tuple[list[Fired], list[Insufficient]]:
     """Run every rule the given source may run against one ear.
+
+    `mode` is one of MODES (see the module docstring). Left unset, it is "approximate"
+    when `approximate` is true and "strict" otherwise.
 
     A rule the source gate excludes is not evaluated and not recorded as missing an
     input, because nothing was missing: it does not apply here. Its disorder is still
@@ -696,7 +721,8 @@ def evaluate(
     """
     fired: list[Fired] = []
     insufficient: list[Insufficient] = []
-    ctx = {**ctx, "source": source, "side": side, "approximate": approximate}
+    mode = resolve_mode(mode, approximate)
+    ctx = {**ctx, "source": source, "side": side, "mode": mode}
 
     for _, rule, sources in IMPLEMENTED_RULES:
         if source not in sources:
@@ -709,6 +735,17 @@ def evaluate(
 
     insufficient.extend(unevaluable(ear, ctx))
     return fired, insufficient
+
+
+def resolve_mode(mode: str | None, approximate: bool = False) -> str:
+    """The evaluation mode, from the explicit mode or the older approximate flag."""
+    if mode is None:
+        return "approximate" if approximate else "strict"
+    if mode not in MODES:
+        raise ValueError(f"unknown evaluation mode {mode!r}; expected one of {MODES}")
+    if approximate and mode != "approximate":
+        raise ValueError(f"approximate=True contradicts mode={mode!r}")
+    return mode
 
 
 def _has_input(ear: dict, ctx: dict, name: str) -> bool:

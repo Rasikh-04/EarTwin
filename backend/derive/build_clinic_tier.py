@@ -75,7 +75,7 @@ from nhanes_measurements import (
     mean_of,
     notch,
 )
-from rule_engine import evaluate
+from rule_engine import MODES, evaluate, resolve_mode
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = ROOT / "frontend/public/data"
@@ -194,8 +194,15 @@ def ear_block(raw: dict) -> dict:
 
 
 def build_case(
-    record: dict, case_id: str, source_dataset: str, approximate: bool = False
+    record: dict,
+    case_id: str,
+    source_dataset: str,
+    approximate: bool = False,
+    mode: str | None = None,
 ) -> dict:
+    """One public clinic case. `mode` is a rule_engine.MODES entry; `approximate=True`
+    is the older spelling of mode="approximate"."""
+    mode = resolve_mode(mode, approximate)
     identity = record.get("identity") or {}
     age = years_between(identity.get("date_of_birth"), record.get("exam_date"))
     history = record.get("history") or {}
@@ -223,7 +230,7 @@ def build_case(
     derived, insufficient = [], []
     for side in ("right", "left"):
         fired, missing = evaluate(
-            measurements[side], ctx, source="clinic", side=side, approximate=approximate
+            measurements[side], ctx, source="clinic", side=side, mode=mode
         )
         for result in fired:
             derived.append({
@@ -253,7 +260,7 @@ def build_case(
         "derived": derived,
         "insufficient_input": insufficient,
         "structure_mappings": [],
-        "evaluation_mode": "approximate" if approximate else "strict",
+        "evaluation_mode": mode,
         "review_status": "pending",
     }
 
@@ -278,10 +285,14 @@ def assert_deidentified(case: dict) -> None:
             )
 
 
-def merge_index(cases: list[dict]) -> list[dict]:
-    """Add the clinic cases to the existing index without rebuilding the NHANES half."""
+def merge_index(cases: list[dict], clinic_only: bool = False) -> list[dict]:
+    """Add the clinic cases to the existing index without rebuilding the NHANES half.
+
+    With `clinic_only` the index is these cases and nothing else: no NHANES case and no
+    clinic case left over from an earlier, larger run.
+    """
     index_path = CASES_DIR / "index.json"
-    index = json.loads(index_path.read_text()) if index_path.exists() else []
+    index = json.loads(index_path.read_text()) if index_path.exists() and not clinic_only else []
     entries = {entry["case_id"]: entry for entry in index}
     for case in cases:
         entries[case["case_id"]] = {
@@ -299,15 +310,18 @@ def merge_index(cases: list[dict]) -> list[dict]:
     return [entries[key] for key in sorted(entries)]
 
 
-def refreshed_catalog() -> list[dict]:
+def refreshed_catalog(keep_links: bool = True) -> list[dict]:
     """The disorder catalog rebuilt from the contract fixture, keeping existing case links.
 
     The published `disorders.json` carries the NHANES case links the public build made,
     and that build needs the raw NHANES files, so it cannot be rerun everywhere. The
-    anatomy, sources and new disorders come from the fixture; the links are carried over.
+    anatomy, sources and new disorders come from the fixture; the links are carried over
+    unless `keep_links` is false, which starts every disorder with no cases.
     """
     published_path = DATA_DIR / "disorders.json"
-    published = json.loads(published_path.read_text()) if published_path.exists() else []
+    published = (
+        json.loads(published_path.read_text()) if published_path.exists() and keep_links else []
+    )
     links = {d["disorder_id"]: (d.get("case_ids", []), d.get("cases", [])) for d in published}
     disorders = build_disorders()
     for disorder in disorders:
@@ -317,9 +331,10 @@ def refreshed_catalog() -> list[dict]:
     return disorders
 
 
-def merge_disorders(cases: list[dict]) -> list[dict]:
-    """Link each clinic case from the disorders its rules fired on."""
-    disorders = refreshed_catalog()
+def merge_disorders(cases: list[dict], clinic_only: bool = False) -> list[dict]:
+    """Link each clinic case from the disorders its rules fired on. With `clinic_only`,
+    these cases are the only links."""
+    disorders = refreshed_catalog(keep_links=not clinic_only)
     by_id = {d["disorder_id"]: d for d in disorders}
 
     for case in cases:
@@ -336,6 +351,15 @@ def merge_disorders(cases: list[dict]) -> list[dict]:
     return disorders
 
 
+def stale_case_files(cases: list[dict]) -> list[Path]:
+    """Published case files that a clinic-only build leaves unlisted: every NHANES case,
+    and any clinic case from an earlier run that this export no longer produces. The
+    frontend builds a page for every file in the cases folder, so an unlisted file would
+    still be reachable by address."""
+    keep = {f"{case['case_id']}.json" for case in cases} | {"index.json"}
+    return sorted(path for path in CASES_DIR.glob("*.json") if path.name not in keep)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -348,11 +372,28 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true",
                         help="project and report, write nothing")
     parser.add_argument(
+        "--mode", choices=MODES, default=None,
+        help="strict: the rules as written. recorded: also the stand-ins that rest on an "
+             "answer the clinic recorded (R02 type B with an intact drum, R04 type C, "
+             "R12 the audiologist's loss type). approximate: also the inferred stand-ins "
+             "(R08, R11, the 4 and 6 kHz notch). See the rule_engine module docstring. "
+             "Every stand-in finding says what it stood in for. Default strict.",
+    )
+    parser.add_argument(
         "--approximate", action="store_true",
-        help="also run the labelled demonstration paths (rule_engine module docstring); "
-             "every finding they produce says what was approximated",
+        help="the older spelling of --mode approximate",
+    )
+    parser.add_argument(
+        "--clinic-only", action="store_true",
+        help="publish these clinic cases and nothing else: remove every other case file "
+             "from the published cases folder and every other case from the index and "
+             "the disorder links. The NHANES cases can be rebuilt with build_public_tier.py.",
     )
     args = parser.parse_args()
+    try:
+        mode = resolve_mode(args.mode, args.approximate)
+    except ValueError as error:
+        fail(str(error))
 
     identities_out = args.identities_out.expanduser().resolve()
     if identities_out.is_relative_to(ROOT):
@@ -374,7 +415,7 @@ def main() -> int:
     cases, identities = [], {}
     for position, record in enumerate(sorted(records, key=lambda r: str(r["record_id"])), start=1):
         case_id = f"{CASE_ID_PREFIX}-{position:03d}"
-        case = build_case(record, case_id, source_dataset, approximate=args.approximate)
+        case = build_case(record, case_id, source_dataset, mode=mode)
         assert_deidentified(case)
         cases.append(case)
         identities[case_id] = identity_entry(record, case_id)
@@ -384,18 +425,25 @@ def main() -> int:
             f"{len(case['derived'])} finding(s), {len(case['insufficient_input'])} unevaluable"
         )
 
-    disorders = merge_disorders(cases)
+    disorders = merge_disorders(cases, clinic_only=args.clinic_only)
     disorders_by_id = {d["disorder_id"]: d for d in disorders}
     for case in cases:
         case["structure_mappings"] = structure_mappings(case, disorders_by_id)
 
+    stale = stale_case_files(cases) if args.clinic_only else []
+
     if args.dry_run:
-        print(f"\ndry run: {len(cases)} case(s) projected, nothing written")
+        print(f"\ndry run: {len(cases)} case(s) projected in {mode} mode, nothing written")
+        if stale:
+            print(f"--clinic-only would remove {len(stale)} other case file(s)")
         return 0
 
     for case in cases:
         (CASES_DIR / f"{case['case_id']}.json").write_text(json.dumps(case, indent=2) + "\n")
-    (CASES_DIR / "index.json").write_text(json.dumps(merge_index(cases), indent=2) + "\n")
+    for path in stale:
+        path.unlink()
+    index = merge_index(cases, clinic_only=args.clinic_only)
+    (CASES_DIR / "index.json").write_text(json.dumps(index, indent=2) + "\n")
     (DATA_DIR / "disorders.json").write_text(json.dumps(disorders, indent=2) + "\n")
     # The frontend looks rules up by id, so the catalog it reads must carry the rules
     # these cases were derived with.
@@ -405,7 +453,9 @@ def main() -> int:
     identities_out.write_text(json.dumps(identities, indent=2) + "\n")
     identities_out.chmod(0o600)
 
-    print(f"\nwrote {len(cases)} case file(s) and the index to {CASES_DIR}")
+    print(f"\nwrote {len(cases)} case file(s), {mode} mode, and the index to {CASES_DIR}")
+    if stale:
+        print(f"removed {len(stale)} other case file(s): the site now lists clinic cases only")
     print(f"wrote the identity table to {identities_out} (mode 600, outside the repo)")
     print("\nnext:")
     print(f"  python backend/derive/build_identity_blob.py --identities {identities_out} \\")

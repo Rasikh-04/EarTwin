@@ -448,9 +448,10 @@
     "evaluation_mode": {
       "enum": [
         "strict",
+        "recorded",
         "approximate"
       ],
-      "description": "Clinic cases only. 'approximate' means the labelled demonstration paths in backend/derive/rule_engine.py ran; each finding from one carries fired_on.approximation."
+      "description": "Clinic cases only. 'recorded' means the stand-in paths that rest on an answer the clinic recorded ran (R02 type B with an intact drum, R04 type C, R12 the audiologist's loss type); 'approximate' adds the inferred stand-ins (R08, R11, the 4 and 6 kHz notch). See backend/derive/rule_engine.py. Each finding from a stand-in path carries fired_on.approximation."
     },
     "review_status": {
       "enum": [

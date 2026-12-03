@@ -518,6 +518,65 @@ def test_nhanes_evaluation_is_unchanged_by_approximate_mode():
     assert [i.rule_id for i in strict[1]] == [i.rule_id for i in approx[1]]
 
 
+def recorded(ear_block, side="right", **ctx_overrides):
+    return R.evaluate(ear_block, ctx(**ctx_overrides), source="clinic", side=side,
+                      mode="recorded")
+
+
+def test_recorded_mode_runs_the_stand_ins_built_on_the_clinics_own_answers():
+    """The middle mode: the clinic's type B and type C labels and the audiologist's
+    recorded loss type may stand in, each labelled and at low confidence."""
+    type_b = clinic_ear(tympanogram={"type": "B", "canal_volume_cm3": None,
+                                     "peak_pressure_dapa": None})
+    type_c = clinic_ear(tympanogram={"type": "C", "canal_volume_cm3": None,
+                                     "peak_pressure_dapa": None})
+    no_bone = clinic_ear(bone_conduction_db=None, air_bone_gap_db=None, pta4_db=50.0)
+    no_bone["clinic_record"] = {"loss_type": "sensorineural", "provenance": "test"}
+
+    for subject, rule_id, path in ((type_b, "R02-ome", "clinic-type-b-intact-drum"),
+                                   (type_c, "R04-etd", "clinic-type-c-label"),
+                                   (no_bone, "R12-sensorineural", "clinic-recorded")):
+        finding = next(f for f in recorded(subject)[0] if f.rule_id == rule_id)
+        assert finding.fired_on["path"] == path
+        assert finding.confidence == "low" and finding.fired_on["approximation"]
+
+
+def test_recorded_mode_leaves_out_the_inferred_stand_ins():
+    """R08's history-based duration, R11's unverified dip and the 4-and-6-kHz notch
+    are this code's guesses, not the clinic's answers, so the middle mode refuses them
+    and says why."""
+    holed = clinic_ear(otoscopy={"possible_perforation": True})
+    result = recorded(holed, history_chronic_infection=True)
+    assert "R08-csom" not in fired_ids(result)
+    assert missing_for(result, "R08-csom") == [R.APPROXIMATION_ONLY]
+    assert missing_for(result, "R11-otosclerosis") == [R.APPROXIMATION_ONLY]
+
+    notched = clinic_ear(
+        air_conduction_db={"500": 10.0, "1000": 10.0, "2000": 10.0, "3000": None,
+                           "4000": 35.0, "6000": 25.0, "8000": 15.0},
+        notch=None,
+    )
+    assert "R09-nihl" not in fired_ids(recorded(notched, history_noise_exposure=True))
+    assert "R09-nihl" in fired_ids(clinic(notched, True, history_noise_exposure=True))
+
+
+def test_recorded_mode_does_not_change_nhanes_evaluation():
+    subject = ear(tympanogram={"type": "C", "peak_pressure_dapa": None})
+    strict = R.evaluate(subject, ctx(), source="nhanes")
+    middle = R.evaluate(subject, ctx(), source="nhanes", mode="recorded")
+    assert fired_ids(strict) == fired_ids(middle)
+
+
+def test_the_mode_is_resolved_from_either_spelling_and_never_guessed():
+    assert R.resolve_mode(None) == "strict"
+    assert R.resolve_mode(None, approximate=True) == "approximate"
+    assert R.resolve_mode("recorded") == "recorded"
+    with pytest.raises(ValueError):
+        R.resolve_mode("lenient")
+    with pytest.raises(ValueError):
+        R.resolve_mode("strict", approximate=True)
+
+
 def test_the_engines_source_gate_matches_the_rule_catalog():
     """Two declarations of the same fact: the engine decides what runs, the catalog
     is what the validator checks against. If they drift, a rule fires on a source the
