@@ -80,6 +80,17 @@ export function CaseWorkspace({ case_, structures, rules, disorders }: Props) {
         </div>
       </header>
 
+      {case_.evaluation_mode === "recorded" && (
+        <p className={styles.demoMode} role="note">
+          <strong>Clinic-recorded mode.</strong> Where the clinic form lacks a measurement
+          (canal volume, middle ear pressure, a complete bone conduction audiogram), a finding
+          may rest on an answer the clinic itself recorded instead: the tympanogram type or
+          the audiologist&apos;s loss type. Each one says what it stood in for. Guesses that
+          rest on nothing the clinic recorded are left out. None has been reviewed by an
+          audiologist.
+        </p>
+      )}
+
       {case_.evaluation_mode === "approximate" && (
         <p className={styles.demoMode} role="note">
           <strong>Demonstration mode.</strong> Some findings on this case stand in for

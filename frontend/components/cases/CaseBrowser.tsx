@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 
-import type { CaseSummary, WhoGrade } from "@/lib/types";
+import type { CaseSource, CaseSummary, WhoGrade } from "@/lib/types";
 import { GradeChip } from "@/components/evidence/GradeChip";
 import styles from "./CaseBrowser.module.css";
 
@@ -20,6 +20,8 @@ const PAGE_SIZE = 60;
 const ALL = "__all__";
 const NONE = "__none__";
 
+const SOURCE_LABELS: Record<CaseSource, string> = { nhanes: "NHANES", clinic: "Clinic" };
+
 /**
  * The filter lives in the URL rather than in component state, because it is
  * linked to from outside: the disorder catalog points here with ?disorder=<id>.
@@ -33,7 +35,15 @@ export function CaseBrowser({ cases, disorderNames }: Props) {
 
   const [limit, setLimit] = useState(PAGE_SIZE);
   const disorderFilter = searchParams.get("disorder") ?? ALL;
-  const sourceFilter = searchParams.get("source") ?? ALL;
+  // The sources actually published. A clinic-only build has one, and a filter with a
+  // single choice is noise, so it is shown only when there is something to choose.
+  const sources = useMemo(
+    () => [...new Set(cases.map((c) => c.source))].sort() as CaseSource[],
+    [cases],
+  );
+  // A ?source= left over from a link made when there were two sources must not hide
+  // every case behind a filter that is no longer on screen.
+  const sourceFilter = sources.length > 1 ? (searchParams.get("source") ?? ALL) : ALL;
 
   const setFilter = useCallback(
     (key: string, value: string) => {
@@ -93,17 +103,22 @@ export function CaseBrowser({ cases, disorderNames }: Props) {
             ))}
           </select>
         </label>
-        <label className={styles.filter}>
-          <span>Source</span>
-          <select
-            value={sourceFilter}
-            onChange={(e) => setFilter("source", e.target.value)}
-          >
-            <option value={ALL}>All</option>
-            <option value="nhanes">NHANES</option>
-            <option value="clinic">Clinic</option>
-          </select>
-        </label>
+        {sources.length > 1 && (
+          <label className={styles.filter}>
+            <span>Source</span>
+            <select
+              value={sourceFilter}
+              onChange={(e) => setFilter("source", e.target.value)}
+            >
+              <option value={ALL}>All</option>
+              {sources.map((source) => (
+                <option key={source} value={source}>
+                  {SOURCE_LABELS[source] ?? source}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <span className={styles.count}>
           {Math.min(limit, visible.length)} shown &middot; {visible.length} of{" "}
           {cases.length}
