@@ -393,6 +393,6 @@
       "notes": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
     }
   ],
-  "evaluation_mode": "strict",
+  "evaluation_mode": "recorded",
   "review_status": "pending"
 }

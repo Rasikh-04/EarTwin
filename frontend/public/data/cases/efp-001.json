@@ -439,6 +439,6 @@
       "notes": "CDC, Types of hearing loss: 'a problem in the way the inner ear or hearing nerve works'; MedlinePlus, Hearing loss: hair cells 'in the inner ear'. The atlas draws no hearing nerve, so the cochlea carries the highlight. TODO(ent-review)"
     }
   ],
-  "evaluation_mode": "strict",
+  "evaluation_mode": "recorded",
   "review_status": "pending"
 }
