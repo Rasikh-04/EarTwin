@@ -71,28 +71,34 @@ On the clinic records:
   `AIR_BONE_GAP_MIN_FREQUENCIES` (2), `BONE_NORMAL_DB` (20, the WHO air conduction boundary
   borrowed by analogy), and `CARHART_DIP_DB` (10, NEEDS_SOURCE).
 
-### Strict and demonstration modes
+### Strict, recorded and demonstration modes
 
-`evaluate(ear, ctx, source, side, approximate)`. Strict is the rule set as written.
-`build_clinic_tier.py --approximate` adds labelled stand-ins for inputs the Audimed form lacks:
+`evaluate(ear, ctx, source, side, mode=...)`, with `mode` one of `rule_engine.MODES`:
+`strict`, `recorded`, `approximate`. `approximate=True` is the older spelling of
+`mode="approximate"`. Strict is the rule set as written. The other two add labelled stand-ins
+for inputs the Audimed form lacks, and each stand-in is one of two kinds:
 
-| Rule | Stands in for | With |
-|---|---|---|
-| R02 | canal volume | type B plus an intact drum on otoscopy and no perforation code |
-| R04 | peak pressure | the type C label (Jerger defines type C by a negative peak) |
-| R08 | otorrhoea duration | history "yes (discharging ear)" plus a perforation now |
-| R09, R10 | 3 kHz | the Coles notch looked for at 4 and 6 kHz (`nhanes_measurements.notch_without_3k`) |
-| R11 | a verified Carhart notch source | a provisional 10 dB bone conduction dip at 2 kHz |
-| R12 | a complete bone conduction audiogram | the loss type the clinic audiologist recorded |
+| Rule | Stands in for | With | Kind (modes) |
+|---|---|---|---|
+| R02 | canal volume | type B plus an intact drum on otoscopy and no perforation code | recorded (recorded, approximate) |
+| R04 | peak pressure | the type C label (Jerger defines type C by a negative peak) | recorded (recorded, approximate) |
+| R12 | a complete bone conduction audiogram | the loss type the clinic audiologist recorded | recorded (recorded, approximate) |
+| R08 | otorrhoea duration | history "yes (discharging ear)" plus a perforation now | inferred (approximate) |
+| R09, R10 | 3 kHz | the Coles notch looked for at 4 and 6 kHz (`nhanes_measurements.notch_without_3k`) | inferred (approximate) |
+| R11 | a verified Carhart notch source | a provisional 10 dB bone conduction dip at 2 kHz | inferred (approximate) |
+
+A recorded stand-in rests on an answer the clinic itself wrote down; an inferred one is this
+code's own guess. On 2026-12-03 the user chose **recorded** as the mode to show the clinic,
+the middle ground between the two.
 
 How the modes are kept honest:
 
 - **Every approximated finding is labelled.** It carries `fired_on.approximation` (a sentence)
   at low confidence, and the case carries `evaluation_mode`.
-- **Strict mode states its reason.** R08 and R11 record `runs-only-in-demonstration-mode`, so
-  absence never reads as a negative finding.
-- **NHANES is unaffected.** The demonstration paths are gated on `source == "clinic"`, and a
-  test asserts NHANES evaluation is identical in both modes.
+- **A refused path states its reason.** Outside approximate mode R08 and R11 record
+  `runs-only-in-demonstration-mode`, so absence never reads as a negative finding.
+- **NHANES is unaffected.** The stand-in paths are gated on `source == "clinic"`, and tests
+  assert NHANES evaluation is identical in every mode.
 
 ### Anatomy links (`contract/fixtures/disorders.json`)
 
@@ -129,7 +135,13 @@ These sources cite the anatomy, not any rule's numbers. Every record stays
 
 ### Clinic build (`backend/derive/build_clinic_tier.py`)
 
-- `--approximate` flag; each case records `evaluation_mode`.
+- `--mode {strict,recorded,approximate}` (default strict; `--approximate` is the older
+  spelling); each case records `evaluation_mode`.
+- `--clinic-only` publishes the clinic cases and nothing else. It removes every other case file
+  from `frontend/public/data/cases` (the NHANES cases, and clinic cases left from an earlier,
+  larger run), rebuilds the index from these cases alone and starts the disorder links fresh.
+  The site builds a page for every file in that folder, which is why the files go rather than
+  only the index entries. `build_public_tier.py` can put the NHANES cases back.
 - Passes `side` and the new history fields into the rules.
 - `refreshed_catalog()` rebuilds the published `disorders.json` from the fixture while keeping
   existing case links. The public NHANES build needs raw NHANES files that are not in the repo,
@@ -150,7 +162,13 @@ These sources cite the anatomy, not any rule's numbers. Every record stays
 
 ### Frontend
 
-- Cases in demonstration mode show a banner.
+- Cases in recorded or demonstration mode show a banner that says which.
+- The case list shows the Source filter only when more than one source is published.
+- **Colour key (2026-12-03).** Each ear part has its own colour, from one table in
+  `lib/atlas.ts` (`PART_KEY`) that both colours the meshes and draws the key under the 3D
+  viewer (`components/atlas/AtlasKey.tsx`). Red is reserved for "affected": no part colour is
+  red, pink or orange. Primary structures are deep red, and secondary ones ("possibly
+  affected", such as the whole outer and middle ear for a conductive loss) are light red.
 - Each approximated finding shows an "Approximation:" note.
 - `Case.evaluation_mode` is added to `lib/types.ts`.
 - Typecheck, lint (one old warning) and the 21 vitest tests pass.
@@ -164,6 +182,7 @@ These sources cite the anatomy, not any rule's numbers. Every record stays
 |---|---|---|
 | Before this branch | 130 | 130 (all R03) |
 | Strict | 1,764 | 1,764 |
+| Recorded (2026-12-03) | 2,543 | 2,543 |
 | Demonstration | 2,566 | 2,566 |
 
 **Agreement with the clinic.** R12's computed type agrees with the audiologist's recorded type
@@ -181,18 +200,20 @@ sensorineural (282 ears). That is the air-bone gap threshold question, now measu
 
 **Findings per rule (ears):**
 
-| Rule | Strict | Demonstration |
-|---|---|---|
-| R12-sensorineural | 1,392 | 2,683 |
-| R12-mixed | 1,136 | 1,205 |
-| R12-conductive | 543 | 591 |
-| R03 | 212 | 212 |
-| R02 | none | 683 |
-| R04 | none | 639 |
-| R10 | none | 196 |
-| R08 | none | 111 |
-| R09 | none | 53 |
-| R11 | none | 41 |
+| Rule | Strict | Recorded | Demonstration |
+|---|---|---|---|
+| R12-sensorineural | 1,392 | 2,683 | 2,683 |
+| R12-mixed | 1,136 | 1,205 | 1,205 |
+| R12-conductive | 543 | 591 | 591 |
+| R03 | 212 | 212 | 212 |
+| R02 | none | 683 | 683 |
+| R04 | none | 639 | 639 |
+| R10 | none | none | 196 |
+| R08 | none | none | 111 |
+| R09 | none | none | 53 |
+| R11 | none | none | 41 |
+
+The recorded run also has R05 on 8 ears and R06 on 2; the earlier runs did not tabulate them.
 
 ## Handling the clinic data
 
@@ -201,7 +222,9 @@ sensorineural (282 ears). That is the air-bone gap threshold question, now measu
 - **Real cases are built in a separate throwaway git worktree, never in the main checkout.**
   `build_clinic_tier.py` writes case files into `frontend/public/data/cases`. Only the two
   synthetic demo records (`efp-001`, `efp-002`, from
-  `backend/derive/fixtures/clinic-demo-export.json`, built in strict mode) are committed.
+  `backend/derive/fixtures/clinic-demo-export.json`) are committed. Since 2026-12-03 they are
+  built with `--mode recorded --clinic-only`, so the committed site lists them and nothing
+  else; the NHANES case files are no longer published.
 - **The identity table** (names and contacts) is written outside the repo with mode 600. It
   only becomes the encrypted identity blob through `build_identity_blob.py`.
 - **Report counts, never individual patients,** when discussing the data.
@@ -235,6 +258,6 @@ python -m pytest                         # backend tests (pandas, jsonschema, py
 python contract/validate.py              # contract gate
 python backend/audimed/to_export.py --rows <private>/patients.sql --as-of 2026-11-03 --out <private>/clinic-export.json
 python backend/derive/build_clinic_tier.py --export <private>/clinic-export.json \
-    --identities-out <private>/identities.json --approximate     # in the throwaway worktree only
+    --identities-out <private>/identities.json --mode recorded --clinic-only   # in the throwaway worktree only
 cd frontend && npm ci && npm run typecheck && npm test && npx next dev
 ```

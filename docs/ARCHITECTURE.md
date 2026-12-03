@@ -26,6 +26,8 @@ Every case in the app is real. There are two sources and two audiences, and the 
 
 The clinical picture of every case is public. The name attached to it is not. The identified records are access-controlled, not deleted.
 
+**Published sources (2026-12-03).** The site now publishes clinic cases only: `build_clinic_tier.py --clinic-only` removes the NHANES cases from `/public/data/cases`, and the case list hides its Source filter while there is one source. The NHANES pipeline is unchanged and `build_public_tier.py` can publish those cases again.
+
 **Identity resolution.** One Next.js Route Handler, `app/api/identity/[case_id]/route.ts`, is the only code in the app that knows identities exist. It checks the session cookie, and only then decrypts the identity blob from `EARTWIN_IDENTITY_BLOB` using `EARTWIN_IDENTITY_KEY`, both environment variables set at deploy time. It returns the identity fields for one case ID. It never returns a list, and it never runs at build time.
 
 That handler is the single seam. If the identity set outgrows an environment variable, swap that one file for a database query and nothing else in the app changes. No user table, no ORM, no migrations, matching BrainTwin's no-database posture.

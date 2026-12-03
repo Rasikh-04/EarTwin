@@ -34,26 +34,33 @@ Four fields carry most of the weight.
 
 **`citations`** is never empty. A rule with no source carries the literal string `NEEDS_SOURCE` and does not ship until it is resolved.
 
-## Strict and demonstration modes (added 2026-11-30)
+## Strict, recorded and demonstration modes (added 2026-11-30, recorded mode 2026-12-03)
 
-The clinic build has two modes. **Strict** (the default) is this document exactly. **Demonstration**
-(`build_clinic_tier.py --approximate`) adds a few labelled stand-ins for things the Audimed
-form does not record, so the clinic can see what the rule set could do with the data it already
-holds. It is a proposal to the clinic, not a reviewed result.
+The clinic build has three modes, chosen with `build_clinic_tier.py --mode`:
 
-| Rule | Stands in for | With | Confidence |
-|---|---|---|---|
-| R02 | canal volume | intact drum on otoscopy and no "perforation" tympanogram code | low |
-| R04 | peak pressure | the type C label itself, which Jerger defines by a negative peak | low |
-| R08 | otorrhoea duration | history field "yes (discharging ear)" | low |
-| R09, R10 | 3 kHz threshold | the Coles notch looked for at 4 and 6 kHz only | low |
-| R11 | a verified Carhart notch source | a provisional 10 dB dip at 2 kHz in bone conduction | low |
-| R12 | a complete bone conduction audiogram | the loss type the clinic's audiologist recorded | low |
+- **Strict** (the default) is this document exactly.
+- **Recorded** adds only the stand-ins that rest on an answer the clinic itself wrote on the
+  form: its tympanogram type label and its audiologist's loss type.
+- **Demonstration** (`--mode approximate`, or the older `--approximate`) also adds the stand-ins
+  that are this code's own inference.
+
+The stand-ins exist so the clinic can see what the rule set could do with the data it already
+holds. They are a proposal to the clinic, not a reviewed result.
+
+| Rule | Stands in for | With | Kind | Runs in | Confidence |
+|---|---|---|---|---|---|
+| R02 | canal volume | intact drum on otoscopy and no "perforation" tympanogram code | recorded | recorded, demonstration | low |
+| R04 | peak pressure | the type C label itself, which Jerger defines by a negative peak | recorded | recorded, demonstration | low |
+| R12 | a complete bone conduction audiogram | the loss type the clinic's audiologist recorded | recorded | recorded, demonstration | low |
+| R08 | otorrhoea duration | history field "yes (discharging ear)" | inferred | demonstration | low |
+| R09, R10 | 3 kHz threshold | the Coles notch looked for at 4 and 6 kHz only | inferred | demonstration | low |
+| R11 | a verified Carhart notch source | a provisional 10 dB dip at 2 kHz in bone conduction | inferred | demonstration | low |
 
 Every finding produced this way carries `fired_on.approximation`, a sentence saying what was
-stood in for, and the case carries `evaluation_mode: "approximate"`. The UI shows both. In strict
-mode R08 and R11 record `runs-only-in-demonstration-mode` as their reason, so nothing reads as a
-negative finding. NHANES evaluation is identical in both modes.
+stood in for, and the case carries `evaluation_mode` (`strict`, `recorded` or `approximate`).
+The UI shows both. Outside demonstration mode R08 and R11 record
+`runs-only-in-demonstration-mode` as their reason, so nothing reads as a negative finding.
+NHANES evaluation is identical in every mode.
 
 **Measured on the Audimed export (3,131 cases, as of 2026-11-03), counts only:**
 
@@ -61,6 +68,7 @@ negative finding. NHANES evaluation is identical in both modes.
 |---|---|---|
 | Before this change | 130 | 130 |
 | Strict | 1,764 | 1,764 |
+| Recorded (2026-12-03) | 2,543 | 2,543 |
 | Demonstration | 2,566 | 2,566 |
 
 R12's computed type agrees with the loss type the clinic's audiologist recorded on **2,480 of
