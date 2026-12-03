@@ -35,6 +35,7 @@ import {
 import { useTheme } from "@/components/ThemeProvider";
 import { useZoomModifier } from "@/lib/useZoomModifier";
 import type { LayerName, Side, Structure, StructureMapping } from "@/lib/types";
+import { AtlasKey } from "./AtlasKey";
 import { AtlasLayer, type HighlightRole, preloadCutawayLayers } from "./AtlasLayer";
 import { StructurePanel } from "./StructurePanel";
 import styles from "./AtlasViewer.module.css";
@@ -375,6 +376,11 @@ export function AtlasViewer({ structures, mappings = [], inspectedSide = null }:
           </div>
         )}
       </div>
+
+      <AtlasKey
+        affected={mappings.some((m) => m.role === "primary")}
+        possiblyAffected={mappings.some((m) => m.role === "secondary")}
+      />
     </div>
   );
 }

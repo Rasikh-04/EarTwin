@@ -226,22 +226,64 @@ export const VIEWER_LIGHTS = [
   { offset: [0.18, 0.62, -1.0], color: "#cfe0ff", role: "back" },
 ] as const;
 
-/** Material colours, resolved once rather than read from CSS per frame. */
+/**
+ * Material colours, resolved once rather than read from CSS per frame.
+ *
+ * Every part of the ear has its own colour so the parts read apart at a glance, and
+ * **red is reserved for "affected"**: no base colour is red, pink or orange, so a red
+ * surface always means a finding in this patient. Display choices, not anatomy.
+ */
 export const ATLAS_COLORS = {
   headShell: "#d8c3b4",
   headShellClipped: "#c9b3a3",
-  bone: "#e6ded0",
-  auricle: "#d9b7a7",
-  membrane: "#e8cfa0",
-  ossicle: "#efe6d2",
-  softTissue: "#dcc0b8",
-  nerve: "#e8dc8f",
-  highlightPrimary: "#e5484d",
-  highlightSecondary: "#f5a524",
+  // Cool grey rather than beige, so bone never reads as skin in the key or the model.
+  bone: "#c9ced3",
+  auricle: "#e2c9b0",
+  membrane: "#3d7cff",
+  malleus: "#f2c94c",
+  incus: "#4caf50",
+  stapes: "#ab47bc",
+  auditoryTube: "#8d6e63",
+  cochlea: "#26c6da",
+  vestibule: "#c0ca33",
+  // Near-white, as nerves are, and so the chorda tympani does not vanish against the
+  // gold malleus it passes.
+  nerve: "#f1f3f5",
+  // Affected structures. Primary: where the finding is. Secondary: the wider area a
+  // finding may involve (for example the whole outer and middle ear for a conductive
+  // loss, where the hearing test cannot say which part).
+  highlightPrimary: "#e0182d",
+  highlightSecondary: "#ff7a85",
   // Matches --color-select in the light theme, so a 3D selection and a UI
   // selection are visibly the same act.
   hover: "#0891b2",
 } as const;
+
+/**
+ * The colour key shown beside the 3D ear, in the order a reader meets the parts. Each
+ * entry names the structures it colours by id pattern, so `baseColorFor` and the key are
+ * one table and cannot disagree. Labels are the structure names in structures.json; the
+ * plain-English names in brackets are the ones MedlinePlus uses (eardrum, eustachian
+ * tube), cited in docs/DISORDER_RULES.md.
+ */
+export const PART_KEY: readonly { label: string; color: string; matches: RegExp }[] = [
+  { label: "Head surface", color: ATLAS_COLORS.headShell, matches: /^head-skin$/ },
+  {
+    label: "Auricle and ear canal",
+    color: ATLAS_COLORS.auricle,
+    // Every outer-ear part: the ear-* ids that are not a middle or inner ear structure.
+    matches: /^ear-[lr]-(?!tympanic|malleus|incus|stapes|auditory|chorda|cochlea|vestibul)/,
+  },
+  { label: "Tympanic membrane (eardrum)", color: ATLAS_COLORS.membrane, matches: /tympanic-membrane/ },
+  { label: "Malleus", color: ATLAS_COLORS.malleus, matches: /-malleus$/ },
+  { label: "Incus", color: ATLAS_COLORS.incus, matches: /-incus$/ },
+  { label: "Stapes", color: ATLAS_COLORS.stapes, matches: /-stapes$/ },
+  { label: "Auditory tube (eustachian tube)", color: ATLAS_COLORS.auditoryTube, matches: /auditory-tube/ },
+  { label: "Cochlea", color: ATLAS_COLORS.cochlea, matches: /-cochlea$/ },
+  { label: "Vestibule", color: ATLAS_COLORS.vestibule, matches: /-vestibule$/ },
+  { label: "Nerves", color: ATLAS_COLORS.nerve, matches: /nerve|chorda/ },
+  { label: "Temporal bone", color: ATLAS_COLORS.bone, matches: /^bone-/ },
+];
 
 /**
  * Tissue classes. Colour alone does not separate an ossicle from a nerve at
@@ -318,19 +360,9 @@ export function materialFor(structureId: string): THREE.MeshPhysicalMaterial {
   }
 }
 
-/** Which base colour a structure gets, from its id. Purely cosmetic. */
+/** Which base colour a structure gets, from its id, via the colour key. Purely cosmetic. */
 export function baseColorFor(structureId: string): string {
-  if (structureId === "head-skin") return ATLAS_COLORS.headShell;
-  if (structureId.startsWith("bone-")) return ATLAS_COLORS.bone;
-  if (structureId.includes("tympanic-membrane")) return ATLAS_COLORS.membrane;
-  if (/-(malleus|incus|stapes)/.test(structureId)) return ATLAS_COLORS.ossicle;
-  if (structureId.includes("nerve") || structureId.includes("chorda")) {
-    return ATLAS_COLORS.nerve;
-  }
-  if (structureId.includes("cochlea") || structureId.includes("vestibule")) {
-    return ATLAS_COLORS.softTissue;
-  }
-  return ATLAS_COLORS.auricle;
+  return PART_KEY.find((entry) => entry.matches.test(structureId))?.color ?? ATLAS_COLORS.auricle;
 }
 
 /** Side from a structure id, using the `ear-l-` / `ear-r-` / `bone-l-` convention. */

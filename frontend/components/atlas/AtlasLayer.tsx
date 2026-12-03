@@ -109,7 +109,10 @@ export function AtlasLayer({
 
       material.color.set(role ? highlightColor(role) : baseColorFor(structureId));
       material.emissive.set(role ? highlightColor(role) : "#000000");
-      material.emissiveIntensity = role ? 0.28 : 0;
+      // Affected structures glow a little so red still reads as red in the shadowed
+      // side of the cutaway; hover and selection stay subtler.
+      material.emissiveIntensity =
+        role === "primary" ? 0.5 : role === "secondary" ? 0.35 : role ? 0.28 : 0;
       material.transparent = ghost;
       material.opacity = dimmed ? 0.12 : ghost ? 0.22 : 1;
       // Opaque geometry always writes depth. Previously the head shell sat at
