@@ -10,6 +10,9 @@ import {
   isRuleBlocked,
 } from "@/lib/types";
 import { Citation } from "@/components/Citation";
+import { EditableText } from "@/components/edits/EditableText";
+import { disorderEditKey } from "@/lib/edits";
+import { rawValue, summariseFinding } from "@/lib/findingText";
 import styles from "./DerivedFindings.module.css";
 
 /**
@@ -17,7 +20,8 @@ import styles from "./DerivedFindings.module.css";
  * could not conclude and why.
  *
  * Golden rule 2: a disorder here exists because a rule fired on this case's own
- * measurements. `fired_on` shows the values it matched, so the decision is checkable
+ * measurements. Each card leads with what the record shows, in words (lib/findingText.ts),
+ * and keeps the raw `fired_on` under "Technical details", so the decision is checkable
  * without rerunning the pipeline. `insufficient_input` is rendered with the same
  * weight, because a rule that could not run is not the same as a negative finding.
  */
@@ -92,6 +96,7 @@ function FindingCard({
 }) {
   const [open, setOpen] = useState(false);
   const blocked = rule ? isRuleBlocked(rule) : false;
+  const summary = summariseFinding(finding, rule);
 
   return (
     <li
@@ -105,6 +110,7 @@ function FindingCard({
           className={styles.name}
           onClick={() => onSelect?.(selected ? null : finding.disorder_id)}
           aria-pressed={selected}
+          title="Highlight only this condition's parts on the 3D ear"
         >
           {disorder?.name ?? finding.disorder_id}
         </button>
@@ -114,11 +120,11 @@ function FindingCard({
         </span>
       </div>
 
-      {rule && <p className={styles.uiLabel}>{rule.ui_label}</p>}
+      <p className={styles.headline}>{summary.headline}</p>
 
-      {typeof finding.fired_on.approximation === "string" && (
+      {summary.standIn && (
         <p className={styles.approximation}>
-          <strong>Approximation:</strong> {finding.fired_on.approximation}
+          <strong>Stand-in.</strong> {summary.standIn}
         </p>
       )}
 
@@ -135,66 +141,100 @@ function FindingCard({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
-        {open ? "Hide" : "Show"} what it fired on
+        {open ? "Hide details" : "Show details"}
       </button>
 
       {open && (
         <div className={styles.detail}>
-          <dl className={styles.firedOn}>
-            {Object.entries(finding.fired_on).map(([key, value]) => (
-              <div key={key} className={styles.firedRow}>
-                <dt>{key.replaceAll("_", " ")}</dt>
-                <dd className="mono">{formatValue(value)}</dd>
-              </div>
-            ))}
-          </dl>
+          {summary.facts.length > 0 && (
+            <div className={styles.detailBlock}>
+              <span className={styles.detailLabel}>What the record shows</span>
+              <dl className={styles.facts}>
+                {summary.facts.map((fact) => (
+                  <div key={fact.label} className={styles.fact}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+
+          {disorder && (
+            <div className={styles.detailBlock}>
+              <span className={styles.detailLabel}>What this condition is</span>
+              <EditableText
+                editKey={disorderEditKey(disorder.disorder_id)}
+                original={disorder.description}
+                originalSource={disorder.description_source}
+                subject={`what ${disorder.name.toLowerCase()} is`}
+              />
+            </div>
+          )}
+
+          {rule?.caveat && (
+            <div className={styles.detailBlock}>
+              <span className={styles.detailLabel}>Limits of this finding</span>
+              <p className={styles.caveat}>{rule.caveat}</p>
+            </div>
+          )}
 
           {rule && (
-            <>
-              <p className={styles.logic}>
-                <span className={styles.detailLabel}>Logic</span>
-                <code>{rule.logic}</code>
-              </p>
-              {rule.caveat && (
-                <p className={styles.caveat}>
-                  <span className={styles.detailLabel}>Caveat</span>
-                  {rule.caveat}
-                </p>
-              )}
+            <div className={styles.detailBlock}>
+              <span className={styles.detailLabel}>Sources for the rule</span>
               <p className={styles.citations}>
-                <span className={styles.detailLabel}>Citations</span>
                 {rule.citations.map((c) => (
                   <Citation key={c} value={c} />
                 ))}
               </p>
-            </>
-          )}
-
-          {finding.thresholds_used && finding.thresholds_used.length > 0 && (
-            <div className={styles.thresholds}>
-              <span className={styles.detailLabel}>Thresholds compared against</span>
-              <ul>
-                {finding.thresholds_used.map((t) => (
-                  <li key={t.threshold}>
-                    <code>{t.threshold}</code>{" "}
-                    {t.value == null ? (
-                      <em className={styles.absent}>no value derived</em>
-                    ) : (
-                      <>
-                        = {t.value} {t.units}
-                      </>
-                    )}{" "}
-                    <span className={styles.basis} data-basis={t.basis}>
-                      {t.basis}
-                    </span>{" "}
-                    <Citation value={t.source} />
-                  </li>
-                ))}
-              </ul>
             </div>
           )}
 
-          <p className={styles.provenance}>{finding.provenance}</p>
+          <details className={styles.technical}>
+            <summary>Technical details</summary>
+            {rule && (
+              <p className={styles.logic}>
+                <span className={styles.detailLabel}>Rule {rule.rule_id}</span>
+                <code>{rule.logic}</code>
+              </p>
+            )}
+
+            {finding.thresholds_used && finding.thresholds_used.length > 0 && (
+              <div className={styles.thresholds}>
+                <span className={styles.detailLabel}>Thresholds compared against</span>
+                <ul>
+                  {finding.thresholds_used.map((t) => (
+                    <li key={t.threshold}>
+                      <code>{t.threshold}</code>{" "}
+                      {t.value == null ? (
+                        <em className={styles.absent}>no value derived</em>
+                      ) : (
+                        <>
+                          = {t.value} {t.units}
+                        </>
+                      )}{" "}
+                      <span className={styles.basis} data-basis={t.basis}>
+                        {t.basis}
+                      </span>{" "}
+                      <Citation value={t.source} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <span className={styles.detailLabel}>Values as stored</span>
+            <dl className={styles.firedOn}>
+              {Object.entries(finding.fired_on).map(([key, value]) => (
+                <div key={key} className={styles.firedRow}>
+                  <dt>{key.replaceAll("_", " ")}</dt>
+                  <dd className="mono">{rawValue(value)}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <p className={styles.provenance}>{finding.provenance}</p>
+          </details>
         </div>
       )}
     </li>
@@ -274,13 +314,6 @@ function InsufficientInputs({
       )}
     </section>
   );
-}
-
-function formatValue(value: unknown): string {
-  if (value == null) return "not measured";
-  if (Array.isArray(value)) return `[${value.map(formatValue).join(", ")}]`;
-  if (typeof value === "boolean") return value ? "true" : "false";
-  return String(value);
 }
 
 /** A case with no air-conduction thresholds on either ear, such as an infant tested

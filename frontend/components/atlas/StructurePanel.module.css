@@ -8,7 +8,7 @@
 }
 
 /* The name and the close button stay reachable however far the reader has
-   scrolled into the provenance. */
+   scrolled into the findings. */
 .head {
   position: sticky;
   top: 0;
@@ -23,14 +23,13 @@
 }
 
 .name {
-  font-size: var(--t-head);
+  font-size: var(--t-head-lg);
 }
 
-.id {
+.context {
   margin: 2px 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--t-fine);
-  color: var(--color-ink-faint);
+  font-size: var(--t-body);
+  color: var(--color-ink-muted);
 }
 
 .close {
@@ -48,7 +47,7 @@
 }
 
 .section {
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .label {
@@ -56,108 +55,210 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--color-ink-faint);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
-.body {
-  margin: 0 0 5px;
+.partOf {
+  margin: 8px 0 0;
   font-size: var(--t-body);
-  line-height: 1.5;
+  color: var(--color-ink-muted);
 }
 
-.pending {
+.notInvolved {
   margin: 0;
-  font-size: var(--t-ctl);
-  line-height: 1.45;
-  color: var(--color-pending);
-  background: var(--pending-soft);
-  border: 1px solid var(--pending-edge);
-  border-radius: var(--radius-sm);
-  padding: 7px 8px;
+  font-size: var(--t-body);
+  color: var(--color-ink-muted);
 }
 
-.pending code {
-  font-weight: 700;
-}
+/* --- one card per finding that involves this part ------------------------- */
 
-.mappings {
+.cards {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
+  gap: 10px;
+}
+
+.card {
+  display: grid;
   gap: 8px;
+  padding: 9px 10px 10px;
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-1);
 }
 
-.mapping {
-  border-left: 2px solid var(--color-line);
-  padding-left: 9px;
-}
-
-.mapping[data-role="primary"] {
+.card[data-role="primary"] {
   border-left-color: var(--danger);
 }
 
-.mapping[data-role="secondary"] {
+.card[data-role="secondary"] {
   border-left-color: var(--color-pending);
 }
 
-.role {
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.disorder {
+  font-size: var(--t-head);
+  line-height: 1.3;
+}
+
+.roleBadge {
   font-size: var(--t-tag);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
-.mapping[data-role="primary"] .role {
+.roleBadge[data-role="primary"] {
   color: var(--danger);
+  background: color-mix(in oklab, var(--danger) 12%, transparent);
 }
 
-.mapping[data-role="secondary"] .role {
+.roleBadge[data-role="secondary"] {
   color: var(--color-pending);
+  background: var(--pending-soft);
 }
 
-.via {
-  font-family: var(--font-mono);
+.confidence {
+  margin: -5px 0 0;
   font-size: var(--t-fine);
   color: var(--color-ink-faint);
-  margin-left: 6px;
 }
 
-.substituted {
-  margin: 5px 0 0;
-  font-size: var(--t-ctl);
-  line-height: 1.45;
-  color: var(--color-pending);
+.confidence::first-letter {
+  text-transform: uppercase;
 }
 
-.substituted code {
+.block {
+  display: grid;
+  gap: 5px;
+}
+
+.subLabel {
+  margin: 0;
   font-size: var(--t-fine);
-}
-
-.notes {
-  margin: 4px 0 0;
-  font-size: var(--t-body);
-  line-height: 1.45;
+  font-weight: 700;
   color: var(--color-ink-muted);
 }
 
-.provenance {
-  margin: 4px 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--t-tag);
+.headline {
+  margin: 0;
+  font-size: var(--t-read);
+  line-height: 1.5;
+}
+
+.facts {
+  margin: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  font-size: var(--t-body);
+  line-height: 1.45;
+}
+
+.fact dt {
+  color: var(--color-ink-muted);
+}
+
+.fact dt::after {
+  content: ":";
+}
+
+.fact dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.standIn {
+  margin: 0;
+  font-size: var(--t-body);
+  line-height: 1.45;
+  color: var(--color-pending);
+  background: var(--pending-soft);
+  border-radius: var(--radius-sm);
+  padding: 5px 7px;
+}
+
+.substituted {
+  justify-self: start;
+  margin: 0;
+  font-size: var(--t-fine);
+  font-weight: 600;
+  color: var(--color-pending);
+  border: 1px solid var(--pending-edge);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.more > summary {
+  cursor: pointer;
+  font-size: var(--t-fine);
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  margin-bottom: 5px;
+}
+
+.more[open] > summary {
+  margin-bottom: 6px;
+}
+
+.technical {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: var(--t-fine);
+}
+
+.technical div {
+  display: grid;
+  gap: 1px;
+}
+
+.technical dt {
   color: var(--color-ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: var(--t-tag);
+}
+
+.technical dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  color: var(--color-ink-muted);
   overflow-wrap: anywhere;
 }
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px 8px;
   margin-top: 14px;
   padding-top: 8px;
   border-top: 1px solid var(--color-line);
   font-size: var(--t-fine);
   color: var(--color-ink-faint);
+}
+
+.ident {
+  font-family: var(--font-mono);
 }
 
 .meshStatus[data-status="verified"] {

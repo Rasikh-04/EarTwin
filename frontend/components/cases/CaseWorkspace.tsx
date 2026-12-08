@@ -61,6 +61,11 @@ export function CaseWorkspace({ case_, structures, rules, disorders }: Props) {
     return case_.structure_mappings.filter((m) => ruleIds.has(m.rule_id));
   }, [case_, selectedDisorderId]);
 
+  const caseContext = useMemo(
+    () => ({ findings: case_.derived, rules, disorders }),
+    [case_.derived, rules, disorders],
+  );
+
   return (
     <div className={styles.workspace}>
       <header className={styles.header}>
@@ -108,10 +113,12 @@ export function CaseWorkspace({ case_, structures, rules, disorders }: Props) {
             structures={structures}
             mappings={visibleMappings}
             inspectedSide={inspection?.side ?? null}
+            caseContext={caseContext}
           />
           <p className={styles.hint}>
-            Pick a side to open the cutaway, then click a structure. Highlighted
-            structures are the ones this case&rsquo;s fired rules implicate.
+            Pick a side to open the cutaway, then click a part to read what it does and
+            what this record shows about it. Highlighted parts are the ones this
+            case&rsquo;s findings involve.
           </p>
         </section>
 

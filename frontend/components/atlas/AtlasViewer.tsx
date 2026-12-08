@@ -37,7 +37,7 @@ import { useZoomModifier } from "@/lib/useZoomModifier";
 import type { LayerName, Side, Structure, StructureMapping } from "@/lib/types";
 import { AtlasKey } from "./AtlasKey";
 import { AtlasLayer, type HighlightRole, preloadCutawayLayers } from "./AtlasLayer";
-import { StructurePanel } from "./StructurePanel";
+import { StructurePanel, type CaseContext } from "./StructurePanel";
 import styles from "./AtlasViewer.module.css";
 
 /**
@@ -64,9 +64,17 @@ interface Props {
   mappings?: StructureMapping[];
   /** Live ear focus coming from the evidence panel, if the reader is inspecting one. */
   inspectedSide?: Side | null;
+  /** On a case page: the findings behind the mappings, so the part panel can say what
+   *  the record shows. Absent on the atlas page, where no patient is open. */
+  caseContext?: CaseContext;
 }
 
-export function AtlasViewer({ structures, mappings = [], inspectedSide = null }: Props) {
+export function AtlasViewer({
+  structures,
+  mappings = [],
+  inspectedSide = null,
+  caseContext,
+}: Props) {
   const [side, setSide] = useState<Side | null>(null);
   const [cutaway, setCutaway] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -370,7 +378,13 @@ export function AtlasViewer({ structures, mappings = [], inspectedSide = null }:
           <div className={styles.detail}>
             <StructurePanel
               structure={selectedStructure}
+              parent={
+                selectedStructure.parent_structure_id
+                  ? structureMap.get(selectedStructure.parent_structure_id)
+                  : undefined
+              }
               mappings={selectedMappings}
+              caseContext={caseContext}
               onClose={() => setSelected(null)}
             />
           </div>

@@ -1,3 +1,4 @@
+import { TYMPANOGRAM_TYPE_MEANING } from "@/lib/findingText";
 import type { EarMeasurements, Side, Tympanogram } from "@/lib/types";
 import { Provenance } from "./Provenance";
 import styles from "./TympanogramPanel.module.css";
@@ -11,13 +12,7 @@ import styles from "./TympanogramPanel.module.css";
  * compliance would be inventing data (golden rule 1, docs/ARCHITECTURE.md).
  */
 
-const TYPE_MEANING: Record<string, string> = {
-  A: "normal middle ear pressure and mobility",
-  As: "shallow peak: reduced mobility, stiff system",
-  Ad: "deep peak: hypermobile system",
-  B: "flat, no identifiable peak",
-  C: "peak at significantly negative pressure",
-};
+const TYPE_MEANING = TYMPANOGRAM_TYPE_MEANING;
 
 export function TympanogramPanel({
   measurements,

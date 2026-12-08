@@ -269,7 +269,7 @@ export const ATLAS_COLORS = {
 export const PART_KEY: readonly { label: string; color: string; matches: RegExp }[] = [
   { label: "Head surface", color: ATLAS_COLORS.headShell, matches: /^head-skin$/ },
   {
-    label: "Auricle and ear canal",
+    label: "Auricle (outer ear)",
     color: ATLAS_COLORS.auricle,
     // Every outer-ear part: the ear-* ids that are not a middle or inner ear structure.
     matches: /^ear-[lr]-(?!tympanic|malleus|incus|stapes|auditory|chorda|cochlea|vestibul)/,
