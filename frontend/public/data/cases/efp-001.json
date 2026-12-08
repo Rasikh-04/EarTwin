@@ -412,7 +412,7 @@
       "evidence_type": "derived_rule",
       "rule_id": "R10-arhl",
       "provenance": "joined: disorder presbycusis affected_structures, cited URL:https://www.nidcd.nih.gov/health/age-related-hearing-loss",
-      "notes": "NIDCD, Age-related hearing loss: 'changes in the inner ear that can affect hearing are common.' The page also names middle ear and nerve pathway changes; the cochlea is the inner ear structure the atlas draws. TODO(ent-review)"
+      "notes": "Changes in the inner ear are a common cause. NIDCD also names changes in the middle ear and along the nerve pathway, which are not highlighted here."
     },
     {
       "structure_id": "ear-r-cochlea",
@@ -420,7 +420,15 @@
       "evidence_type": "derived_rule",
       "rule_id": "R12-sensorineural",
       "provenance": "joined: disorder sensorineural-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-      "notes": "CDC, Types of hearing loss: 'a problem in the way the inner ear or hearing nerve works'; MedlinePlus, Hearing loss: hair cells 'in the inner ear'. The atlas draws no hearing nerve, so the cochlea carries the highlight. TODO(ent-review)"
+      "notes": "A sensorineural loss comes from the inner ear or the hearing nerve. The cochlea holds the inner ear's hair cells that detect sound."
+    },
+    {
+      "structure_id": "ear-r-vestibulocochlear-nerve",
+      "role": "secondary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R12-sensorineural",
+      "provenance": "joined: disorder sensorineural-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+      "notes": "The problem may be in the hearing nerve rather than, or as well as, the inner ear; the hearing test cannot tell them apart. In this model the hearing nerve is part of the vestibulocochlear nerve."
     },
     {
       "structure_id": "ear-l-cochlea",
@@ -428,7 +436,7 @@
       "evidence_type": "derived_rule",
       "rule_id": "R10-arhl",
       "provenance": "joined: disorder presbycusis affected_structures, cited URL:https://www.nidcd.nih.gov/health/age-related-hearing-loss",
-      "notes": "NIDCD, Age-related hearing loss: 'changes in the inner ear that can affect hearing are common.' The page also names middle ear and nerve pathway changes; the cochlea is the inner ear structure the atlas draws. TODO(ent-review)"
+      "notes": "Changes in the inner ear are a common cause. NIDCD also names changes in the middle ear and along the nerve pathway, which are not highlighted here."
     },
     {
       "structure_id": "ear-l-cochlea",
@@ -436,7 +444,15 @@
       "evidence_type": "derived_rule",
       "rule_id": "R12-sensorineural",
       "provenance": "joined: disorder sensorineural-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-      "notes": "CDC, Types of hearing loss: 'a problem in the way the inner ear or hearing nerve works'; MedlinePlus, Hearing loss: hair cells 'in the inner ear'. The atlas draws no hearing nerve, so the cochlea carries the highlight. TODO(ent-review)"
+      "notes": "A sensorineural loss comes from the inner ear or the hearing nerve. The cochlea holds the inner ear's hair cells that detect sound."
+    },
+    {
+      "structure_id": "ear-l-vestibulocochlear-nerve",
+      "role": "secondary",
+      "evidence_type": "derived_rule",
+      "rule_id": "R12-sensorineural",
+      "provenance": "joined: disorder sensorineural-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+      "notes": "The problem may be in the hearing nerve rather than, or as well as, the inner ear; the hearing test cannot tell them apart. In this model the hearing nerve is part of the vestibulocochlear nerve."
     }
   ],
   "evaluation_mode": "recorded",

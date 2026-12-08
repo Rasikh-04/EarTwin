@@ -7,21 +7,21 @@
       "otoscopy-findings",
       "audiogram"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "Ear wax (cerumen) is made by glands in the ear canal and protects the ear by trapping dust and germs. In some people extra wax hardens in the canal and blocks it; this is an impaction. Wax blockage is one of the most common causes of hearing loss, often with a feeling that the ear is plugged.",
+    "description_source": "URL:https://medlineplus.gov/ency/article/000979.htm",
     "affected_structures": [
       {
         "structure_id": "ear-r-auricle",
         "role": "primary",
         "source": "DOI:10.1177/0194599816671491",
-        "note": "cerumen accumulates in the external acoustic meatus The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "note": "Ear wax builds up in the ear canal and blocks it. The 3D model has no surface for the ear canal, so the auricle, the visible outer ear around its opening, is highlighted instead.",
         "substituted_for": "ear-r-external-acoustic-meatus"
       },
       {
         "structure_id": "ear-l-auricle",
         "role": "primary",
         "source": "DOI:10.1177/0194599816671491",
-        "note": "cerumen accumulates in the external acoustic meatus The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "note": "Ear wax builds up in the ear canal and blocks it. The 3D model has no surface for the ear canal, so the auricle, the visible outer ear around its opening, is highlighted instead.",
         "substituted_for": "ear-l-external-acoustic-meatus"
       }
     ],
@@ -47,34 +47,34 @@
       "tympanogram",
       "audiogram"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "Thick or sticky fluid behind the eardrum in the middle ear, without an ear infection. It builds up when the Eustachian tube, which normally drains the middle ear, is partly blocked. It often has no obvious symptoms; older children and adults may notice muffled hearing or a full feeling in the ear. Tympanometry is an accurate test for it.",
+    "description_source": "URL:https://medlineplus.gov/ency/article/007010.htm",
     "affected_structures": [
       {
         "structure_id": "ear-r-tympanic-membrane",
         "role": "primary",
         "source": "PMID:26832942",
-        "note": "effusion occupies the middle ear cleft The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media.",
+        "note": "The fluid collects in the middle ear space behind the eardrum. The 3D model has no surface for the middle ear space, so the eardrum, its outer wall and the part tympanometry actually measures, is highlighted instead.",
         "substituted_for": "ear-r-tympanic-cavity"
       },
       {
         "structure_id": "ear-l-tympanic-membrane",
         "role": "primary",
         "source": "PMID:26832942",
-        "note": "effusion occupies the middle ear cleft The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media.",
+        "note": "The fluid collects in the middle ear space behind the eardrum. The 3D model has no surface for the middle ear space, so the eardrum, its outer wall and the part tympanometry actually measures, is highlighted instead.",
         "substituted_for": "ear-l-tympanic-cavity"
       },
       {
         "structure_id": "ear-r-tympanic-membrane",
         "role": "secondary",
         "source": "PMID:26832942",
-        "note": "drum mobility reduced by the effusion behind it"
+        "note": "The fluid behind the eardrum reduces how well the eardrum can move."
       },
       {
         "structure_id": "ear-l-tympanic-membrane",
         "role": "secondary",
         "source": "PMID:26832942",
-        "note": "drum mobility reduced by the effusion behind it"
+        "note": "The fluid behind the eardrum reduces how well the eardrum can move."
       }
     ],
     "derived_by_rules": [
@@ -93,20 +93,20 @@
       "tympanogram",
       "audiogram"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "An opening or hole in the eardrum. Ear infections are a common cause: pus or fluid builds up behind the eardrum until it breaks open. It can cause drainage from the ear and some hearing loss in that ear.",
+    "description_source": "URL:https://medlineplus.gov/ency/article/001038.htm",
     "affected_structures": [
       {
         "structure_id": "ear-r-tympanic-membrane",
         "role": "primary",
         "source": "URL:https://medlineplus.gov/ency/article/001038.htm",
-        "note": "MedlinePlus, Ruptured eardrum: 'A ruptured eardrum is an opening or hole in the eardrum.' TODO(ent-review)"
+        "note": "The hole is in the eardrum itself."
       },
       {
         "structure_id": "ear-l-tympanic-membrane",
         "role": "primary",
         "source": "URL:https://medlineplus.gov/ency/article/001038.htm",
-        "note": "MedlinePlus, Ruptured eardrum: 'A ruptured eardrum is an opening or hole in the eardrum.' TODO(ent-review)"
+        "note": "The hole is in the eardrum itself."
       }
     ],
     "derived_by_rules": [
@@ -123,20 +123,20 @@
     "evidence_renderer": [
       "tympanogram"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "The Eustachian tube connects the middle ear to the back of the nose and upper throat. Swallowing or yawning normally opens it, so air can flow in or out and the pressure on both sides of the eardrum stays equal. If the tube is blocked, the air pressure in the middle ear differs from the pressure outside the eardrum.",
+    "description_source": "URL:https://medlineplus.gov/ency/article/001064.htm",
     "affected_structures": [
       {
         "structure_id": "ear-r-auditory-tube",
         "role": "primary",
         "source": "URL:https://medlineplus.gov/ency/article/001064.htm",
-        "note": "MedlinePlus, Ear barotrauma: 'The eustachian tube is the connection between the middle ear and the back of the nose and upper throat.' TODO(ent-review)"
+        "note": "This is the tube that is not working. When it is blocked, the air pressure in the middle ear differs from the pressure outside the eardrum."
       },
       {
         "structure_id": "ear-l-auditory-tube",
         "role": "primary",
         "source": "URL:https://medlineplus.gov/ency/article/001064.htm",
-        "note": "MedlinePlus, Ear barotrauma: 'The eustachian tube is the connection between the middle ear and the back of the nose and upper throat.' TODO(ent-review)"
+        "note": "This is the tube that is not working. When it is blocked, the air pressure in the middle ear differs from the pressure outside the eardrum."
       }
     ],
     "derived_by_rules": [
@@ -161,34 +161,34 @@
       "otoscopy-findings",
       "tympanogram"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "Swelling and infection of the middle ear that starts over a short period and is painful. All acute ear infections involve fluid behind the eardrum, and on examination the eardrum may look red and bulging.",
+    "description_source": "URL:https://medlineplus.gov/ency/article/000638.htm",
     "affected_structures": [
       {
         "structure_id": "ear-r-tympanic-membrane",
         "role": "primary",
         "source": "PMID:23439909",
-        "note": "middle ear inflammation with effusion The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media.",
+        "note": "The inflammation and fluid are in the middle ear space behind the eardrum. The 3D model has no surface for the middle ear space, so the eardrum, its outer wall and the part tympanometry actually measures, is highlighted instead.",
         "substituted_for": "ear-r-tympanic-cavity"
       },
       {
         "structure_id": "ear-l-tympanic-membrane",
         "role": "primary",
         "source": "PMID:23439909",
-        "note": "middle ear inflammation with effusion The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media.",
+        "note": "The inflammation and fluid are in the middle ear space behind the eardrum. The 3D model has no surface for the middle ear space, so the eardrum, its outer wall and the part tympanometry actually measures, is highlighted instead.",
         "substituted_for": "ear-l-tympanic-cavity"
       },
       {
         "structure_id": "ear-r-tympanic-membrane",
         "role": "primary",
         "source": "PMID:23439909",
-        "note": "bulging of the tympanic membrane is the defining diagnostic sign"
+        "note": "A bulging eardrum is the key sign used to diagnose acute otitis media."
       },
       {
         "structure_id": "ear-l-tympanic-membrane",
         "role": "primary",
         "source": "PMID:23439909",
-        "note": "bulging of the tympanic membrane is the defining diagnostic sign"
+        "note": "A bulging eardrum is the key sign used to diagnose acute otitis media."
       }
     ],
     "derived_by_rules": [
@@ -205,34 +205,34 @@
     "evidence_renderer": [
       "otoscopy-findings"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "Inflammation, irritation or infection of the outer ear and ear canal, also called swimmer's ear. It is usually caused by bacteria and rarely by a fungus. Ear pain gets worse when the outer ear is pulled or touched, the canal looks red and swollen, and there may be drainage.",
+    "description_source": "URL:https://medlineplus.gov/ency/article/000622.htm",
     "affected_structures": [
       {
         "structure_id": "ear-r-auricle",
         "role": "primary",
         "source": "PMID:24492208",
-        "note": "diffuse inflammation of the external ear canal The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "note": "The inflammation is in the ear canal. The 3D model has no surface for the ear canal, so the auricle, the visible outer ear around its opening, is highlighted instead.",
         "substituted_for": "ear-r-external-acoustic-meatus"
       },
       {
         "structure_id": "ear-l-auricle",
         "role": "primary",
         "source": "PMID:24492208",
-        "note": "diffuse inflammation of the external ear canal The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "note": "The inflammation is in the ear canal. The 3D model has no surface for the ear canal, so the auricle, the visible outer ear around its opening, is highlighted instead.",
         "substituted_for": "ear-l-external-acoustic-meatus"
       },
       {
         "structure_id": "ear-r-auricle",
         "role": "secondary",
         "source": "PMID:24492208",
-        "note": "may also involve the pinna"
+        "note": "It can also involve the outer ear (pinna)."
       },
       {
         "structure_id": "ear-l-auricle",
         "role": "secondary",
         "source": "PMID:24492208",
-        "note": "may also involve the pinna"
+        "note": "It can also involve the outer ear (pinna)."
       }
     ],
     "derived_by_rules": [
@@ -249,21 +249,21 @@
     "evidence_renderer": [
       "otoscopy-findings"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "A fungal infection of the outer ear canal, most often caused by Aspergillus or Candida species. It causes itching, discharge and inflammation, and hearing can drop if fungal debris blocks the canal. The fungus usually looks grey, white or black, often mixed with ear wax.",
+    "description_source": "URL:https://en.wikipedia.org/wiki/Otomycosis",
     "affected_structures": [
       {
         "structure_id": "ear-r-auricle",
         "role": "primary",
-        "source": "NEEDS_SOURCE",
-        "note": "BLOCKED with R07 The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "source": "URL:https://en.wikipedia.org/wiki/Otomycosis",
+        "note": "The fungal infection is in the outer ear canal. The 3D model has no surface for the ear canal, so the auricle, the visible outer ear around its opening, is highlighted instead.",
         "substituted_for": "ear-r-external-acoustic-meatus"
       },
       {
         "structure_id": "ear-l-auricle",
         "role": "primary",
-        "source": "NEEDS_SOURCE",
-        "note": "BLOCKED with R07 The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "source": "URL:https://en.wikipedia.org/wiki/Otomycosis",
+        "note": "The fungal infection is in the outer ear canal. The 3D model has no surface for the ear canal, so the auricle, the visible outer ear around its opening, is highlighted instead.",
         "substituted_for": "ear-l-external-acoustic-meatus"
       }
     ],
@@ -282,33 +282,33 @@
       "otoscopy-findings",
       "audiogram"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "Fluid, swelling or infection behind the eardrum that does not go away or keeps coming back. It involves a hole in the eardrum (perforation) that does not heal, often with pus-like drainage, and it can cause long-term damage to the ear.",
+    "description_source": "URL:https://medlineplus.gov/ency/article/000619.htm",
     "affected_structures": [
       {
         "structure_id": "ear-r-tympanic-membrane",
         "role": "primary",
         "source": "URL:https://medlineplus.gov/ency/article/000619.htm",
-        "note": "MedlinePlus, Ear infection - chronic: 'involves a hole in the eardrum (perforation) that does not heal.' TODO(ent-review)"
+        "note": "The eardrum has a hole that does not heal."
       },
       {
         "structure_id": "ear-l-tympanic-membrane",
         "role": "primary",
         "source": "URL:https://medlineplus.gov/ency/article/000619.htm",
-        "note": "MedlinePlus, Ear infection - chronic: 'involves a hole in the eardrum (perforation) that does not heal.' TODO(ent-review)"
+        "note": "The eardrum has a hole that does not heal."
       },
       {
         "structure_id": "ear-r-tympanic-membrane",
         "role": "primary",
         "source": "URL:https://medlineplus.gov/ency/article/000619.htm",
-        "note": "MedlinePlus, Ear infection - chronic: 'fluid, swelling, or an infection behind the eardrum'. TODO(ent-review) The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media.",
+        "note": "Fluid, swelling or infection sits behind the eardrum and keeps coming back. The 3D model has no surface for the middle ear space, so the eardrum, its outer wall and the part tympanometry actually measures, is highlighted instead.",
         "substituted_for": "ear-r-tympanic-cavity"
       },
       {
         "structure_id": "ear-l-tympanic-membrane",
         "role": "primary",
         "source": "URL:https://medlineplus.gov/ency/article/000619.htm",
-        "note": "MedlinePlus, Ear infection - chronic: 'fluid, swelling, or an infection behind the eardrum'. TODO(ent-review) The middle ear cleft is a space with no modelled surface. The tympanic membrane is its lateral wall and is what tympanometry actually measures, so it carries the highlight for effusion and for acute otitis media.",
+        "note": "Fluid, swelling or infection sits behind the eardrum and keeps coming back. The 3D model has no surface for the middle ear space, so the eardrum, its outer wall and the part tympanometry actually measures, is highlighted instead.",
         "substituted_for": "ear-l-tympanic-cavity"
       }
     ],
@@ -326,20 +326,20 @@
     "evidence_renderer": [
       "audiogram"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "Hearing loss caused by loud sounds, which damage sensitive structures in the inner ear. Most of it comes from damage to, and eventual death of, the hair cells in the cochlea. Human hair cells do not grow back.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/noise-induced-hearing-loss",
     "affected_structures": [
       {
         "structure_id": "ear-r-cochlea",
         "role": "primary",
         "source": "URL:https://www.nidcd.nih.gov/health/noise-induced-hearing-loss",
-        "note": "NIDCD, Noise-induced hearing loss: 'These sounds can damage sensitive structures in the inner ear'; hair cells sit in 'the cochlea of the inner ear'. TODO(ent-review)"
+        "note": "Loud sound damages the hair cells inside the cochlea, and human hair cells do not grow back."
       },
       {
         "structure_id": "ear-l-cochlea",
         "role": "primary",
         "source": "URL:https://www.nidcd.nih.gov/health/noise-induced-hearing-loss",
-        "note": "NIDCD, Noise-induced hearing loss: 'These sounds can damage sensitive structures in the inner ear'; hair cells sit in 'the cochlea of the inner ear'. TODO(ent-review)"
+        "note": "Loud sound damages the hair cells inside the cochlea, and human hair cells do not grow back."
       }
     ],
     "derived_by_rules": [
@@ -356,20 +356,20 @@
     "evidence_renderer": [
       "audiogram"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "Hearing loss that comes on gradually as people get older. It typically affects both ears. Changes in the inner ear are a common cause.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/age-related-hearing-loss",
     "affected_structures": [
       {
         "structure_id": "ear-r-cochlea",
         "role": "primary",
         "source": "URL:https://www.nidcd.nih.gov/health/age-related-hearing-loss",
-        "note": "NIDCD, Age-related hearing loss: 'changes in the inner ear that can affect hearing are common.' The page also names middle ear and nerve pathway changes; the cochlea is the inner ear structure the atlas draws. TODO(ent-review)"
+        "note": "Changes in the inner ear are a common cause. NIDCD also names changes in the middle ear and along the nerve pathway, which are not highlighted here."
       },
       {
         "structure_id": "ear-l-cochlea",
         "role": "primary",
         "source": "URL:https://www.nidcd.nih.gov/health/age-related-hearing-loss",
-        "note": "NIDCD, Age-related hearing loss: 'changes in the inner ear that can affect hearing are common.' The page also names middle ear and nerve pathway changes; the cochlea is the inner ear structure the atlas draws. TODO(ent-review)"
+        "note": "Changes in the inner ear are a common cause. NIDCD also names changes in the middle ear and along the nerve pathway, which are not highlighted here."
       }
     ],
     "derived_by_rules": [
@@ -395,21 +395,21 @@
       "tympanogram",
       "reflex"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "Abnormal bone remodelling in the middle ear. Most often the stapes becomes stuck in place, so it cannot vibrate and sound cannot travel properly to the inner ear. Hearing loss is the most common symptom; it usually starts in one ear and then affects the other.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/otosclerosis",
     "affected_structures": [
       {
         "structure_id": "ear-r-stapes",
         "role": "primary",
         "source": "URL:https://www.nidcd.nih.gov/health/otosclerosis",
-        "note": "NIDCD, Otosclerosis: 'Otosclerosis is most often caused when one of the bones in the middle ear, the stapes, becomes stuck in place.' TODO(ent-review) The footplate is a label anchor, not geometry. The whole stapes carries the highlight, which over-states the extent of a fixation but does not move it to a different bone.",
+        "note": "The stapes becomes stuck in place, so it cannot pass sound on to the inner ear. The 3D model draws the stapes as one piece, so the whole stapes is highlighted, not only its base (footplate).",
         "substituted_for": "ear-r-stapes-base"
       },
       {
         "structure_id": "ear-l-stapes",
         "role": "primary",
         "source": "URL:https://www.nidcd.nih.gov/health/otosclerosis",
-        "note": "NIDCD, Otosclerosis: 'Otosclerosis is most often caused when one of the bones in the middle ear, the stapes, becomes stuck in place.' TODO(ent-review) The footplate is a label anchor, not geometry. The whole stapes carries the highlight, which over-states the extent of a fixation but does not move it to a different bone.",
+        "note": "The stapes becomes stuck in place, so it cannot pass sound on to the inner ear. The 3D model draws the stapes as one piece, so the whole stapes is highlighted, not only its base (footplate).",
         "substituted_for": "ear-l-stapes-base"
       }
     ],
@@ -429,8 +429,8 @@
       "tympanogram",
       "reflex"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "Hearing loss can happen when any part of the ear or hearing system is not working in the usual way. The type depends on where the problem is: conductive (outer or middle ear), sensorineural (inner ear or hearing nerve), or mixed (both).",
+    "description_source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
     "affected_structures": [],
     "derived_by_rules": [
       "R12-loss-type",
@@ -447,70 +447,70 @@
     "evidence_renderer": [
       "audiogram"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "Hearing loss caused by something that stops sounds from getting through the outer or middle ear.",
+    "description_source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
     "affected_structures": [
       {
         "structure_id": "ear-r-auricle",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "outer ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review) The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "note": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected. The 3D model has no surface for the ear canal, so the auricle, the visible outer ear around its opening, is highlighted instead.",
         "substituted_for": "ear-r-external-acoustic-meatus"
       },
       {
         "structure_id": "ear-r-tympanic-membrane",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+        "note": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-r-malleus",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+        "note": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-r-incus",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+        "note": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-r-stapes",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+        "note": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-l-auricle",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "outer ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review) The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "note": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected. The 3D model has no surface for the ear canal, so the auricle, the visible outer ear around its opening, is highlighted instead.",
         "substituted_for": "ear-l-external-acoustic-meatus"
       },
       {
         "structure_id": "ear-l-tympanic-membrane",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+        "note": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-l-malleus",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+        "note": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-l-incus",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+        "note": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-l-stapes",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+        "note": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       }
     ],
     "derived_by_rules": [
@@ -534,20 +534,32 @@
     "evidence_renderer": [
       "audiogram"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "Hearing loss that happens when the tiny hair cells in the inner ear that detect sound are injured, diseased, not working correctly, or have died. This type of hearing loss often cannot be reversed.",
+    "description_source": "URL:https://medlineplus.gov/ency/article/003044.htm",
     "affected_structures": [
       {
         "structure_id": "ear-r-cochlea",
         "role": "primary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "CDC, Types of hearing loss: 'a problem in the way the inner ear or hearing nerve works'; MedlinePlus, Hearing loss: hair cells 'in the inner ear'. The atlas draws no hearing nerve, so the cochlea carries the highlight. TODO(ent-review)"
+        "note": "A sensorineural loss comes from the inner ear or the hearing nerve. The cochlea holds the inner ear's hair cells that detect sound."
+      },
+      {
+        "structure_id": "ear-r-vestibulocochlear-nerve",
+        "role": "secondary",
+        "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+        "note": "The problem may be in the hearing nerve rather than, or as well as, the inner ear; the hearing test cannot tell them apart. In this model the hearing nerve is part of the vestibulocochlear nerve."
       },
       {
         "structure_id": "ear-l-cochlea",
         "role": "primary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "CDC, Types of hearing loss: 'a problem in the way the inner ear or hearing nerve works'; MedlinePlus, Hearing loss: hair cells 'in the inner ear'. The atlas draws no hearing nerve, so the cochlea carries the highlight. TODO(ent-review)"
+        "note": "A sensorineural loss comes from the inner ear or the hearing nerve. The cochlea holds the inner ear's hair cells that detect sound."
+      },
+      {
+        "structure_id": "ear-l-vestibulocochlear-nerve",
+        "role": "secondary",
+        "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+        "note": "The problem may be in the hearing nerve rather than, or as well as, the inner ear; the hearing test cannot tell them apart. In this model the hearing nerve is part of the vestibulocochlear nerve."
       }
     ],
     "derived_by_rules": [
@@ -571,82 +583,94 @@
     "evidence_renderer": [
       "audiogram"
     ],
-    "description": "NEEDS_SOURCE",
-    "description_source": null,
+    "description": "Hearing loss with both a conductive part (sound not getting through the outer or middle ear) and a sensorineural part (a problem in the inner ear or hearing nerve).",
+    "description_source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
     "affected_structures": [
       {
         "structure_id": "ear-r-cochlea",
         "role": "primary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "CDC, Types of hearing loss: mixed loss 'includes both a conductive and a sensorineural hearing loss'. Inner ear part. TODO(ent-review)"
+        "note": "A mixed loss has an inner ear part and a conductive part. This is the inner ear part."
+      },
+      {
+        "structure_id": "ear-r-vestibulocochlear-nerve",
+        "role": "secondary",
+        "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+        "note": "The problem may be in the hearing nerve rather than, or as well as, the inner ear; the hearing test cannot tell them apart. In this model the hearing nerve is part of the vestibulocochlear nerve."
       },
       {
         "structure_id": "ear-l-cochlea",
         "role": "primary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "CDC, Types of hearing loss: mixed loss 'includes both a conductive and a sensorineural hearing loss'. Inner ear part. TODO(ent-review)"
+        "note": "A mixed loss has an inner ear part and a conductive part. This is the inner ear part."
+      },
+      {
+        "structure_id": "ear-l-vestibulocochlear-nerve",
+        "role": "secondary",
+        "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
+        "note": "The problem may be in the hearing nerve rather than, or as well as, the inner ear; the hearing test cannot tell them apart. In this model the hearing nerve is part of the vestibulocochlear nerve."
       },
       {
         "structure_id": "ear-r-auricle",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "outer ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review) The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "note": "This is the conductive part of a mixed loss, from the outer or middle ear. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected. The 3D model has no surface for the ear canal, so the auricle, the visible outer ear around its opening, is highlighted instead.",
         "substituted_for": "ear-r-external-acoustic-meatus"
       },
       {
         "structure_id": "ear-r-tympanic-membrane",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)"
+        "note": "This is the conductive part of a mixed loss, from the outer or middle ear. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-r-malleus",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)"
+        "note": "This is the conductive part of a mixed loss, from the outer or middle ear. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-r-incus",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)"
+        "note": "This is the conductive part of a mixed loss, from the outer or middle ear. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-r-stapes",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)"
+        "note": "This is the conductive part of a mixed loss, from the outer or middle ear. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-l-auricle",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "outer ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review) The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that.",
+        "note": "This is the conductive part of a mixed loss, from the outer or middle ear. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected. The 3D model has no surface for the ear canal, so the auricle, the visible outer ear around its opening, is highlighted instead.",
         "substituted_for": "ear-l-external-acoustic-meatus"
       },
       {
         "structure_id": "ear-l-tympanic-membrane",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)"
+        "note": "This is the conductive part of a mixed loss, from the outer or middle ear. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-l-malleus",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)"
+        "note": "This is the conductive part of a mixed loss, from the outer or middle ear. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-l-incus",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)"
+        "note": "This is the conductive part of a mixed loss, from the outer or middle ear. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       },
       {
         "structure_id": "ear-l-stapes",
         "role": "secondary",
         "source": "URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-        "note": "middle ear. CDC: the conductive part of a mixed loss, outer or middle ear. TODO(ent-review)"
+        "note": "This is the conductive part of a mixed loss, from the outer or middle ear. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
       }
     ],
     "derived_by_rules": [

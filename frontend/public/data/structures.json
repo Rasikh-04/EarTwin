@@ -8,8 +8,8 @@
     "mesh_ref": "/assets/atlas/head-shell.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The skin surface of the head, shown so the ear can be found and turned to. It is not part of any finding.",
+    "description_source": "URL:https://github.com/LluisV/Z-Anatomy",
     "review_status": "pending"
   },
   {
@@ -21,8 +21,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The visible part of the outer ear. Sound waves enter the outer ear and travel along the ear canal to the eardrum. In this 3D model the auricle also stands in for the ear canal, which the atlas does not draw.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/how-do-we-hear",
     "review_status": "pending"
   },
   {
@@ -34,8 +34,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The visible part of the outer ear. Sound waves enter the outer ear and travel along the ear canal to the eardrum. In this 3D model the auricle also stands in for the ear canal, which the atlas does not draw.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/how-do-we-hear",
     "review_status": "pending"
   },
   {
@@ -47,8 +47,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The prominent outer rim of the auricle.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -60,8 +60,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The prominent outer rim of the auricle.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -73,8 +73,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A curved ridge of the auricle that runs parallel with, and in front of, the helix.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -86,8 +86,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A curved ridge of the auricle that runs parallel with, and in front of, the helix.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -99,8 +99,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-antihelix",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The two branches the antihelix divides into at its upper end. The triangular fossa lies between them.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -112,8 +112,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-antihelix",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The two branches the antihelix divides into at its upper end. The triangular fossa lies between them.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -151,8 +151,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A small pointed flap in front of the concha that projects backward over the opening of the ear canal.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -164,8 +164,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A small pointed flap in front of the concha that projects backward over the opening of the ear canal.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -177,8 +177,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A small bump opposite the tragus, separated from it by the intertragic notch.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -190,8 +190,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A small bump opposite the tragus, separated from it by the intertragic notch.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -203,8 +203,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The notch between the tragus and the antitragus.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -216,8 +216,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The notch between the tragus and the antitragus.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -229,8 +229,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The deep, roomy hollow of the auricle that the antihelix curves around. Its upper part is the cymba conchae and its lower part the cavum conchae.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -242,8 +242,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The deep, roomy hollow of the auricle that the antihelix curves around. Its upper part is the cymba conchae and its lower part the cavum conchae.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -255,8 +255,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-concha",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The lower part of the concha (cavum conchae).",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -268,8 +268,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-concha",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The lower part of the concha (cavum conchae).",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -281,8 +281,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-concha",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The upper part of the concha.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -294,8 +294,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-concha",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The upper part of the concha.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -307,8 +307,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-concha",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A raised area on the back (head side) of the auricle's cartilage, separated from the eminentia triangularis by a transverse groove.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0905.jpg",
     "review_status": "pending"
   },
   {
@@ -320,8 +320,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-concha",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A raised area on the back (head side) of the auricle's cartilage, separated from the eminentia triangularis by a transverse groove.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0905.jpg",
     "review_status": "pending"
   },
   {
@@ -333,8 +333,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The narrow curved groove between the helix and the antihelix.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -346,8 +346,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The narrow curved groove between the helix and the antihelix.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -385,8 +385,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The triangular hollow between the two crura of the antihelix.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -398,8 +398,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The triangular hollow between the two crura of the antihelix.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -411,8 +411,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-triangular-fossa",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A raised area on the back (head side) of the auricle's cartilage, separated from the eminentia conchae by a transverse groove.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0905.jpg",
     "review_status": "pending"
   },
   {
@@ -424,8 +424,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-triangular-fossa",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A raised area on the back (head side) of the auricle's cartilage, separated from the eminentia conchae by a transverse groove.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0905.jpg",
     "review_status": "pending"
   },
   {
@@ -437,8 +437,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The earlobe: the soft lower part of the outer ear, made of tough fibrous and fatty tissue with no cartilage.",
+    "description_source": "URL:https://en.wikipedia.org/wiki/Earlobe",
     "review_status": "pending"
   },
   {
@@ -450,8 +450,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The earlobe: the soft lower part of the outer ear, made of tough fibrous and fatty tissue with no cartilage.",
+    "description_source": "URL:https://en.wikipedia.org/wiki/Earlobe",
     "review_status": "pending"
   },
   {
@@ -515,8 +515,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "Darwin's tubercle: a small bump often seen on the helix where it turns downward at the back.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -528,8 +528,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "Darwin's tubercle: a small bump often seen on the helix where it turns downward at the back.",
+    "description_source": "URL:https://embryology.med.unsw.edu.au/embryology/index.php/File:Gray0904.jpg",
     "review_status": "pending"
   },
   {
@@ -541,8 +541,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-l-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The groove behind the ear, where the back of the auricle meets the side of the head.",
+    "description_source": "URL:https://en.wikipedia.org/wiki/Auricle_(anatomy)",
     "review_status": "pending"
   },
   {
@@ -554,8 +554,8 @@
     "mesh_ref": "/assets/atlas/ear-outer.glb",
     "mesh_status": "verified",
     "parent_structure_id": "ear-r-auricle",
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The groove behind the ear, where the back of the auricle meets the side of the head.",
+    "description_source": "URL:https://en.wikipedia.org/wiki/Auricle_(anatomy)",
     "review_status": "pending"
   },
   {
@@ -567,8 +567,8 @@
     "mesh_ref": "/assets/atlas/ear-middle.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The eardrum. It vibrates when sound waves reach it and passes the vibrations to the three tiny bones of the middle ear.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/how-do-we-hear",
     "review_status": "pending"
   },
   {
@@ -580,8 +580,8 @@
     "mesh_ref": "/assets/atlas/ear-middle.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The eardrum. It vibrates when sound waves reach it and passes the vibrations to the three tiny bones of the middle ear.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/how-do-we-hear",
     "review_status": "pending"
   },
   {
@@ -593,8 +593,8 @@
     "mesh_ref": "/assets/atlas/ear-middle.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The malleus is one of the three tiny bones of the middle ear (malleus, incus and stapes). Together they pick up the eardrum's vibrations, amplify them and pass them to the cochlea in the inner ear.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/how-do-we-hear",
     "review_status": "pending"
   },
   {
@@ -606,8 +606,8 @@
     "mesh_ref": "/assets/atlas/ear-middle.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The malleus is one of the three tiny bones of the middle ear (malleus, incus and stapes). Together they pick up the eardrum's vibrations, amplify them and pass them to the cochlea in the inner ear.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/how-do-we-hear",
     "review_status": "pending"
   },
   {
@@ -619,8 +619,8 @@
     "mesh_ref": "/assets/atlas/ear-middle.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The incus is one of the three tiny bones of the middle ear (malleus, incus and stapes). Together they pick up the eardrum's vibrations, amplify them and pass them to the cochlea in the inner ear.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/how-do-we-hear",
     "review_status": "pending"
   },
   {
@@ -632,8 +632,8 @@
     "mesh_ref": "/assets/atlas/ear-middle.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The incus is one of the three tiny bones of the middle ear (malleus, incus and stapes). Together they pick up the eardrum's vibrations, amplify them and pass them to the cochlea in the inner ear.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/how-do-we-hear",
     "review_status": "pending"
   },
   {
@@ -645,8 +645,8 @@
     "mesh_ref": "/assets/atlas/ear-middle.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The stapes is one of the three tiny bones of the middle ear (malleus, incus and stapes). Together they pick up the eardrum's vibrations, amplify them and pass them to the cochlea in the inner ear.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/how-do-we-hear",
     "review_status": "pending"
   },
   {
@@ -658,8 +658,8 @@
     "mesh_ref": "/assets/atlas/ear-middle.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The stapes is one of the three tiny bones of the middle ear (malleus, incus and stapes). Together they pick up the eardrum's vibrations, amplify them and pass them to the cochlea in the inner ear.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/how-do-we-hear",
     "review_status": "pending"
   },
   {
@@ -671,8 +671,8 @@
     "mesh_ref": "/assets/atlas/ear-middle.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The Eustachian tube connects the middle ear to the back of the nose and upper throat. Swallowing or yawning opens it, letting air into or out of the middle ear so the pressure on both sides of the eardrum stays equal.",
+    "description_source": "URL:https://medlineplus.gov/ency/article/001064.htm",
     "review_status": "pending"
   },
   {
@@ -684,8 +684,8 @@
     "mesh_ref": "/assets/atlas/ear-middle.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The Eustachian tube connects the middle ear to the back of the nose and upper throat. Swallowing or yawning opens it, letting air into or out of the middle ear so the pressure on both sides of the eardrum stays equal.",
+    "description_source": "URL:https://medlineplus.gov/ency/article/001064.htm",
     "review_status": "pending"
   },
   {
@@ -697,8 +697,8 @@
     "mesh_ref": "/assets/atlas/ear-middle.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A branch of the facial nerve. It carries taste from the front two-thirds of the tongue and nerve supply to two salivary glands, and on its way it runs across the eardrum, close to the malleus.",
+    "description_source": "URL:https://en.wikipedia.org/wiki/Chorda_tympani",
     "review_status": "pending"
   },
   {
@@ -710,8 +710,8 @@
     "mesh_ref": "/assets/atlas/ear-middle.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A branch of the facial nerve. It carries taste from the front two-thirds of the tongue and nerve supply to two salivary glands, and on its way it runs across the eardrum, close to the malleus.",
+    "description_source": "URL:https://en.wikipedia.org/wiki/Chorda_tympani",
     "review_status": "pending"
   },
   {
@@ -723,8 +723,8 @@
     "mesh_ref": "/assets/atlas/ear-inner.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A snail-shaped structure in the inner ear, filled with fluid. Sound vibrations make the fluid ripple, the hair cells inside respond, and the auditory nerve carries the signal to the brain.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/how-do-we-hear",
     "review_status": "pending"
   },
   {
@@ -736,8 +736,8 @@
     "mesh_ref": "/assets/atlas/ear-inner.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A snail-shaped structure in the inner ear, filled with fluid. Sound vibrations make the fluid ripple, the hair cells inside respond, and the auditory nerve carries the signal to the brain.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/how-do-we-hear",
     "review_status": "pending"
   },
   {
@@ -749,8 +749,8 @@
     "mesh_ref": "/assets/atlas/ear-inner.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "Part of the inner ear's balance system (the labyrinth). Its fluid-filled pouches, the utricle and saccule, tell the brain the position of the head with respect to gravity. In this 3D model the vestibule and the three semicircular canals are one shape.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/balance-disorders",
     "review_status": "pending"
   },
   {
@@ -762,8 +762,8 @@
     "mesh_ref": "/assets/atlas/ear-inner.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "Part of the inner ear's balance system (the labyrinth). Its fluid-filled pouches, the utricle and saccule, tell the brain the position of the head with respect to gravity. In this 3D model the vestibule and the three semicircular canals are one shape.",
+    "description_source": "URL:https://www.nidcd.nih.gov/health/balance-disorders",
     "review_status": "pending"
   },
   {
@@ -775,8 +775,8 @@
     "mesh_ref": "/assets/atlas/ear-inner.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The eighth cranial nerve. It carries sound and balance information from the inner ear to the brain through its two divisions: the cochlear nerve (hearing) and the vestibular nerve (balance).",
+    "description_source": "URL:https://en.wikipedia.org/wiki/Vestibulocochlear_nerve",
     "review_status": "pending"
   },
   {
@@ -788,8 +788,8 @@
     "mesh_ref": "/assets/atlas/ear-inner.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "The eighth cranial nerve. It carries sound and balance information from the inner ear to the brain through its two divisions: the cochlear nerve (hearing) and the vestibular nerve (balance).",
+    "description_source": "URL:https://en.wikipedia.org/wiki/Vestibulocochlear_nerve",
     "review_status": "pending"
   },
   {
@@ -801,8 +801,8 @@
     "mesh_ref": "/assets/atlas/temporal-bone.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A paired bone at the side and base of the skull. It houses the structures of the ear.",
+    "description_source": "URL:https://en.wikipedia.org/wiki/Temporal_bone",
     "review_status": "pending"
   },
   {
@@ -814,8 +814,8 @@
     "mesh_ref": "/assets/atlas/temporal-bone.glb",
     "mesh_status": "verified",
     "parent_structure_id": null,
-    "normal_function_description": "NEEDS_SOURCE",
-    "description_source": null,
+    "normal_function_description": "A paired bone at the side and base of the skull. It houses the structures of the ear.",
+    "description_source": "URL:https://en.wikipedia.org/wiki/Temporal_bone",
     "review_status": "pending"
   }
 ]

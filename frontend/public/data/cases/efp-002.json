@@ -340,7 +340,7 @@
       "evidence_type": "derived_rule",
       "rule_id": "R01-cerumen-impaction",
       "provenance": "joined: disorder cerumen-impaction affected_structures, cited DOI:10.1177/0194599816671491",
-      "notes": "cerumen accumulates in the external acoustic meatus The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that. Highlight substituted: the anatomical claim names ear-r-external-acoustic-meatus, which the atlas does not carry.",
+      "notes": "Ear wax builds up in the ear canal and blocks it. The 3D model has no surface for the ear canal, so the auricle, the visible outer ear around its opening, is highlighted instead. Highlight substituted: the anatomical claim names ear-r-external-acoustic-meatus, which the atlas does not carry.",
       "substituted_for": "ear-r-external-acoustic-meatus"
     },
     {
@@ -349,7 +349,7 @@
       "evidence_type": "derived_rule",
       "rule_id": "R04-etd",
       "provenance": "joined: disorder eustachian-tube-dysfunction affected_structures, cited URL:https://medlineplus.gov/ency/article/001064.htm",
-      "notes": "MedlinePlus, Ear barotrauma: 'The eustachian tube is the connection between the middle ear and the back of the nose and upper throat.' TODO(ent-review)"
+      "notes": "This is the tube that is not working. When it is blocked, the air pressure in the middle ear differs from the pressure outside the eardrum."
     },
     {
       "structure_id": "ear-r-auricle",
@@ -357,7 +357,7 @@
       "evidence_type": "derived_rule",
       "rule_id": "R12-conductive",
       "provenance": "joined: disorder conductive-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-      "notes": "outer ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review) The ear canal is a lumen and Z-Anatomy models no surface for it. The auricle is the nearest exported structure and is the surface a clinician looks through to see the canal. The highlight is less specific than the claim and the case records that. Highlight substituted: the anatomical claim names ear-r-external-acoustic-meatus, which the atlas does not carry.",
+      "notes": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected. The 3D model has no surface for the ear canal, so the auricle, the visible outer ear around its opening, is highlighted instead. Highlight substituted: the anatomical claim names ear-r-external-acoustic-meatus, which the atlas does not carry.",
       "substituted_for": "ear-r-external-acoustic-meatus"
     },
     {
@@ -366,7 +366,7 @@
       "evidence_type": "derived_rule",
       "rule_id": "R12-conductive",
       "provenance": "joined: disorder conductive-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-      "notes": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+      "notes": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
     },
     {
       "structure_id": "ear-r-malleus",
@@ -374,7 +374,7 @@
       "evidence_type": "derived_rule",
       "rule_id": "R12-conductive",
       "provenance": "joined: disorder conductive-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-      "notes": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+      "notes": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
     },
     {
       "structure_id": "ear-r-incus",
@@ -382,7 +382,7 @@
       "evidence_type": "derived_rule",
       "rule_id": "R12-conductive",
       "provenance": "joined: disorder conductive-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-      "notes": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+      "notes": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
     },
     {
       "structure_id": "ear-r-stapes",
@@ -390,7 +390,7 @@
       "evidence_type": "derived_rule",
       "rule_id": "R12-conductive",
       "provenance": "joined: disorder conductive-hearing-loss affected_structures, cited URL:https://www.cdc.gov/hearing-loss-children/about/types-of-hearing-loss.html",
-      "notes": "middle ear. CDC, Types of hearing loss: conductive loss is 'caused by something that stops sounds from getting through the outer or middle ear.' Which part is not determined by the audiogram, so every outer and middle ear structure is secondary. TODO(ent-review)"
+      "notes": "A conductive loss comes from something in the outer or middle ear stopping sound. The hearing test cannot tell which part, so every outer and middle ear part is marked as possibly affected."
     }
   ],
   "evaluation_mode": "recorded",
