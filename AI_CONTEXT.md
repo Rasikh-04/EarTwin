@@ -114,7 +114,7 @@ dates are in DISORDER_RULES.md.
 | presbycusis | cochlea | NIDCD |
 | otosclerosis | stapes base, drawn as the stapes | NIDCD |
 | **conductive-hearing-loss** (new) | outer and middle ear, all "secondary" | CDC, Types of hearing loss |
-| **sensorineural-hearing-loss** (new) | cochlea; the atlas has no hearing nerve | CDC, Types of hearing loss |
+| **sensorineural-hearing-loss** (new) | cochlea; the vestibulocochlear (hearing) nerve as "secondary" since 2026-12-08 | CDC, Types of hearing loss |
 | **mixed-hearing-loss** (new) | both of the above | CDC, Types of hearing loss |
 
 For conductive loss, every outer and middle ear structure is "secondary" because the audiogram
@@ -169,9 +169,28 @@ These sources cite the anatomy, not any rule's numbers. Every record stays
   viewer (`components/atlas/AtlasKey.tsx`). Red is reserved for "affected": no part colour is
   red, pink or orange. Primary structures are deep red, and secondary ones ("possibly
   affected", such as the whole outer and middle ear for a conductive loss) are light red.
-- Each approximated finding shows an "Approximation:" note.
+- Each finding resting on a clinic answer instead of a measurement shows a "Stand-in" note.
 - `Case.evaluation_mode` is added to `lib/types.ts`.
-- Typecheck, lint (one old warning) and the 21 vitest tests pass.
+
+### Doctor-readable text and clinician edits (2026-12-08, branch `feat/doctor-readable-editable-info`)
+
+- **Every description is sourced and plain.** Parts of the ear: `backend/blender/structure_descriptions.py`
+  (55 of 63 parts; four outer-ear landmarks on each side stay NEEDS_SOURCE). Conditions and anatomy notes:
+  `contract/fixtures/disorders.json`. Rule caveats were rewritten without developer notation.
+  Sources and dates: DISORDER_RULES.md, "Plain-language descriptions", which also lists the
+  weaker sources (Wikipedia, Gray's 1918) and the pages to download for the gaps.
+- **Findings read as sentences.** `frontend/lib/findingText.ts` turns each finding into what
+  the record shows, aware of the path the rule took (computed from the audiogram, or the
+  clinic's own recorded answer), plus labelled values. Raw `fired_on` sits under
+  "Technical details".
+- **The structure panel** (`components/atlas/StructurePanel.tsx`) reads: about this part, then
+  one card per finding in this patient (what the record shows, why this part, what the
+  condition is), then technical details.
+- **Clinician edits.** Signed-in staff can correct any part, condition or "why this part" text
+  in place; each correction shows who, when and its source, with the original one click away.
+  Stored in `frontend/edits/doctor-edits.json` (git-ignored). See ARCHITECTURE.md,
+  "Clinician edits".
+- Typecheck, lint (one old warning) and the 37 vitest tests pass.
 
 ## Measured on the real clinic data (aggregates only)
 
@@ -245,7 +264,8 @@ The recorded run also has R05 on 8 ears and R06 on 2; the earlier runs did not t
    - The WHO CSOM definition with its duration criterion (R08).
    - A verified Carhart notch source (R11).
    - Any otomycosis criterion (R07).
-   - Disorder descriptions (all NEEDS_SOURCE).
+   - Four outer-ear landmarks (fossa antihelica, eminentia scaphae, anterior notch, apex),
+     and better sources for the parts and conditions now cited to Wikipedia or Gray's 1918.
 3. Infant screening (`clinic_record.screening`, pass or refer) is converted but no rule uses it
    yet. A finding without an anatomy link would not light the model.
 4. `docs/DISORDER_RULES.md` still says "19 clinic records" in older sections. The real export

@@ -90,24 +90,46 @@ The only runtime work is rendering and one small decrypt, so both must stay chea
 - Case JSON is fetched on demand per case. Do not bundle every case into the initial payload; NHANES contributes thousands of rows and only a curated subset ships (see `DATA_CONTRACT.md`).
 - The tympanometry pressure and admittance arrays are 256 points per ear. Downsample them offline to the plotted resolution rather than shipping raw arrays and decimating in the browser.
 
+## Clinician edits
+
+Added 2026-12-08. A doctor can correct the prose the app shows, in place, without a code change. Three kinds of text are editable, each keyed by what it describes and never by a case:
+
+| Key | Text | Where it shows |
+|---|---|---|
+| `structure:<part>` | What an ear part is and does (`normal_function_description`). Left and right share one key, for example `structure:ear-tympanic-membrane`. | Structure panel, "About this part" |
+| `disorder:<id>` | What a condition is (`description`) | Disorders page, and "What this condition is" in the findings and the structure panel |
+| `link:<disorder>:<part>` | Why a condition involves a part (the `affected_structures` note) | Structure panel, "Why this part" |
+
+Computed values are not editable: findings, thresholds, rule logic and the mapping itself stay as the pipeline produced them (golden rule 2).
+
+**Who.** Anyone with a staff session, from the same passcode as identity resolution (`/staff`). The session cookie is `SameSite=Strict`, so another site cannot post an edit on a doctor's behalf. The editor types their name, which is shown with the edit. The passcode is shared, so the name is a label, not proof of identity.
+
+**Where.** One JSON file, `frontend/edits/doctor-edits.json` (git-ignored), or wherever `EARTWIN_EDITS_FILE` points. It holds the current edits and a history of every edit and restore, with the text each replaced. Writes go to a temporary file that is renamed over the old one, one at a time. The file holds no patient data: the route refuses any key the published catalog does not contain, and no key can name a case. `app/api/edits/route.ts` and `lib/editsStore.ts` are the whole server side; `components/edits/` is the UI.
+
+**How it reads.** A correction shows a "Corrected" tag, the editor's name, the date, and the source given or "no source given", with the original one click away. Uncorrected text shows its citation and a "Pending ENT review" tag. A part with no checked source shows a visible gap, which a clinician can fill. "Restore original" removes the correction; the history keeps it.
+
+**Making a correction permanent.** Edits sit on top of the contract, not in it. To fold one in, copy it and its source into `backend/blender/structure_descriptions.py` (parts) or `contract/fixtures/disorders.json` (conditions and links) through a reviewed change, rebuild, then restore the original in the app.
+
+**Deployment.** The store needs a writable disk: the app run with `next start` or `next dev` on one machine, such as a clinic laptop. On a serverless host the disk is read-only or temporary; a save then answers 503 with a readable message and the cited originals keep showing. A hosted deployment swaps `lib/editsStore.ts` for a database table, the same single-seam pattern as identity resolution.
+
 ## Repo map
 
 Mirrors BrainTwin so that a developer moving between the two projects does not have to relearn the layout.
 
 - `/contract` owned jointly. JSON Schema, example fixtures, the asset naming spec and the validator. This is the interface between preprocessing and frontend. See `DATA_CONTRACT.md`.
 - `/backend` Python preprocessing. NHANES fetch and parse, clinic export projection, the derivation rule engine, the Blender export scripts.
-- `/frontend` Next.js. The R3F explorer, the evidence panel, the identity route handler.
+- `/frontend` Next.js. The R3F explorer, the evidence panel, the identity route handler, and the clinician edits route.
 - `/docs` shared reference. This file, `DISCOVERY.md`, `DATA_CONTRACT.md`, `DISORDER_RULES.md`.
 
 ## Golden rules
 
 Inherited from BrainTwin unchanged, because the same failure mode applies.
 
-1. **Never invent clinical or anatomical facts.** Every statement in a data file or a UI label comes from a computed derivation or a cited reference. No source means `NEEDS_SOURCE` or `TODO(ent-review)`, never a confident guess.
+1. **Never invent clinical or anatomical facts.** Every statement in a data file or a UI label comes from a computed derivation or a cited reference. No source means `NEEDS_SOURCE` or `TODO(ent-review)`, never a confident guess. The one other source of text is a signed-in clinician's correction, which is always shown with their name, the date and the source they gave, next to the cited original.
 2. **Disorder assignment comes from data, not from prior knowledge.** Every case's disorder is produced by a rule in `DISORDER_RULES.md` firing on that case's own measurements, and the case file records which rule fired and on what values. A case with no rule match gets no disorder, not a plausible one.
 3. **Contract first.** Do not change a shape in `/contract` without a reviewed pull request. Build against the fixtures so both halves proceed in parallel.
 4. **Everything ships pending expert review.** `review_status: "pending"` on every derived record and a visible banner in the UI until an ENT or audiologist signs off.
-5. **Precompute, do not compute live.** The only runtime work is rendering and the identity decrypt.
+5. **Precompute, do not compute live.** The only runtime work is rendering, the identity decrypt, and saving a clinician's correction to displayed text (see "Clinician edits"). A correction changes words, never a computed value.
 6. **Nothing identified reaches the public tier.** Enforced by the projection in preprocessing and by the auth check in the identity route, and checked by the contract validator, which fails if any public case file contains a field on the identifier denylist.
 
 ## What the data cannot do

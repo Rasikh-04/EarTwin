@@ -137,7 +137,7 @@ Computed by the backend before any rule runs. Each is stored on the case so the 
 
 **PTA4**, the four-frequency pure tone average, is the mean of the air conduction thresholds at 500, 1000, 2000 and 4000 Hz, per ear. This is the average the WHO grades are defined on.
 
-**High-frequency average** is the mean at 4000, 6000 and 8000 Hz. NHANES only, since the clinic records stop at 4 kHz.
+**High-frequency average** is the mean at 4000, 6000 and 8000 Hz. Computed on both sources; on a clinic ear missing any of the three it is null.
 
 **Audiogram configuration** is one of `flat`, `sloping`, `rising`, `notched`. `sloping` when the high-frequency average exceeds the low-frequency average (500, 1000, 2000 Hz) by 15 dB or more. `TODO(ent-review)` on the 15 dB boundary, which is conventional rather than sourced.
 
@@ -259,13 +259,13 @@ Runs on both sources, because it needs only air conduction, which is what NHANES
 
 The Coles, Lutman and Buffin guidelines define three requirements: R1, a high-frequency hearing impairment; R2, a potentially hazardous amount of noise exposure; R3, an identifiable high-frequency audiometric notch or bulge. The audiometric criterion is a threshold at 3, 4 or 6 kHz that is 10 dB or more worse than at the preceding frequencies.
 
-NHANES inputs: `AUXU1K1R` through `AUXU8KL` for the notch, and the noise exposure items in `P_AUQ` for R2. Clinic export: the 250 Hz to 4 kHz air thresholds plus `loud_noise_exposure` and `loud_noise_frequency`.
+NHANES inputs: `AUXU1K1R` through `AUXU8KL` for the notch, and the noise exposure items in `P_AUQ` for R2. Clinic export: the air thresholds (the form has 4, 6 and 8 kHz but no 3 kHz column) plus `loud_noise_exposure` and `loud_noise_frequency`.
 
 Citation: Coles, Lutman and Buffin 2000, guidelines on the diagnosis of noise-induced hearing loss for medicolegal purposes, Clinical Otolaryngology and Allied Sciences 25(4):264 to 273, `PMID:10971532`.
 
 Confidence is `low`, and the reason matters. These are **medicolegal criteria for adjudicating individual compensation claims**, being applied here to a cross-sectional screening dataset with no occupational history verification and no serial audiograms. That is not what they were written for. The UI label is "audiometric pattern consistent with noise exposure", and the case records that the criteria were applied outside their intended setting.
 
-Second caveat: the clinic records stop at 4 kHz, so R3's recovery-at-8 kHz component cannot be evaluated on the clinic export. The clinic source therefore fires this rule on a partial criterion and records that it did.
+Second caveat: the clinic form has no 3 kHz column, so the full notch cannot be evaluated on the clinic export and `notch` is null there. In demonstration mode the notch is looked for at 4 and 6 kHz only (`notch_without_3k`, which still checks recovery at 8 kHz), and the finding records that it did. An earlier version of this section said the clinic records stop at 4 kHz; that was wrong. Counted over the clinic build on 2026-12-08, 2,789 ears carry a 6 kHz threshold and 4,170 an 8 kHz one.
 
 ### R10, age-related hearing loss
 
@@ -371,6 +371,53 @@ Unresolved, blocking the rules named:
 | `TODO(ent-review)` | R08 chronic suppurative otitis media | the WHO definition with its otorrhoea duration criterion; MedlinePlus now cites the anatomy, and the rule runs in demonstration mode only |
 | `TODO(ent-review)` | R10 age-related hearing loss | confirmation that a rule-based derivation is defensible; NIDCD now cites the anatomy |
 | `NEEDS_SOURCE` | R11 otosclerosis | verified source for the Carhart notch; NIDCD now cites the stapes, and the rule runs in demonstration mode only |
+
+## Plain-language descriptions
+
+Added 2026-12-08. The text a doctor reads about each part of the ear (`backend/blender/structure_descriptions.py`, written into `structures.json`) and about each condition (`description` and the anatomy notes in `contract/fixtures/disorders.json`) is written in plain words from the wording of the page cited next to it. Every page below was read on 2026-12-08. All of it is pending ENT review, and signed-in staff can correct any of it in the app (`ARCHITECTURE.md`, "Clinician edits").
+
+| Source | Page date | Used for |
+|---|---|---|
+| MedlinePlus 000979, Ear wax | reviewed 4/29/2026 | cerumen impaction |
+| MedlinePlus 007010, Otitis media with effusion | reviewed 7/31/2024 | otitis media with effusion |
+| MedlinePlus 001038, Ruptured eardrum | reviewed 4/29/2026 | tympanic membrane perforation |
+| MedlinePlus 001064, Ear barotrauma | reviewed 4/29/2026 | Eustachian tube dysfunction; the auditory (Eustachian) tube |
+| MedlinePlus 000638, Ear infections in children, acute | reviewed 1/1/2025 | acute otitis media |
+| MedlinePlus 000622, Swimmer's ear | reviewed 7/22/2026 | otitis externa |
+| MedlinePlus 000619, Ear infection, chronic | reviewed 1/1/2025 | chronic suppurative otitis media |
+| MedlinePlus 003044, Hearing loss | reviewed 4/29/2026 | sensorineural hearing loss |
+| CDC, Types of hearing loss | May 15, 2024 | loss type, conductive and mixed hearing loss; the hearing nerve link for sensorineural and mixed loss |
+| NIDCD, How do we hear? | March 16, 2022 | auricle, eardrum, malleus, incus, stapes, cochlea |
+| NIDCD, Balance disorders | March 6, 2018 | vestibule (the page describes the labyrinth, utricle and saccule; it does not use the word "vestibule") |
+| NIDCD, Noise-induced hearing loss | April 16, 2025 | noise-induced hearing loss |
+| NIDCD, Age-related hearing loss | March 17, 2023 | presbycusis |
+| NIDCD, Otosclerosis | March 16, 2022 | otosclerosis (the page does not name the type of loss) |
+| Gray's Anatomy (1918), auricle and its cartilage, as transcribed by UNSW Embryology (`File:Gray0904.jpg`, `File:Gray0905.jpg`) | 1918, public domain | helix, antihelix and its crura, tragus, antitragus, intertragic notch, concha and its two parts, scapha, triangular fossa, Darwin's tubercle, eminentia conchae, eminentia triangularis |
+| Wikipedia: Earlobe, Auricle, Chorda tympani, Vestibulocochlear nerve, Temporal bone, Otomycosis | read 2026-12-08 | lobule, posterior auricular groove, chorda tympani, vestibulocochlear nerve, temporal bone, otomycosis |
+| Z-Anatomy | the atlas itself | the head surface, which is in the model for orientation only |
+
+Corrections made on 2026-12-08 while checking the old text against these pages and against the clinic data:
+
+- The sensorineural and mixed loss notes said the atlas draws no hearing nerve. It does, and CDC names the hearing nerve, so both now mark the vestibulocochlear nerve as possibly affected.
+- The R10 caveat said NIDCD describes age-related loss as arising mostly from changes in the inner ear; the page says such changes are common, and it also names the middle ear and the nerve pathway.
+- The R02 and R04 caveats still described the recorded-mode stand-ins as demonstration-only.
+- The R09 caveat and the derived-quantities section said the clinic records stop at 4 kHz. They do not: 2,789 clinic ears carry a 6 kHz threshold and 4,170 an 8 kHz one.
+- Rule caveats are shown to doctors as "Limits of this finding", so they no longer carry `TODO(ent-review)`, `INSUFFICIENT_INPUT` or script names; `backend/tests/test_descriptions.py` keeps it that way. The review markers stay in this document and in `thresholds.py`.
+
+Weaker sources, to replace when better ones are available: Wikipedia (six entries above) and Gray's 1918, whose wording is old though the anatomy has not changed. Four outer-ear landmarks still have no checked source and show as a visible gap: the fossa antihelica, eminentia scaphae, anterior notch and apex of the auricle. Wikipedia treats the anterior notch as the same as the intertragic notch, which other sources do not, so it was left out rather than guessed.
+
+Where to look (these pages could not be read automatically; the NCBI pages ask for a CAPTCHA):
+
+| Page | For |
+|---|---|
+| StatPearls, NBK470359 (ear anatomy), on the NCBI Bookshelf | every part of the ear; would replace most Wikipedia and Gray's entries |
+| StatPearls, NBK555908 (Eustachian tube dysfunction) | Eustachian tube dysfunction |
+| StatPearls, NBK556055 (otitis externa) | otitis externa and otomycosis |
+| StatPearls, NBK537359 (vestibulocochlear nerve) | the hearing and balance nerve |
+| StatPearls, chorda tympani (possibly NBK526119, not confirmed) | the chorda tympani |
+| FIPAT, Terminologia Anatomica 2nd edition (TA2) | the official names and definitions of the four landmarks with no source |
+| patient.info, Fungal ear infection (otomycosis), professional article | otomycosis, to replace Wikipedia |
+| PubMed Central PMC9643015 (an otomycosis article found in the same search, not yet read) | otomycosis |
 
 ## Data sources
 
