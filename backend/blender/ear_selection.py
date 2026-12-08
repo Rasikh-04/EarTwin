@@ -177,9 +177,13 @@ def expected_nodes():
 def structure_records():
     """The `structures.json` catalog, generated from the same map the export uses.
 
-    Descriptions are `NEEDS_SOURCE` on purpose. A normal-function description is a
-    clinical claim and gets written only with a citation, per golden rule 1.
+    Descriptions come from `structure_descriptions.py`, each with its source. A part with
+    no checked source stays `NEEDS_SOURCE`: a normal-function description is a clinical
+    claim and gets written only with a citation, per golden rule 1.
     """
+    from structure_descriptions import description_for
+
+    head_text, head_source = description_for(HEAD_SHELL_STRUCTURE_ID)
     records = [
         {
             "structure_id": HEAD_SHELL_STRUCTURE_ID,
@@ -193,12 +197,13 @@ def structure_records():
             # unless they match in both directions.
             "mesh_status": "verified",
             "parent_structure_id": None,
-            "normal_function_description": "NEEDS_SOURCE",
-            "description_source": None,
+            "normal_function_description": head_text,
+            "description_source": head_source,
             "review_status": "pending",
         }
     ]
     for _source, _obj, sid, name, layer, region, parent in PAIRED:
+        text, source = description_for(sid)
         for side in SIDES:
             records.append(
                 {
@@ -210,8 +215,8 @@ def structure_records():
                     "mesh_ref": f"/assets/atlas/{LAYER_FILES[layer]}",
                     "mesh_status": "verified",
                     "parent_structure_id": sided(parent, side) if parent else None,
-                    "normal_function_description": "NEEDS_SOURCE",
-                    "description_source": None,
+                    "normal_function_description": text,
+                    "description_source": source,
                     "review_status": "pending",
                 }
             )

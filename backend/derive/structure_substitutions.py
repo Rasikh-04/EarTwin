@@ -15,26 +15,22 @@ SUBSTITUTIONS = {
     "ear-{s}-external-acoustic-meatus": {
         "use": "ear-{s}-auricle",
         "reason": (
-            "The ear canal is a lumen and Z-Anatomy models no surface for it. The "
-            "auricle is the nearest exported structure and is the surface a clinician "
-            "looks through to see the canal. The highlight is less specific than the "
-            "claim and the case records that."
+            "The 3D model has no surface for the ear canal, so the auricle, the visible "
+            "outer ear around its opening, is highlighted instead."
         ),
     },
     "ear-{s}-tympanic-cavity": {
         "use": "ear-{s}-tympanic-membrane",
         "reason": (
-            "The middle ear cleft is a space with no modelled surface. The tympanic "
-            "membrane is its lateral wall and is what tympanometry actually measures, "
-            "so it carries the highlight for effusion and for acute otitis media."
+            "The 3D model has no surface for the middle ear space, so the eardrum, its "
+            "outer wall and the part tympanometry actually measures, is highlighted instead."
         ),
     },
     "ear-{s}-stapes-base": {
         "use": "ear-{s}-stapes",
         "reason": (
-            "The footplate is a label anchor, not geometry. The whole stapes carries "
-            "the highlight, which over-states the extent of a fixation but does not "
-            "move it to a different bone."
+            "The 3D model draws the stapes as one piece, so the whole stapes is "
+            "highlighted, not only its base (footplate)."
         ),
     },
 }
