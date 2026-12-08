@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { useEdits } from "./edits/EditsProvider";
 import styles from "./StaffSignIn.module.css";
 
 interface Props {
@@ -19,6 +20,7 @@ interface Props {
  */
 export function StaffSignIn({ signedIn, configured }: Props) {
   const router = useRouter();
+  const { refreshSession } = useEdits();
   const [passcode, setPasscode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,6 +45,8 @@ export function StaffSignIn({ signedIn, configured }: Props) {
         return;
       }
       setPasscode("");
+      // The edit buttons read the session from the shared provider, not from this page.
+      await refreshSession();
       router.refresh();
     } catch {
       setError("Sign in failed.");
@@ -66,7 +70,8 @@ export function StaffSignIn({ signedIn, configured }: Props) {
       <div className={styles.panel}>
         <p className={styles.status}>
           Signed in. Clinic cases will resolve their identity; NHANES cases have no
-          identity to resolve and stay 404 regardless.
+          identity to resolve and stay 404 regardless. You can also correct the text
+          about ear parts and conditions: press Edit under any description.
         </p>
         <button type="button" onClick={() => call("DELETE")} disabled={busy}>
           {busy ? "Signing out…" : "Sign out"}

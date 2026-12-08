@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 import {
   issueSessionToken,
+  isValidSessionToken,
   isValidStaffPasscode,
   sessionCookieName,
   sessionTtlSeconds,
@@ -20,6 +21,24 @@ import {
  */
 
 export const dynamic = "force-dynamic";
+
+/**
+ * Whether this browser holds a live staff session, so the UI can show or hide the edit
+ * controls. `configured` is false when the server has no passcode or secret set, in which
+ * case nobody can sign in and the UI says so instead of offering a form that always fails.
+ * Reveals nothing about the passcode itself.
+ */
+export async function GET() {
+  const cookieStore = await cookies();
+  const signedIn = isValidSessionToken(cookieStore.get(sessionCookieName())?.value);
+  const configured = Boolean(
+    process.env.EARTWIN_STAFF_PASSCODE && process.env.EARTWIN_SESSION_SECRET,
+  );
+  return NextResponse.json(
+    { signed_in: signedIn, configured },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
 
 export async function POST(request: Request) {
   let passcode = "";

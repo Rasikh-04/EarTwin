@@ -4,3 +4,7 @@ next-env.d.ts
 *.tsbuildinfo
 .env
 .env.local
+
+# Clinician corrections made in the running app (lib/editsStore.ts). They are folded into
+# the cited fixtures through a reviewed change, never committed from here.
+/edits/

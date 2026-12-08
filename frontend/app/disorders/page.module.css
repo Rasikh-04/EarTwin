@@ -62,16 +62,6 @@
   color: var(--color-ink-muted);
 }
 
-.pending {
-  margin: 8px 0 0;
-  font-size: var(--t-ctl);
-  color: var(--color-pending);
-}
-
-.pending code {
-  font-weight: 700;
-}
-
 .blocked {
   margin-top: 9px;
   background: var(--pending-soft);

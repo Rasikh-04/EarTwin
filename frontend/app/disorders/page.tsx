@@ -1,8 +1,10 @@
 import Link from "next/link";
 
 import { Citation } from "@/components/Citation";
+import { EditableText } from "@/components/edits/EditableText";
 import { getCaseIndex, getDisorders, getRules } from "@/lib/data";
-import { NEEDS_SOURCE, isPending, isRuleBlocked } from "@/lib/types";
+import { disorderEditKey } from "@/lib/edits";
+import { NEEDS_SOURCE, isRuleBlocked } from "@/lib/types";
 import styles from "./page.module.css";
 
 export const metadata = { title: "Disorders — EarTwin" };
@@ -63,13 +65,14 @@ export default async function DisordersPage() {
                 </span>
               </header>
 
-              {isPending(disorder.description) ? (
-                <p className={styles.pending}>
-                  <code>NEEDS_SOURCE</code> — no cited description yet.
-                </p>
-              ) : (
-                <p className={styles.description}>{disorder.description}</p>
-              )}
+              <div className={styles.description}>
+                <EditableText
+                  editKey={disorderEditKey(disorder.disorder_id)}
+                  original={disorder.description}
+                  originalSource={disorder.description_source}
+                  subject={`what ${disorder.name.toLowerCase()} is`}
+                />
+              </div>
 
               {blocked && (
                 <div className={styles.blocked}>

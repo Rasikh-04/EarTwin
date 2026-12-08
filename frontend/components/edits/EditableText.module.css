@@ -1,0 +1,218 @@
+/* Cited prose a clinician can correct. Sized to sit inside the narrow structure
+   panel as well as on full-width pages. */
+
+.block {
+  display: grid;
+  gap: 5px;
+}
+
+.block[data-edited] {
+  border-left: 2px solid var(--color-select);
+  padding-left: 8px;
+}
+
+.text {
+  margin: 0;
+  font-size: var(--t-read);
+  line-height: 1.55;
+  color: var(--color-ink);
+  white-space: pre-line;
+}
+
+.meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: var(--t-fine);
+  color: var(--color-ink-faint);
+}
+
+.metaLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: var(--t-tag);
+}
+
+.reviewTag,
+.editedTag {
+  font-size: var(--t-tag);
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.reviewTag {
+  color: var(--color-pending);
+  background: var(--pending-soft);
+  border: 1px solid var(--pending-edge);
+}
+
+.editedTag {
+  color: var(--color-select);
+  background: var(--select-soft);
+}
+
+.noSource {
+  font-style: italic;
+}
+
+.gap {
+  margin: 0;
+  font-size: var(--t-ctl);
+  line-height: 1.45;
+  color: var(--color-pending);
+  background: var(--pending-soft);
+  border: 1px solid var(--pending-edge);
+  border-radius: var(--radius-sm);
+  padding: 7px 8px;
+}
+
+.original {
+  display: grid;
+  gap: 4px;
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-0);
+  border: 1px dashed var(--color-line-strong);
+}
+
+.original .text {
+  color: var(--color-ink-muted);
+}
+
+.editRow {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.editButton {
+  padding: 2px 9px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 4px;
+  background: var(--color-surface-2);
+  color: var(--color-ink-muted);
+  font-size: var(--t-fine);
+  cursor: pointer;
+}
+
+.editButton:hover {
+  color: var(--color-ink);
+  border-color: var(--color-select);
+}
+
+.link {
+  justify-self: start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-select);
+  font-size: var(--t-fine);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--t-fine);
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  background: var(--color-surface-0);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+}
+
+.hint a {
+  color: var(--color-select);
+}
+
+/* --- edit form ------------------------------------------------------------- */
+
+.form {
+  display: grid;
+  gap: 4px;
+  padding: 9px;
+  border: 1px solid var(--color-select);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-0);
+}
+
+.field {
+  margin-top: 4px;
+  font-size: var(--t-fine);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--color-ink-faint);
+}
+
+.textarea,
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 4px;
+  background: var(--color-surface-1);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--t-body);
+}
+
+.textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.counter {
+  justify-self: end;
+  font-size: var(--t-tag);
+  color: var(--color-ink-faint);
+}
+
+.error {
+  margin: 2px 0 0;
+  font-size: var(--t-fine);
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.actions button {
+  padding: 4px 11px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 4px;
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  font-size: var(--t-ctl);
+  cursor: pointer;
+}
+
+.actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.actions .primary {
+  background: var(--color-select);
+  border-color: var(--color-select);
+  color: var(--color-surface-1);
+  font-weight: 600;
+}
+
+.actions .restore {
+  margin-left: auto;
+  color: var(--danger);
+}
